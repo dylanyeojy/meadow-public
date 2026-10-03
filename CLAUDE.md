@@ -22,9 +22,12 @@ Detailed CP1 specifications live in `.claude/` (start with `.claude/README.md`):
 
 ## Build and run
 
+**Develop in the browser, ship the APK.** Day-to-day work runs in Chrome for fast reloads. The APK is built once features are implemented and tested. Before release, check on a real Android phone the things the browser cannot show: light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications.
+
 ```bash
 # Flutter client
 flutter pub get
+flutter run -d chrome                # day-to-day development, hot reload in the browser
 flutter run                          # hot reload on connected device/emulator
 flutter build apk --release          # output: build/app/outputs/flutter-apk/app-release.apk
 flutter build apk --split-per-abi    # smaller APKs, use arm64-v8a for most modern phones
@@ -75,6 +78,7 @@ Five-item bottom navigation: **Home, Calendar, Check-in, Stats, More**. The DASS
 - Keep the routing core pure and unit-testable: input in, decision out, no side effects, no network calls inside it.
 - Secrets go in `.env`, never committed. Supabase keys and the LLM API key especially.
 - Widgets stay presentational where practical. Pipeline and safety logic belong on the backend.
+- **Colours come only from `lib/theme/meadow_colors.dart`.** No hex or `Color(...)` literal anywhere else in `lib/`. The palette is 25 colours with fixed roles, and every text and icon pairing meets WCAG AA; `test/theme/contrast_test.dart` enforces it. To change a colour, change the palette and the spec in `.claude/10-interface-design.md` together.
 
 ## When helping
 
