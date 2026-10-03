@@ -44,10 +44,17 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# AI assistant tooling and local instructions
-.claude/
+# AI assistant tooling and local instructions.
+# .claude/ itself is TRACKED: it holds the CP1 specification library,
+# the recovered Section 3.6, the decision log, and the design bundle.
+# Only local machine state below is excluded.
+.claude/skills/
+# Source material for the design bundle: the original import, sketches,
+# reference PDFs and zips. Around 16MB of binaries, kept local only.
+.claude/design/meadow-mental-wellness-app/uploads/
+.claude/settings.local.json
+.claude/.headroom*
 .agents/
-CLAUDE.md
 skills-lock.json
 AGENTS.md
 GEMINI.md
