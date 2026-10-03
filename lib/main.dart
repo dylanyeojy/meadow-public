@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
 
+import 'dev/theme_gallery.dart';
+import 'theme/theme.dart';
+
 void main() {
-  runApp(const MainApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  MeadowTheme.registerFontLicences();
+  runApp(const MeadowApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MeadowApp extends StatelessWidget {
+  const MeadowApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      title: 'Meadow',
+      debugShowCheckedModeBanner: false,
+      theme: MeadowTheme.build(),
+      // Temporary, until the first real screens exist.
+      home: const ThemeGallery(),
     );
   }
 }
