@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import 'dev/theme_gallery.dart';
+import 'app/router.dart';
 import 'theme/theme.dart';
 
 void main() {
@@ -9,17 +10,29 @@ void main() {
   runApp(const MeadowApp());
 }
 
-class MeadowApp extends StatelessWidget {
+class MeadowApp extends StatefulWidget {
   const MeadowApp({super.key});
 
   @override
+  State<MeadowApp> createState() => _MeadowAppState();
+}
+
+class _MeadowAppState extends State<MeadowApp> {
+  late final GoRouter _router = buildRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Meadow',
       debugShowCheckedModeBanner: false,
       theme: MeadowTheme.build(),
-      // Temporary, until the first real screens exist.
-      home: const ThemeGallery(),
+      routerConfig: _router,
     );
   }
 }

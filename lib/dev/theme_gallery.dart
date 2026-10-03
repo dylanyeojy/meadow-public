@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../theme/theme.dart';
 
 /// A development screen showing every token, for checking the theme on a
-/// real device. Temporary: it is replaced by the app shell once the first
-/// real screens exist.
+/// real device. Reached from the More tab; removed before release.
 class ThemeGallery extends StatelessWidget {
   const ThemeGallery({super.key});
 
@@ -13,17 +13,25 @@ class ThemeGallery extends StatelessWidget {
     return Scaffold(
       body: ListView(
         padding: MeadowSpace.screen,
-        children: const [
-          Text('Meadow theme', style: MeadowText.title1),
-          SizedBox(height: 4),
-          _Caption('Every token, as the app will draw it.'),
-          _Section('Palette', _Palette()),
-          _Section('Type', _TypeScale()),
-          _Section('Actions', _Actions()),
-          _Section('Controls', _Controls()),
-          _Section('Calendar mood scale', _MoodScale()),
-          _Section('Chart series', _Series()),
-          _Section('Crisis field', _CrisisSample()),
+        children: [
+          if (context.canPop())
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => context.pop(),
+                child: const Text('Close'),
+              ),
+            ),
+          const Text('Meadow theme', style: MeadowText.title1),
+          const SizedBox(height: 4),
+          const _Caption('Every token, as the app will draw it.'),
+          const _Section('Palette', _Palette()),
+          const _Section('Type', _TypeScale()),
+          const _Section('Actions', _Actions()),
+          const _Section('Controls', _Controls()),
+          const _Section('Calendar mood scale', _MoodScale()),
+          const _Section('Chart series', _Series()),
+          const _Section('Crisis field', _CrisisSample()),
         ],
       ),
     );
@@ -273,7 +281,7 @@ class _ControlsState extends State<_Controls> {
                     boxShadow: n == _rating
                         ? const [
                             BoxShadow(
-                              color: MeadowColors.ratingGlow,
+                              color: MeadowColors.sageGlow,
                               blurRadius: 10,
                               offset: Offset(0, 3),
                             ),
