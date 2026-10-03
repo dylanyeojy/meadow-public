@@ -109,7 +109,7 @@ void main() {
       ('crisisGhostFill', MeadowColors.crisisGhostFill, MeadowColors.surface, 0.16),
       ('crisisGhostBorder', MeadowColors.crisisGhostBorder, MeadowColors.surface, 0.55),
       ('scrim', MeadowColors.scrim, MeadowColors.forest, 0.40),
-      ('ratingGlow', MeadowColors.ratingGlow, MeadowColors.sage, 0.35),
+      ('sageGlow', MeadowColors.sageGlow, MeadowColors.sage, 0.35),
     ];
     for (final (name, role, base, opacity) in cases) {
       test(name, () {

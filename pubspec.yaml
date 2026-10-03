@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.3.0
+  go_router: ^17.5.0
 
 dev_dependencies:
   flutter_test:
@@ -18,9 +20,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Licence texts for the bundled fonts, registered at startup so they
-  # appear on the app's licences page (required by the SIL OFL).
+  # Icons extracted from the design (assets/README.md), and the
+  # bundled fonts' licence texts, registered at startup so they appear on
+  # the app's licences page (required by the SIL OFL).
   assets:
+    - assets/icons/
     - assets/fonts/OFL-PlusJakartaSans.txt
     - assets/fonts/OFL-Lora.txt
 

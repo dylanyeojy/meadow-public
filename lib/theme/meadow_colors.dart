@@ -165,8 +165,9 @@ abstract final class MeadowColors {
   /// [forest] at 40 percent, behind sheets, modals, and info sheets.
   static const scrim = Color(0x662E4636);
 
-  /// [sage] at 35 percent, the glow on a selected rating circle.
-  static const ratingGlow = Color(0x59466E52);
+  /// [sage] at 35 percent, the glow under a selected rating circle and the
+  /// Check in button.
+  static const sageGlow = Color(0x59466E52);
 
   // Data.
 
