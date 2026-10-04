@@ -22,12 +22,12 @@ Detailed CP1 specifications live in `.claude/` (start with `.claude/README.md`):
 
 ## Build and run
 
-**Develop in the browser, ship the APK.** Day-to-day work runs in Chrome for fast reloads. The APK is built once features are implemented and tested. Before release, check on a real Android phone the things the browser cannot show: light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications.
+**Develop in the browser, ship the APK.** Day-to-day work runs in Chrome for fast reloads. The APK is built once features are implemented and tested. Before release, check on a real Android phone the things the browser cannot show: light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications. In debug builds the app runs inside **DevicePreview**, a phone frame with controls for device, text size, and orientation; release builds leave it out, so the APK never contains it. Override with `--dart-define=DEVICE_PREVIEW=true` or `=false`.
 
 ```bash
 # Flutter client
 flutter pub get
-flutter run -d chrome                # day-to-day development, hot reload in the browser
+flutter run -d chrome                # day-to-day development, hot reload in the browser, inside DevicePreview
 flutter run                          # hot reload on connected device/emulator
 flutter build apk --release          # output: build/app/outputs/flutter-apk/app-release.apk
 flutter build apk --split-per-abi    # smaller APKs, use arm64-v8a for most modern phones
