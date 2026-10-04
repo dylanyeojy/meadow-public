@@ -11,28 +11,30 @@ class ThemeGallery extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView(
-        padding: MeadowSpace.screen,
-        children: [
-          if (context.canPop())
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () => context.pop(),
-                child: const Text('Close'),
+      body: SafeArea(
+        child: ListView(
+          padding: MeadowSpace.screen,
+          children: [
+            if (context.canPop())
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => context.pop(),
+                  child: const Text('Close'),
+                ),
               ),
-            ),
-          const Text('Meadow theme', style: MeadowText.title1),
-          const SizedBox(height: 4),
-          const _Caption('Every token, as the app will draw it.'),
-          const _Section('Palette', _Palette()),
-          const _Section('Type', _TypeScale()),
-          const _Section('Actions', _Actions()),
-          const _Section('Controls', _Controls()),
-          const _Section('Calendar mood scale', _MoodScale()),
-          const _Section('Chart series', _Series()),
-          const _Section('Crisis field', _CrisisSample()),
-        ],
+            const Text('Meadow theme', style: MeadowText.title1),
+            const SizedBox(height: 4),
+            const _Caption('Every token, as the app will draw it.'),
+            const _Section('Palette', _Palette()),
+            const _Section('Type', _TypeScale()),
+            const _Section('Actions', _Actions()),
+            const _Section('Controls', _Controls()),
+            const _Section('Calendar mood scale', _MoodScale()),
+            const _Section('Chart series', _Series()),
+            const _Section('Crisis field', _CrisisSample()),
+          ],
+        ),
       ),
     );
   }
@@ -51,11 +53,13 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title.toUpperCase(),
-              style: MeadowText.caption.copyWith(
-                color: MeadowColors.muted,
-                letterSpacing: 0.4,
-              )),
+          Text(
+            title.toUpperCase(),
+            style: MeadowText.caption.copyWith(
+              color: MeadowColors.muted,
+              letterSpacing: 0.4,
+            ),
+          ),
           const SizedBox(height: 12),
           child,
         ],
@@ -70,8 +74,10 @@ class _Caption extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(text, style: MeadowText.footnote.copyWith(color: MeadowColors.muted));
+  Widget build(BuildContext context) => Text(
+    text,
+    style: MeadowText.footnote.copyWith(color: MeadowColors.muted),
+  );
 }
 
 class _Palette extends StatelessWidget {
@@ -118,7 +124,8 @@ class _Palette extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final MapEntry(key: family, value: steps) in _families.entries) ...[
+        for (final MapEntry(key: family, value: steps)
+            in _families.entries) ...[
           Text(family, style: MeadowText.subhead),
           const SizedBox(height: 6),
           Wrap(
@@ -149,12 +156,12 @@ class _Swatch extends StatelessWidget {
         : MeadowColors.surface;
     final hex = colour.toARGB32().toRadixString(16).substring(2).toUpperCase();
     Text line(String text) => Text(
-          text,
-          maxLines: 1,
-          softWrap: false,
-          overflow: TextOverflow.clip,
-          style: MeadowText.caption.copyWith(color: label),
-        );
+      text,
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.clip,
+      style: MeadowText.caption.copyWith(color: label),
+    );
     return Container(
       width: 72,
       height: 64,
@@ -227,10 +234,13 @@ class _Actions extends StatelessWidget {
         const FilledButton(onPressed: null, child: Text('Disabled')),
         TextButton(onPressed: () {}, child: const Text('Back to home')),
         const SizedBox(height: 8),
-        Text('A sage link', style: MeadowText.callout.copyWith(
-          color: MeadowColors.sage,
-          fontWeight: FontWeight.w700,
-        )),
+        Text(
+          'A sage link',
+          style: MeadowText.callout.copyWith(
+            color: MeadowColors.sage,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ],
     );
   }
@@ -252,7 +262,9 @@ class _ControlsState extends State<_Controls> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const TextField(decoration: InputDecoration(hintText: 'Paste your key')),
+        const TextField(
+          decoration: InputDecoration(hintText: 'Paste your key'),
+        ),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -288,22 +300,27 @@ class _ControlsState extends State<_Controls> {
                           ]
                         : null,
                   ),
-                  child: Text('$n',
-                      style: MeadowText.headline.copyWith(
-                        color: n == _rating
-                            ? MeadowColors.surface
-                            : MeadowColors.muted,
-                      )),
+                  child: Text(
+                    '$n',
+                    style: MeadowText.headline.copyWith(
+                      color: n == _rating
+                          ? MeadowColors.surface
+                          : MeadowColors.muted,
+                    ),
+                  ),
                 ),
               ),
           ],
         ),
         const SizedBox(height: 12),
-        const Wrap(spacing: 8, children: [
-          _Chip('Selected', selected: true),
-          _Chip('Unselected', selected: false),
-          _Badge('Moderate'),
-        ]),
+        const Wrap(
+          spacing: 8,
+          children: [
+            _Chip('Selected', selected: true),
+            _Chip('Unselected', selected: false),
+            _Badge('Moderate'),
+          ],
+        ),
       ],
     );
   }
@@ -327,11 +344,13 @@ class _Chip extends StatelessWidget {
           width: selected ? 1.5 : 1,
         ),
       ),
-      child: Text(label,
-          style: MeadowText.callout.copyWith(
-            color: selected ? MeadowColors.forest : MeadowColors.muted,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-          )),
+      child: Text(
+        label,
+        style: MeadowText.callout.copyWith(
+          color: selected ? MeadowColors.forest : MeadowColors.muted,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+        ),
+      ),
     );
   }
 }
@@ -349,11 +368,13 @@ class _Badge extends StatelessWidget {
         color: MeadowColors.ochreFill,
         borderRadius: MeadowRadius.pillAll,
       ),
-      child: Text(label,
-          style: MeadowText.footnote.copyWith(
-            color: MeadowColors.ochreInk,
-            fontWeight: FontWeight.w700,
-          )),
+      child: Text(
+        label,
+        style: MeadowText.footnote.copyWith(
+          color: MeadowColors.ochreInk,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 }
@@ -363,8 +384,13 @@ class _MoodScale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget cell(String day, {Color? fill, bool outline = false,
-        bool today = false, bool future = false}) {
+    Widget cell(
+      String day, {
+      Color? fill,
+      bool outline = false,
+      bool today = false,
+      bool future = false,
+    }) {
       return Expanded(
         child: AspectRatio(
           aspectRatio: 1,
@@ -377,15 +403,17 @@ class _MoodScale extends StatelessWidget {
               border: today
                   ? Border.all(color: MeadowColors.forest, width: 2)
                   : outline
-                      ? Border.all(color: MeadowColors.borderStrong)
-                      : null,
+                  ? Border.all(color: MeadowColors.borderStrong)
+                  : null,
             ),
-            child: Text(day,
-                style: MeadowText.footnote.copyWith(
-                  fontSize: 14,
-                  color: future ? MeadowColors.muted : MeadowColors.ink,
-                  fontWeight: fill != null ? FontWeight.w700 : FontWeight.w400,
-                )),
+            child: Text(
+              day,
+              style: MeadowText.footnote.copyWith(
+                fontSize: 14,
+                color: future ? MeadowColors.muted : MeadowColors.ink,
+                fontWeight: fill != null ? FontWeight.w700 : FontWeight.w400,
+              ),
+            ),
           ),
         ),
       );
@@ -394,12 +422,14 @@ class _MoodScale extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(children: [
-          for (var r = 1; r <= 5; r++)
-            cell('$r', fill: MeadowColors.mood(r), today: r == 5),
-          cell('6', outline: true),
-          cell('7', future: true),
-        ]),
+        Row(
+          children: [
+            for (var r = 1; r <= 5; r++)
+              cell('$r', fill: MeadowColors.mood(r), today: r == 5),
+            cell('6', outline: true),
+            cell('7', future: true),
+          ],
+        ),
         const SizedBox(height: 6),
         const _Caption(
           'Ratings 1 to 5, a past day with no entry, a future day. '
@@ -433,18 +463,23 @@ class _Series extends StatelessWidget {
           for (final MapEntry(key: name, value: colour) in series.entries)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(children: [
-                SizedBox(width: 72, child: Text(name, style: MeadowText.subhead)),
-                Expanded(
-                  child: Container(
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: colour,
-                      borderRadius: MeadowRadius.pillAll,
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 72,
+                    child: Text(name, style: MeadowText.subhead),
+                  ),
+                  Expanded(
+                    child: Container(
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: colour,
+                        borderRadius: MeadowRadius.pillAll,
+                      ),
                     ),
                   ),
-                ),
-              ]),
+                ],
+              ),
             ),
         ],
       ),
@@ -466,11 +501,17 @@ class _CrisisSample extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text("You don't have to carry this alone",
-              style: MeadowText.title1.copyWith(color: MeadowColors.crisisHeading)),
+          Text(
+            "You don't have to carry this alone",
+            style: MeadowText.title1.copyWith(
+              color: MeadowColors.crisisHeading,
+            ),
+          ),
           const SizedBox(height: 14),
-          Text('People are ready to talk with you right now, any hour.',
-              style: MeadowText.reading.copyWith(color: MeadowColors.crisisBody)),
+          Text(
+            'People are ready to talk with you right now, any hour.',
+            style: MeadowText.reading.copyWith(color: MeadowColors.crisisBody),
+          ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -478,37 +519,56 @@ class _CrisisSample extends StatelessWidget {
               color: MeadowColors.surface,
               borderRadius: MeadowRadius.cardAll,
             ),
-            child: Row(children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('MIASA Crisis Helpline', style: MeadowText.headline),
-                    Text('1800-180-066',
-                        style: MeadowText.title3.copyWith(color: MeadowColors.sage)),
-                    Text('24 hours · free and confidential',
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'MIASA Crisis Helpline',
+                        style: MeadowText.headline,
+                      ),
+                      Text(
+                        '1800-180-066',
+                        style: MeadowText.title3.copyWith(
+                          color: MeadowColors.sage,
+                        ),
+                      ),
+                      Text(
+                        '24 hours · free and confidential',
                         style: MeadowText.caption.copyWith(
                           color: MeadowColors.muted,
                           fontWeight: FontWeight.w400,
-                        )),
-                  ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Container(
-                width: 48,
-                height: 48,
-                decoration: const BoxDecoration(
-                  color: MeadowColors.sage,
-                  shape: BoxShape.circle,
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: const BoxDecoration(
+                    color: MeadowColors.sage,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.call_outlined,
+                    color: MeadowColors.surface,
+                    size: 20,
+                  ),
                 ),
-                child: const Icon(Icons.call_outlined, color: MeadowColors.surface, size: 20),
-              ),
-            ]),
+              ],
+            ),
           ),
           const SizedBox(height: 18),
-          Text("If you're in immediate danger, call 999.",
-              textAlign: TextAlign.center,
-              style: MeadowText.footnote.copyWith(color: MeadowColors.crisisTertiary)),
+          Text(
+            "If you're in immediate danger, call 999.",
+            textAlign: TextAlign.center,
+            style: MeadowText.footnote.copyWith(
+              color: MeadowColors.crisisTertiary,
+            ),
+          ),
           const SizedBox(height: 18),
           FilledButton(
             style: MeadowButtons.crisisGhost,

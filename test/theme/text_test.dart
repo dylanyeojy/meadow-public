@@ -28,7 +28,8 @@ void main() {
     expect(MeadowText.all.keys.toSet(), scale.keys.toSet());
   });
 
-  for (final MapEntry(key: name, value: (family, size, weight)) in scale.entries) {
+  for (final MapEntry(key: name, value: (family, size, weight))
+      in scale.entries) {
     test(name, () {
       final style = MeadowText.all[name]!;
       expect(style.fontFamily, family);

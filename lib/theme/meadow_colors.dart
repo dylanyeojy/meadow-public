@@ -53,10 +53,31 @@ abstract final class MeadowPalette {
 
   /// Every palette colour, for tests and the theme gallery.
   static const List<Color> all = [
-    neutral0, neutral50, neutral100, neutral200, neutral600, neutral700,
-    neutral900, sage100, sage200, sage300, sage400, sage500, sage600,
-    sage700, sage800, sage900, ochre100, ochre200, ochre600, ochre700,
-    ochre900, clay100, clay600, clay700, blue600,
+    neutral0,
+    neutral50,
+    neutral100,
+    neutral200,
+    neutral600,
+    neutral700,
+    neutral900,
+    sage100,
+    sage200,
+    sage300,
+    sage400,
+    sage500,
+    sage600,
+    sage700,
+    sage800,
+    sage900,
+    ochre100,
+    ochre200,
+    ochre600,
+    ochre700,
+    ochre900,
+    clay100,
+    clay600,
+    clay700,
+    blue600,
   ];
 }
 
