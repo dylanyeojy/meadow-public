@@ -18,11 +18,31 @@ void main() {
     ('Primary text on the page', MeadowColors.ink, MeadowColors.sand, text),
     ('Primary text on a card', MeadowColors.ink, MeadowColors.surface, text),
     ('Secondary text on the page', MeadowColors.muted, MeadowColors.sand, text),
-    ('Secondary text on a card', MeadowColors.muted, MeadowColors.surface, text),
-    ('Secondary text on a muted surface', MeadowColors.muted, MeadowColors.subtle, text),
-    ('Secondary text on a sage panel', MeadowColors.muted, MeadowColors.sageFill, text),
+    (
+      'Secondary text on a card',
+      MeadowColors.muted,
+      MeadowColors.surface,
+      text,
+    ),
+    (
+      'Secondary text on a muted surface',
+      MeadowColors.muted,
+      MeadowColors.subtle,
+      text,
+    ),
+    (
+      'Secondary text on a sage panel',
+      MeadowColors.muted,
+      MeadowColors.sageFill,
+      text,
+    ),
     ('Title on a muted surface', MeadowColors.ink, MeadowColors.subtle, text),
-    ('Inactive navigation label', MeadowColors.muted, MeadowColors.surface, text),
+    (
+      'Inactive navigation label',
+      MeadowColors.muted,
+      MeadowColors.surface,
+      text,
+    ),
     ('Future day number', MeadowColors.muted, MeadowColors.sand, text),
     ('Unselected rating digit', MeadowColors.muted, MeadowColors.sand, text),
 
@@ -32,7 +52,12 @@ void main() {
     ('Primary button label', MeadowColors.surface, MeadowColors.sage, text),
     ('Selected chip text', MeadowColors.forest, MeadowColors.sageFill, text),
     ('Eyebrow on a sage panel', MeadowColors.sage, MeadowColors.sageFill, text),
-    ('Hotline number on its card', MeadowColors.sage, MeadowColors.surface, text),
+    (
+      'Hotline number on its card',
+      MeadowColors.sage,
+      MeadowColors.surface,
+      text,
+    ),
 
     // Ochre.
     ('Caution button label', MeadowColors.surface, MeadowColors.ochre, text),
@@ -40,14 +65,34 @@ void main() {
     ('Support chip text', MeadowColors.ochreInk, MeadowColors.ochreFill, text),
 
     // Clay.
-    ('Destructive text on the page', MeadowColors.clay, MeadowColors.sand, text),
-    ('Destructive text on a card', MeadowColors.clay, MeadowColors.surface, text),
+    (
+      'Destructive text on the page',
+      MeadowColors.clay,
+      MeadowColors.sand,
+      text,
+    ),
+    (
+      'Destructive text on a card',
+      MeadowColors.clay,
+      MeadowColors.surface,
+      text,
+    ),
     ('Destructive button label', MeadowColors.surface, MeadowColors.clay, text),
 
     // The crisis field.
-    ('Crisis heading', MeadowColors.crisisHeading, MeadowColors.crisisField, text),
+    (
+      'Crisis heading',
+      MeadowColors.crisisHeading,
+      MeadowColors.crisisField,
+      text,
+    ),
     ('Crisis message', MeadowColors.crisisBody, MeadowColors.crisisField, text),
-    ('The 999 line', MeadowColors.crisisTertiary, MeadowColors.crisisField, text),
+    (
+      'The 999 line',
+      MeadowColors.crisisTertiary,
+      MeadowColors.crisisField,
+      text,
+    ),
 
     // Graphics.
     ('Icon on the page', MeadowColors.iconMuted, MeadowColors.sand, graphic),
@@ -56,17 +101,52 @@ void main() {
     ('Toggle, on', MeadowColors.sage, MeadowColors.surface, graphic),
     ('Inactive page dot', MeadowColors.iconMuted, MeadowColors.sand, graphic),
     ('Input focus border', MeadowColors.sage, MeadowColors.surface, graphic),
-    ('Mood series line', MeadowColors.moodSeries, MeadowColors.surface, graphic),
-    ('Sleep series line', MeadowColors.sleepSeries, MeadowColors.surface, graphic),
-    ('Anxiety series line', MeadowColors.anxietySeries, MeadowColors.surface, graphic),
-    ('Social series line', MeadowColors.socialSeries, MeadowColors.surface, graphic),
-    ('Crisis icon on its tile', MeadowColors.crisisBody, MeadowColors.crisisField, graphic),
-    ('Today ring on mood 5', MeadowColors.forest, MeadowColors.mood(5), graphic),
+    (
+      'Mood series line',
+      MeadowColors.moodSeries,
+      MeadowColors.surface,
+      graphic,
+    ),
+    (
+      'Sleep series line',
+      MeadowColors.sleepSeries,
+      MeadowColors.surface,
+      graphic,
+    ),
+    (
+      'Anxiety series line',
+      MeadowColors.anxietySeries,
+      MeadowColors.surface,
+      graphic,
+    ),
+    (
+      'Social series line',
+      MeadowColors.socialSeries,
+      MeadowColors.surface,
+      graphic,
+    ),
+    (
+      'Crisis icon on its tile',
+      MeadowColors.crisisBody,
+      MeadowColors.crisisField,
+      graphic,
+    ),
+    (
+      'Today ring on mood 5',
+      MeadowColors.forest,
+      MeadowColors.mood(5),
+      graphic,
+    ),
   ];
 
   // Calendar day numbers sit on every step of the mood scale.
   for (var rating = 1; rating <= 5; rating++) {
-    pairs.add(('Day number on mood $rating', MeadowColors.ink, MeadowColors.mood(rating), text));
+    pairs.add((
+      'Day number on mood $rating',
+      MeadowColors.ink,
+      MeadowColors.mood(rating),
+      text,
+    ));
   }
 
   for (final (what, foreground, background, minimum) in pairs) {

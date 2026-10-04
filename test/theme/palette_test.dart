@@ -106,8 +106,18 @@ void main() {
     // (role, base palette colour, opacity in the specification)
     final cases = <(String, Color, Color, double)>[
       ('crisisTile', MeadowColors.crisisTile, MeadowColors.surface, 0.14),
-      ('crisisGhostFill', MeadowColors.crisisGhostFill, MeadowColors.surface, 0.16),
-      ('crisisGhostBorder', MeadowColors.crisisGhostBorder, MeadowColors.surface, 0.55),
+      (
+        'crisisGhostFill',
+        MeadowColors.crisisGhostFill,
+        MeadowColors.surface,
+        0.16,
+      ),
+      (
+        'crisisGhostBorder',
+        MeadowColors.crisisGhostBorder,
+        MeadowColors.surface,
+        0.55,
+      ),
       ('scrim', MeadowColors.scrim, MeadowColors.forest, 0.40),
       ('sageGlow', MeadowColors.sageGlow, MeadowColors.sage, 0.35),
     ];

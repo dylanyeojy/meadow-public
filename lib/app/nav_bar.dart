@@ -26,11 +26,11 @@ class MeadowNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget tab(int index, MeadowIcons icon, String label) => _Destination(
-          icon: icon,
-          label: label,
-          active: currentIndex == index,
-          onTap: () => onSelect(index),
-        );
+      icon: icon,
+      label: label,
+      active: currentIndex == index,
+      onTap: () => onSelect(index),
+    );
 
     return DecoratedBox(
       decoration: const BoxDecoration(
@@ -85,7 +85,9 @@ class _Destination extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: MeadowSpace.minTapTarget),
+            constraints: const BoxConstraints(
+              minHeight: MeadowSpace.minTapTarget,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -141,7 +143,10 @@ class _CheckInAction extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const MeadowIcon(MeadowIcons.plus, color: MeadowColors.surface),
+                  child: const MeadowIcon(
+                    MeadowIcons.plus,
+                    color: MeadowColors.surface,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(

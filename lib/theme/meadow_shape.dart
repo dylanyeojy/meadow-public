@@ -35,11 +35,14 @@ abstract final class MeadowSpace {
   /// Side padding on every screen.
   static const double screenSide = 22;
 
-  /// Top padding on most screens, clearing the status bar.
-  static const double screenTop = 60;
+  /// Top padding, inside the system safe area. The design's 60px on the
+  /// iPhone mockup includes its 48px status bar; on Android the safe area
+  /// clears the status bar, so 12 remains.
+  static const double screenTop = 12;
 
-  /// Bottom padding on most screens, clearing the gesture area.
-  static const double screenBottom = 34;
+  /// Bottom padding, inside the system safe area. The design's 34px is the
+  /// iPhone home indicator allowance; on Android 16 remains.
+  static const double screenBottom = 16;
 
   /// Padding inside a card.
   static const double card = 18;
@@ -62,6 +65,7 @@ abstract final class MeadowSpace {
   /// List rows: the whole row is the tap target.
   static const double listRow = 66;
 
+  /// Padding for a screen's content. Apply inside a [SafeArea].
   static const screen = EdgeInsets.fromLTRB(
     screenSide,
     screenTop,

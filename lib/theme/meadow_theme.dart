@@ -149,7 +149,9 @@ abstract final class MeadowTheme {
         ('Plus Jakarta Sans', 'assets/fonts/OFL-PlusJakartaSans.txt'),
         ('Lora', 'assets/fonts/OFL-Lora.txt'),
       ]) {
-        yield LicenseEntryWithLineBreaks([family], await rootBundle.loadString(asset));
+        yield LicenseEntryWithLineBreaks([
+          family,
+        ], await rootBundle.loadString(asset));
       }
     });
   }

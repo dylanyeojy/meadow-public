@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../check_in/check_in_flow.dart';
 import '../dev/theme_gallery.dart';
 import '../screens/placeholder_screen.dart';
 import 'app_shell.dart';
@@ -26,7 +27,7 @@ GoRouter buildRouter() {
       ),
       GoRoute(
         path: Routes.checkIn,
-        builder: (context, state) => const PlaceholderScreen.checkIn(),
+        builder: (context, state) => const CheckInFlow(),
       ),
       GoRoute(
         path: Routes.themeGallery,
