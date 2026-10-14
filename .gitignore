@@ -1,52 +1,38 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
+# Meadow is three programs in one repo: the Expo app (app/), the
+# FastAPI backend (backend/), and the classifier service (classifier/).
+# The Expo app brings its own app/.gitignore when it is created.
+
+# Operating system and editors
 .DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
+Thumbs.db
+*.swp
+*.log
 .idea/
+.history/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-/coverage/
+# Node and Expo, in case anything lands outside app/
+node_modules/
+.expo/
 
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# The local copy of the MentalBERT weights, kept on this machine only
+# (837MB). Download them again with the steps in
+# classifier/README.md.
+classifier/models/
 
 # AI assistant tooling and local instructions.
 # .claude/ itself is TRACKED: it holds the CP1 specification library,
-# the recovered Section 3.6, the decision log, and the design bundle.
+# the decision log, and the design bundle.
 # Only local machine state below is excluded.
 .claude/skills/
 # Source material for the design bundle: the original import, sketches,
@@ -60,7 +46,7 @@ AGENTS.md
 GEMINI.md
 .mcp.json
 
-# Secrets
+# Secrets. Each service has a .env.example showing what it needs.
 .env
 .env.*
 !.env.example
