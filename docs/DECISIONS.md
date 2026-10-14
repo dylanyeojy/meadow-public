@@ -367,14 +367,16 @@ Conflicts between the handoff and the repo, raised 15 October 2026.
 
 ## 18. Stale spots in the repo's own docs
 
-To fix during the documentation rewrite. None changes a decision.
+Found by the audit and fixed on 15 October 2026. None changed a decision.
 
-| Where | What |
-| --- | --- |
-| 10, rating circle component | Still quotes the old glow `rgba(110,156,124,.35)`; the palette uses `sage` at 35% |
-| 10, "Implementation notes for Flutter" | Says "the twelve colour tokens"; the palette has 23 roles |
-| 10, screen 22a | Says it needs a Claude Design pass first, which d23 replaced |
-| .claude/README | Says the decision log has 23 entries; it has 26 |
-| 09, DASS-21 section | Calls showing the bands an open question; d14 settled it |
-| 02, 06, 07, 09 | Name Flutter as the client. These transcribe Locked CP1 text, so annotate them rather than rewrite |
-| README.md | Describes a Flutter app |
+| Where | What was wrong | Fix |
+| --- | --- | --- |
+| 10, rating circle component | Quoted the old glow `rgba(110,156,124,.35)` | Now `sage` at 35% (`sageGlow`) |
+| 10, "Implementation notes for Flutter" | Said "the twelve colour tokens", and was written for Flutter | Made stack-neutral, citing the 23 roles |
+| 10, typography, motion, d23 | Named Flutter APIs | Made stack-neutral |
+| 10, screen 22a | Said it needed a Claude Design pass first, which d23 replaced | Points to d23 |
+| .claude/README | Said the decision log had 23 entries | 26 |
+| 09, DASS-21 section | Called showing the bands an open question | Points to d14 |
+| 09, constraints table | Said "the Flutter app" | "The app", with CP-10 |
+| 02, 06, 07 | Name Flutter as the client, in Locked CP1 text | A CP2 note in each header, pointing to A5 in 13. The CP1 text is unchanged |
+| README.md | Described a Flutter app | Rewritten |

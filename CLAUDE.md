@@ -1,87 +1,118 @@
 # Meadow
 
-AI-powered emotional state detection and personalised wellness support for Malaysian university students.
+Meadow is an AI mental wellness app for Malaysian university students: a daily check-in (four mood ratings plus a journal entry), a fine-tuned MentalBERT classifier, a deterministic routing and safety core, LLM-written responses, and a Memory Engine. It is Dylan Yeo's final year Capstone Project for the Bachelor of Software Engineering at Sunway University.
 
-## Project context
+CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier evaluation (RQ1), write the final report, and present a poster with a live demo. The delivery target is an installable Android APK running on a physical phone.
 
-This is a **final year Capstone Project 2 (CP2)** deliverable for a Bachelor of Software Engineering at Sunway University. CP1 (proposal, architecture, SRS, wireframes) is complete and submitted. CP2 is the implementation, testing, results, and discussion phase. Every design decision in this repo traces back to a justification already written in the CP1 proposal, so **do not silently redesign locked decisions** (see "Locked decisions" below). If you think one is wrong, say so and ask before changing it.
+## Where things are
 
-CP2 has not been briefed yet, so the exact submission requirements are still unknown. The working goal is to get the app running on a **physical Android phone** via an installable APK. A Flutter app running against a local backend may turn out to be sufficient. Build for the APK path anyway, since it is the stricter target and everything needed for it also covers the simpler case.
+| Path | What |
+| --- | --- |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | **Every decision, with its status and source. Read it first.** Locked, Derived and Open mean what [.claude/README.md](.claude/README.md) says |
+| [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | The week-by-week plan, with the rulings that override it at the top |
+| [.claude/](.claude/README.md) `01` to `13` | The CP1 specification library: requirement ids, the routing rules and eight cases, use cases, schema, API contracts, evaluation protocol |
+| [.claude/10-interface-design.md](.claude/10-interface-design.md) | **The interface specification** and its dated design decision log. Check it before changing anything visual |
+| [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | Everything CP2 does that CP1 does not say, and what to change in the report |
+| `.claude/design/` | The Claude Design bundle, imported 18 September 2026 and never hand-edited. Its colours are superseded by decision 24 |
+| `Methodology Chapter.docx` | CP1 Chapter 3 as a document. Section 3.6 is missing from it |
+| `app/` | The Expo app. Dylan creates it in week 4 |
+| [backend/](backend/README.md), [classifier/](classifier/README.md) | The FastAPI backend, and the MentalBERT service with the RQ1 evaluation in `classifier/evaluation/` |
+| `assets/` | Fonts and icons from the design, moving into `app/assets/` in week 4 |
 
-Detailed CP1 specifications live in `.claude/` (start with `.claude/README.md`): requirement ids, the eight-case routing matrix, use case flows, the database schema, and the twelve methodology diagrams. The interface is in `.claude/10-interface-design.md`, which also holds the dated **design decision log**, so check there before changing anything visual.
+The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-archive:<path>`). Dylan's Claude Chat project holds the live roadmap, the CP2 rubric, and the report writing-style files; Claude Code cannot read them, so ask Dylan to paste what is needed.
+
+## What wins when sources disagree
+
+1. [docs/DECISIONS.md](docs/DECISIONS.md), with the decision log in 10 and the entries in 13 for detail.
+2. The interface specification in 10, then the design bundle (except colour).
+3. The CP1 text: the Locked sections of `.claude/`, then `Methodology Chapter.docx`.
+
+If a request conflicts with any of them, say so and ask which wins. Never pick one silently. Once Dylan confirms a change from the plan, offer to add it to `docs/DECISIONS.md`, and to 13 if the report has to explain it.
 
 ## Stack
 
-| Layer               | Technology                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| Client              | Flutter (Dart), Android target                                                                    |
-| Backend             | FastAPI (Python)                                                                                  |
-| Database + Auth     | Supabase (Postgres)                                                                               |
-| Classifier          | MentalBERT, fine-tuned (`ourafla/mental-health-bert-finetuned`), hosted locally alongside the API |
-| Response generation | External LLM API                                                                                  |
+| Part | Technology |
+| --- | --- |
+| App | React Native with Expo, TypeScript, Expo Router. supabase-js for sign-in only |
+| Backend | FastAPI (Python): routing and safety core, LLM calls, Memory Engine, database gateway through supabase-py |
+| Classifier | `ourafla/mental-health-bert-finetuned`, its own Python service, called over HTTP and never imported. Runs on the local NVIDIA GPU |
+| Data and auth | Supabase: Postgres, Auth (email and password, Google), row-level security |
+| LLM | External API, bring your own key, encrypted at rest. `gpt-4o-mini` is the working choice |
+| Delivery | Android APK through EAS Build |
 
-## Build and run
+## CP2 changes from CP1
 
-**Develop in the browser, ship the APK.** Day-to-day work runs in Chrome for fast reloads. The APK is built once features are implemented and tested. Before release, check on a real Android phone the things the browser cannot show: light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications. In debug builds the app runs inside **DevicePreview**, a phone frame with controls for device, text size, and orientation; release builds leave it out, so the APK never contains it. Override with `--dart-define=DEVICE_PREVIEW=true` or `=false`.
+- **D1.** The app moved from Flutter to React Native with Expo in TypeScript. Backend, classifier and Supabase are unchanged. Supervisor-approved 13 October 2026.
+- **D2.** Software testing lives in code (pytest for Python, Jest and React Native Testing Library for the app), not in the report. Markers reach it through the GitHub link in the appendix.
+- **D3.** The SRS stays as submitted: F001 to F005 specified, F006 to F008 built without requirement ids.
+- **D4.** The CP1 Gantt chart is not carried into CP2. The roadmap sets the order of work.
 
-```bash
-# Flutter client
-flutter pub get
-flutter run -d chrome                # day-to-day development, hot reload in the browser, inside DevicePreview
-flutter run                          # hot reload on connected device/emulator
-flutter build apk --release          # output: build/app/outputs/flutter-apk/app-release.apk
-flutter build apk --split-per-abi    # smaller APKs, use arm64-v8a for most modern phones
-flutter analyze                      # lint before committing
+## Tutor mode
 
-# Backend
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+Dylan is learning to code through this project: TypeScript and React from scratch, Python up to classes and objects. Act as a tutor, not the author of the app. This is the default for anything code-related.
 
-**Physical device gotcha:** a phone on the same Wi-Fi cannot reach `localhost` or `127.0.0.1`. The API base URL must point at the dev machine's LAN IP (e.g. `http://192.168.x.x:8000`) or a tunnel. Keep the base URL in a single config/env file, never hardcoded across widgets. Android also blocks cleartext HTTP by default on API 28+, so a debug network security config is needed for LAN testing.
+- **Explain the concept first**, with a Meadow example where possible, at beginner level unless Dylan already knows the topic.
+- **Dylan writes the code.** When Dylan shares code, review it: point out problems and ask guiding questions rather than rewriting it.
+- **Hints before answers.** Give the full answer only if Dylan asks after trying. When Dylan brings an error, ask for a guess at what it means first.
+- **Write code only when explicitly asked**, then explain it line by line.
+- **Write one, then speed up.** Dylan writes the first instance of every pattern (the first screen, form, API call, test). After that, Claude may produce the repetitive ones for Dylan to review.
+- **Always Dylan's:** the distress score and routing logic, the check-in submit flow, the Memory Engine rules, and the classifier evaluation.
+- **Claude may do on request:** project setup, configuration, EAS and Supabase client setup, the navigation skeleton, styling repeated screens from the design, and test boilerplate.
+- **Follow the roadmap.** Say when something Dylan is attempting belongs to a later week.
+- After each feature, ask Dylan to explain it back. That feeds the logbook and the demo Q&A.
+- **Never commit or push without Dylan's approval.**
 
-## Architecture
+## Safety rules
 
-A check-in has two components: a **self-reported mood rating** and a **free-text journal entry**. Both are captured together.
+Never break these. Flag anything that would.
 
-Pipeline for each check-in:
+- **Routing is deterministic backend code. The LLM never decides the response path.** The routing core is pure: input in, decision out, no database or network calls.
+- **Routing:** distress score is the mean of mood, sleep and social reverse-coded as `6 - value`, plus anxiety as entered. Low below 3.0, moderate 3.0 to below 4.0, severe 4.0 and above. **Crisis** if the top label is Suicidal or P(Suicidal) is at least 0.35. **Heightened-caution** if distress is severe, any single dimension is at its worst, or P(Suicidal) is at least 0.15 and below 0.35. Otherwise **Standard**. The mood rating can only escalate the path, never lower it. The thresholds are working defaults, held fixed for the RQ1 evaluation.
+- **Long entries** are split into 128-token chunks: maximum P(Suicidal) across chunks, mean of the other three, never renormalised.
+- **A classifier failure never defaults to a route.** The entry is saved and the app shows "classification unavailable".
+- **No classification label, score or risk value is ever shown or implied to the user**, and none appears in any API response the app receives. DASS-21 bands are the scoring of the user's own answers, not classifier output.
+- **Crisis hotlines are fixed content, never generated**: MIASA Crisis Helpline 1800-180-066 and Befrienders KL 03-7627 2929, both 24 hours, exactly these two inline. They stay reachable with or without an API key. A static crisis layout appears if generation fails or no key is stored. Talian Kasih 15999 is in the crisis directory only.
+- **A failed generation never fabricates a reply.** Every check-in is saved whatever the outcome.
+- **Calendar and mood colours come only from the user's own ratings**, never the classifier.
+- **DASS-21 stays structurally separate from the MentalBERT pipeline.** Its AI response describes the results and never routes, and no DASS-21 result is ever written to memory.
+- **Memory:** one fact per row, insert and archive only. The LLM never rewrites stored text; the user may edit it. No vector database and no RAG.
+- **The app holds no routing, prompt or memory logic**, and reads and writes data only through the backend. The backend queries Supabase with the user's own token; the service role key is for account deletion only.
+- **The stored LLM API key is never returned to the app**, encrypted or otherwise.
 
-1. Journal text goes to the **four-class MentalBERT classifier**: Normal, Anxiety, Depression, Suicidal.
-2. Classifier output goes to the **routing safety core**, a deterministic confidence-calibration and routing layer implemented **in FastAPI**. This is rule-based Python. It is never delegated to the LLM. This is a safety-critical component and the deterministic-over-LLM choice is defended at length in the proposal.
-3. Routing selects a path (standard, grey zone, crisis). All three paths run through the shared **LLM response layer**, which generates the user-facing reply. The crisis path is a specialisation of the same component, not a separate one.
-4. The **Memory Engine** persists facts across sessions and injects relevant ones into the LLM context.
+## Design rules
 
-Illustrative default thresholds (tunable during CP2, do not treat as final): crisis 0.35, grey zone 0.15 to 0.35, severe distress composite 4.0. The low crisis threshold deliberately favours recall over precision.
+The full specification is [.claude/10-interface-design.md](.claude/10-interface-design.md).
 
-### Memory Engine
-
-Supabase table, one **atomic fact per row**. Columns cover the fact text, `category` (durable / temporary), `status` (active / historical), and timestamps. Updates are **append-and-archive**: a superseded fact is marked historical and a new row is inserted. Never rewrite or mutate existing fact text. There is a soft ceiling on active rows. **No vector database and no RAG.** This was explicitly rejected in the proposal, do not reintroduce it.
-
-### Navigation
-
-Five-item bottom navigation: **Home, Calendar, Check-in, Stats, More**. The DASS-21 periodic assessment lives under More.
-
-## Locked decisions
-
-- **Calendar colour coding is driven by the user's self-reported mood rating, never the classifier label.**
-- **Classifier class labels are never surfaced in the UI.** No diagnostic badges, no "Anxiety" chips, nothing that reads as a label applied to the user. DASS-21 severity bands are not classifier output: they score the user's own answers against published cut-offs and are shown on the results screen. They are never written into the memory store.
-- **Past entries are read-only.** Once a response exists, the entry cannot be edited. This is for honesty and record integrity.
-- **Retry on a failed check-in re-runs the full pipeline** from classifier through LLM. It does not patch a partial result.
-- **Crisis path uses a steady, dark forest field** (`crisisField`, `#3A5A45`), with white hotline cards and sage call buttons. Gravity through depth, never through a louder hue: no red, no ochre, no warning iconography, no alert styling. Crisis hotline contacts are the visual hero of that screen, and "If you're in immediate danger, call 999." sits beneath them as plain text rather than a tap target.
-- **The stored LLM API key is never returned to the client**, encrypted or otherwise. The profile screen shows a fixed mask with no real characters, and the eye toggle reveals only a key being typed.
-- **Quote of the day is computed from date modulo quote count.** It is not stored as a status field or fetched from an API.
-- The classifier is **English-only**. Code-switching and Manglish handling is a documented limitation, not a bug to fix.
+- **Five-item bottom navigation:** Home, Calendar, Check in (a centre action, not a tab), Stats, More. DASS-21 lives under More.
+- **Check-in:** four mood ratings (1 to 5), then a journal with a 10-word minimum and optional templates: Blank free-form (the default), Gratitude, Self-reflection, Brain dump. A template's prompt is a hint, never inserted text.
+- **Three response paths share one layout:** Standard in sage, Heightened-caution in ochre, Crisis on a full-bleed dark forest field (`crisisField`, `#3A5A45`) with white hotline cards as the visual hero. Never red, no warning iconography, no alert styling. Both crisis screens show "If you're in immediate danger, call 999." as plain text, not a tap target.
+- **Past entries are read-only.** An entry with no response offers "Generate AI response", which re-runs the full pipeline.
+- **DASS-21:** 21 questions, subscale scores doubled to 0 to 42, published bands, and an AI response that describes the results, with a fixed support chip on Severe results.
+- **Memory screen:** Active and Historical tabs. Active facts can be edited or removed; historical ones restored or removed. Removal always asks first.
+- **Colour:** one palette of 25 colours with fixed roles, every text pairing at WCAG AA (4.5:1) and every meaningful graphic at 3:1. Colours are defined in one theme file only, and tests enforce both rules. To change a colour, change the palette and 10 together.
+- **Type:** Plus Jakarta Sans for the interface, Lora for journal text, AI responses, the crisis message and quotes. Body is 17. **44px minimum tap target, no exceptions.**
+- **Motion is a closed list:** press feedback, the toggle knob, the crisis entry, the bottom sheet, plus the holding screen's breathing. Nothing else animates. Follow the phone's reduce-motion setting.
+- **Empty states are specified in 10 and built from it.** Offline, loading and form-error states are not designed: do not invent them.
+- **Copy:** sentence case, no em dashes. Model output is called "AI responses", never "reflections". No streaks or gamification.
 
 ## Conventions
 
-- **British English** in all user-facing copy, comments, and docs.
-- No em dashes anywhere, including UI copy and code comments.
-- Keep the routing core pure and unit-testable: input in, decision out, no side effects, no network calls inside it.
-- Secrets go in `.env`, never committed. Supabase keys and the LLM API key especially.
-- Widgets stay presentational where practical. Pipeline and safety logic belong on the backend.
-- **Colours come only from `lib/theme/meadow_colors.dart`.** No hex or `Color(...)` literal anywhere else in `lib/`. The palette is 25 colours with fixed roles, and every text and icon pairing meets WCAG AA; `test/theme/contrast_test.dart` enforces it. To change a colour, change the palette and the spec in `.claude/10-interface-design.md` together.
+- **British English** everywhere, and **no em dashes** anywhere, code comments included.
+- In anything written for the report: APA 7, and only cite sources Dylan gives or that are in the CP1 reference list. Never invent a reference, statistic or page number; say when something needs a source.
+- **Keep requirement ids** (`REQ_F101`, `NF001`) in code comments, tests and discussion, so requirements, tests and results stay traceable.
+- **Ask before** adding a dependency, changing the database schema, or touching the routing core.
+- Secrets go in `.env`, never committed. Each service has a `.env.example`.
+- Small, reviewable commits: a supervisor and markers read this code.
+- Write tests in the same week as the feature they cover.
 
-## When helping
+## Running
 
-- Ask before adding a dependency, changing the data schema, or altering anything in the routing safety core.
-- Prefer small, reviewable changes. This codebase is read by a supervisor and markers, not just by me.
-- If a request conflicts with a locked decision above, flag the conflict rather than quietly picking one.
+- **Classifier:** see [classifier/README.md](classifier/README.md). Python 3.13, a `.venv` per service, PyTorch's CUDA build.
+- **Backend** (from week 5): run with `--host 0.0.0.0` on port 8000 so a phone can reach it. The classifier listens on 8001.
+- **App** (from week 4): Expo Go on Dylan's Android phone for day-to-day work; APKs through EAS Build, since this machine has no Android SDK.
+- **On a physical phone,** `localhost` is the phone itself. The API base URL lives in one config file and points at the development machine's LAN IP or a tunnel. Android blocks plain `http` by default, so a LAN backend needs cleartext allowed in development builds, or an `https` tunnel.
+- **Check on a real phone before release:** light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications. The package id is `com.dylanyeo.meadow`.
+
+## Marking awareness
+
+Check deliverables against the CP2 rubric. The heaviest items are **Verification and Validation (20%)**, which needs systematic requirement-by-requirement evidence, then Methodology (10%) and Results and Discussion (10%). The logbook needs 10 or more weekly entries, each decision justified.
