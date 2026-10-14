@@ -122,7 +122,9 @@ The three values from [.claude/README.md](../.claude/README.md).
 | CL-6 | Chunking is owned by the classifier service, not the backend | Locked | 02, figure 3.5 |
 | CL-7 | `GET /health` reports readiness | Derived | 09 |
 | CL-8 | Any non-200, timeout or malformed body is a classification failure. No inline retry, no guessed label | Derived | 09 |
-| CL-9 | Keep a local copy of the model weights, early | Locked | 12 |
+| CL-9 | Keep a local copy of the model weights, early. Done 15 October 2026, in `classifier/models/` (not in git) | Locked | 12 |
+| CL-10 | **Output order is 0 Anxiety, 1 Depression, 2 Normal, 3 Suicidal.** The model's config leaves the labels unnamed; the mapping comes from the model card's example code. Verify it on obvious sentences before the evaluation | Derived | model card, 15 October 2026 |
+| CL-11 | The tokenizer accepts 512 tokens but the model was fine-tuned at 128, so the service applies the 128-token limit and the chunking itself | Derived | model card, 15 October 2026 |
 
 ## 5. LLM response layer and safety escalation
 
