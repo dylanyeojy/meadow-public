@@ -1,11 +1,8 @@
 # Learning Roadmap
 
-> **Repo copy, saved 15 October 2026.** The live version is the Learning Roadmap tab of the Claude Doc "Meadow CP2: Decisions and Learning Roadmap" in Claude Chat, which Claude Code cannot read. Paste it again when it changes. Checked against [DECISIONS.md](DECISIONS.md) the same day: the dates and every ruling match. The text below is unchanged from Claude Chat's, except that it is missing these, which still apply:
+> **Repo copy, saved 15 October 2026.** The live version is the Learning Roadmap tab of the Claude Doc "Meadow CP2: Decisions and Learning Roadmap" in Claude Chat, which Claude Code cannot read. Paste it again when it changes. Checked against [DECISIONS.md](DECISIONS.md) the same day: the dates and every ruling match.
 >
-> - **Week 5, backend for onboarding.** Onboarding is saved through the backend (CP-10), so week 5 also needs the backend to check the user's Supabase token and a `PATCH /profile` endpoint that creates and updates the profile row.
-> - **Weeks 4 and 5, the classifier service.** Write week 4's chunking and classification as a reusable function, so the RQ1 evaluation and the live service run the same code (EV-5). Week 5 wraps it as the service, `POST /classify` and `GET /health`, which `POST /check-ins` calls.
-> - **Weeks 9 and 10, the rest of the worklist.** `13-deviations-from-cp1.md` also has B1 to B3 (redraw figure 3.11 for the new `ai_response` column, a note on the schema refinements, the `reminder_config` shape) and section D (the memory ceiling of 50 and the 60-day expiry, with their reasoning, in §3.3.7).
-> - **Ids.** "D5" below is Claude Chat's id for what DECISIONS.md calls CP-15.
+> **This copy adds four things Claude Chat's version is missing**, so paste them back there too: the backend sign-in check and `PATCH /profile` in week 5, which onboarding depends on; the classifier service in weeks 4 and 5, built from the same code as the evaluation; deviations B1 to B3 and D in week 9; and CP-15 in place of Claude Chat's id D5.
 
 Last updated 15 October 2026 · Dylan
 
@@ -17,12 +14,12 @@ Sprint plan from week 3 (12 October) to submission. Learn and build in weeks 3 t
 | --- | --- | --- | --- | --- | --- |
 | 3 | 12 to 18 Oct | Start | JavaScript refresher | RQ1 dataset: generation matrix and prompt templates; start generating entries | In progress (repository and classifier environment set up 15 Oct 2026) |
 | 4 | 19 to 25 Oct | Learn | TypeScript essentials (`countWords`), then React and Expo basics; create the Expo app; theme, tabs, static login screen | Finish and review the 100 entries; verify the label mapping; run MentalBERT and the zero-shot baseline; compute the metrics | Not started |
-| 5 | 26 Oct to 1 Nov | Build | F001 sign-in and onboarding; F002 check-in screens | Distress score and routing with pytest; POST /check-ins; calibration decision (OPEN-9); draft the RQ1 results | Not started |
+| 5 | 26 Oct to 1 Nov | Build | F001 sign-in and onboarding; F002 check-in screens | Backend sign-in check and PATCH /profile; classifier service; distress score and routing with pytest; POST /check-ins; calibration decision (OPEN-9); draft the RQ1 results | Not started |
 | 6 | 2 to 8 Nov | Build | F003 and F004: processing, response and crisis screens | LLM response call, fallbacks, static crisis layout | Not started |
 | 7 | 9 to 15 Nov | Build | F005 memory screen; F006 Home, Calendar, Day detail, Stats | Memory engine; retry (REQ_F312). Milestone: core loop works end to end | Not started |
 | Break | 16 to 22 Nov | Catch-up | Finish anything left from weeks 5 to 7; start F007 if on track | Same | Not started |
 | 8 | 23 to 29 Nov | Build | F007 DASS-21 and F008 settings; APK; feature freeze | DASS-21 scoring and AI response; finish tests and the README test map | Not started |
-| 9 | 30 Nov to 6 Dec | Report | Deviations A1 to A7 (13-deviations-from-cp1.md) | | Not started |
+| 9 | 30 Nov to 6 Dec | Report | Deviations A1 to A7, B1 to B3 and D (13-deviations-from-cp1.md) | | Not started |
 | 10 | 7 to 13 Dec | Report | Deviations C1 to C9; Chapter 4 Results and Discussion | | Not started |
 | 11 | 14 to 20 Dec | Report | Chapter 5, Abstract, appendix, full proofread | | Not started |
 | 12 | 21 to 24 Dec | Submit | Final pass; submit on or before Thursday 24 Dec (CP-22) | | Not started |
@@ -36,7 +33,7 @@ Meadow is three separate programs that talk over HTTP and JSON: TypeScript on th
 | --- | --- | --- | --- |
 | App (on the phone) | TypeScript, React Native, Expo | Screens, check-in input, calendar, stats, reminders | 3 to 8 |
 | Backend | Python, FastAPI | Routing and safety core, LLM calls, memory engine, database gateway | 5 to 8 |
-| Classifier service | Python, Hugging Face Transformers | Runs MentalBERT and returns class probabilities | 3 to 4 |
+| Classifier service | Python, Hugging Face Transformers | Runs MentalBERT and returns class probabilities | 3 to 5 |
 
 The app never runs Python. It sends a request such as "here is a check-in" to a FastAPI address and gets JSON back, which any language can do. Python stays on the server because MentalBERT needs it, the CP1 justification for FastAPI still holds, and Dylan already knows Python up to classes and objects.
 
@@ -62,7 +59,7 @@ The RQ1 evaluation needs no app, uses Python you already know, and its results f
 - [ ] Week 3: start generating entries one at a time, reviewing each against its class and the keyword rule
 - [ ] Week 4: finish 100 entries (25 per class, some over 128 tokens); send 5 per class to your second rater
 - [ ] Week 4, first: verify the label mapping (CL-10). The model's config leaves its labels unnamed; the model card gives 0 Anxiety, 1 Depression, 2 Normal, 3 Suicidal. Run a few obvious sentences through it and confirm before trusting any result
-- [ ] Week 4: script that loads the model from `classifier/models/` with [Transformers pipelines](https://huggingface.co/docs/transformers/main_classes/pipelines) and classifies every entry. The tokenizer accepts 512 tokens but the model was fine-tuned at 128, so apply the 128-token limit and chunking explicitly (CL-11)
+- [ ] Week 4: script that loads the model from `classifier/models/` with [Transformers pipelines](https://huggingface.co/docs/transformers/main_classes/pipelines) and classifies every entry. The tokenizer accepts 512 tokens but the model was fine-tuned at 128, so apply the 128-token limit and chunking explicitly (CL-11). Write the chunking and classification as one reusable function in `classifier/`, so the evaluation and the live service in week 5 run exactly the same code (EV-5)
 - [ ] Week 4: run the same entries through the zero-shot gpt-4o-mini baseline
 - [ ] Week 4: accuracy, macro F1, per-class precision and recall, confusion matrices, and Cohen's Kappa (scikit-learn), saved to `classifier/evaluation/results/` for Chapter 4
 
@@ -83,6 +80,8 @@ Four build weeks plus the break week for the whole app, in SRS order. Write test
 - [ ] Sign-in only via [Supabase with Expo React Native](https://supabase.com/docs/guides/getting-started/tutorials/with-expo-react-native) (REQ_F101 to REQ_F104)
 - [ ] Onboarding (disclaimer, profile, reminders) saved through the backend, never directly with supabase-js (CP-10; REQ_F105 to REQ_F108)
 - [ ] Mood rating, journal with the 10-word gate, template sheet (REQ_F201 to REQ_F206)
+- [ ] Python: the backend checks the user's Supabase sign-in token on every request, so row-level security applies (DATA-9). `PATCH /profile` saves the onboarding profile and reminders (`.claude/09-api-contracts.md`); how the profile row is first created is not yet specified, so decide it here (OPEN-10)
+- [ ] Python: wrap week 4's classification function as the classifier service, `POST /classify` and `GET /health` (`.claude/09-api-contracts.md`)
 - [ ] Python: distress score and routing in the backend, with `pytest` tests for all eight Table 3.2 cases ([pytest](https://docs.pytest.org/en/stable/getting-started.html))
 - [ ] Python: FastAPI `POST /check-ins` with Pydantic validation, calling the classifier and routing ([FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/))
 - [ ] Decide threshold calibration (OPEN-9) before drafting any results. CP1 Section 3.3.4 forbids calibrating on the evaluation set, yet Table 4.2 activity 8.5 plans exactly that. Record the decision
@@ -117,8 +116,8 @@ Four build weeks plus the break week for the whole app, in SRS order. Write test
 
 The app is frozen from week 9. The revision worklist is `13-deviations-from-cp1.md` in the repo, not a list rebuilt from memory. The report is submitted on or before Thursday 24 December (CP-22); the poster and demo follow on dates still to be announced.
 
-- [ ] **Week 9 (30 November to 6 December):** work through A1 to A7. A1 revises Section 3.6 against its 13 listed differences. Do not claim that no Flutter work was done (A5)
-- [ ] **Week 10 (7 to 13 December):** work through C1 to C9, then Chapter 4 Results and Discussion: RQ1 metrics against the zero-shot baseline with Suicidal recall first, RQ2 as the working system tied back to its requirements, the calibration decision (OPEN-9) recorded, and a statement that NF001 and NF003 were not validated (D5)
+- [ ] **Week 9 (30 November to 6 December):** work through A1 to A7, B1 to B3 and D. A1 revises Section 3.6 against its 13 listed differences. Do not claim that no Flutter work was done (A5). B1 redraws figure 3.11 for the new `ai_response` column on `dass21_results`. D puts the memory ceiling of 50 and the 60-day expiry, with their reasoning, into Section 3.3.7
+- [ ] **Week 10 (7 to 13 December):** work through C1 to C9, then Chapter 4 Results and Discussion: RQ1 metrics against the zero-shot baseline with Suicidal recall first, RQ2 as the working system tied back to its requirements, the calibration decision (OPEN-9) recorded, and a statement that NF001 and NF003 were not validated (CP-15)
 - [ ] **Week 11 (14 to 20 December):** Chapter 5 Conclusion and Future Work, carrying NF001 and NF003 as future work tied to that limitation and every other item tied to a stated limitation; Abstract; appendix with the GitHub link; full proofread
 - [ ] **Week 12 (21 to 24 December):** final pass, then submit on or before Thursday 24 December
 - [ ] **After 24 December (dates TBA):** poster, demo script, and a rehearsed V&V walkthrough using the README test map

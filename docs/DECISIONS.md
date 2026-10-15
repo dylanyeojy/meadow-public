@@ -363,6 +363,7 @@ Raised in the specification and not yet decided.
 | OPEN-7 | Whether closing a check-in partway asks for confirmation, since nothing is saved on the device (DATA-13). Raised 4 October 2026, not logged | session notes, 4 Oct 2026 |
 | OPEN-8 | Screen transitions are not on the closed motion list (DS-22), yet the navigation library animates them by default. CP1 §3.6.1 says only "transitions are gentle". Raised 4 October 2026, not logged | session notes, 4 Oct 2026; cp1 |
 | OPEN-9 | **CP1 contradicts itself on threshold calibration.** §3.3.4 says any calibration uses "its own labelled data, kept separate from the evaluation set"; Table 4.2's activity 8.5 calibrates "against the computed metrics" from that set. Decide before the RQ1 results are written: no calibration, calibration on separate data, or calibration on the evaluation set with the overfitting risk stated | cp1, 15 October 2026 |
+| OPEN-10 | **How a user's `profiles` row is first created.** UC001 says the system "stores the profile", and 09 has `PATCH /profile` to update it, but nothing creates the row, whose `name` is `not null`. For example, a database trigger on sign-up, or the backend creating it on the first onboarding save. Decide in week 5 | 06, 08, 09, roadmap |
 
 ## 17. Conflicts and rulings
 
