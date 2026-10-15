@@ -1,6 +1,6 @@
 # RQ1 evaluation
 
-How well does the fine-tuned MentalBERT classify private, student-style journal entries? The protocol is CP1 §3.7, transcribed in [.claude/11-evaluation-protocol.md](../../.claude/11-evaluation-protocol.md). This folder holds the dataset, the scripts that run it, and the results that go into the report.
+How well does the fine-tuned MentalBERT classify private, student-style journal entries? The protocol is Section 3.7 of the project proposal. This folder holds the dataset, the scripts that run it, and the results that go into the report.
 
 | Folder | Holds |
 | --- | --- |

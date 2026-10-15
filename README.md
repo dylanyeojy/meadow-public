@@ -8,15 +8,11 @@ Meadow is three programs that talk over HTTP and JSON: a React Native app writte
 
 | Path | What |
 | --- | --- |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Every decision in the project, with its status and source. Start here |
-| [.claude/](.claude/README.md) | The CP1 specification library: requirements, routing rules, schema, API contracts, the interface design with its decision log, and departures from CP1 |
-| `app/` | The Expo app (created in week 4 of the roadmap) |
+| `app/` | The Expo app (in progress) |
 | [backend/](backend/README.md) | The FastAPI backend: routing and safety core, LLM calls, Memory Engine, database gateway |
 | [classifier/](classifier/README.md) | The MentalBERT service, and the RQ1 evaluation in `classifier/evaluation/` |
-| `assets/` | Fonts and icons from the design, moving into `app/assets/` once the app exists |
-
-The Flutter version of the app that preceded this one is kept at the git tag `flutter-archive`.
+| [assets/](assets/README.md) | Fonts and icons from the design |
 
 ## Running
 
-Each part has its own setup steps in its README. The classifier is ready to set up now; the app and backend follow the [roadmap](docs/LEARNING-ROADMAP.md).
+Each part has its own setup steps in its README.

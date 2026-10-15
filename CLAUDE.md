@@ -23,6 +23,14 @@ CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier e
 
 The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-archive:<path>`). The report writing-style guides are in `.claude/writing-style/`, local only and not in git. Dylan's Claude Chat project holds the live roadmap; Claude Code cannot read it, so ask Dylan to paste it when it changes.
 
+## Public and private
+
+This repo stays **private** as the full working copy. When Meadow goes public, it is published as a **filtered copy** in a new repo, with the private material removed from every commit (CP-27).
+
+- **Private:** `.claude/`, `CLAUDE.md`, `Methodology Chapter.docx`, and everything in `docs/`. They stay tracked here, because GitHub is their backup. **Do not add them to `.gitignore`.**
+- **Public:** `README.md`, `app/`, `backend/`, `classifier/`, `assets/`, `supabase/`, and the config files.
+- **A public file never mentions private material** (CP-28): no links or paths into `.claude/`, `docs/` or `CLAUDE.md`, and no register ids such as CP-10. Cite requirement ids (`REQ_F302`) and proposal section numbers (Section 3.3.4) instead, in code comments as well as in READMEs.
+
 ## What wins when sources disagree
 
 1. [docs/DECISIONS.md](docs/DECISIONS.md), with the decision log in 10 and the entries in 13 for detail.
