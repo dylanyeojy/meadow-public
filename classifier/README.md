@@ -1,12 +1,12 @@
 # Classifier service
 
-Runs the fine-tuned MentalBERT model, [`ourafla/mental-health-bert-finetuned`](https://huggingface.co/ourafla/mental-health-bert-finetuned), and returns the full probability distribution over its four classes: Normal, Anxiety, Depression, Suicidal. It is a separate program the backend calls over HTTP, never a module the backend imports, so it can move to a hosted platform by changing only its URL (CP1 §3.3.3).
+Runs the fine-tuned MentalBERT model, [`ourafla/mental-health-bert-finetuned`](https://huggingface.co/ourafla/mental-health-bert-finetuned), and returns the full probability distribution over its four classes: Normal, Anxiety, Depression, Suicidal. It is a separate program the backend calls over HTTP, never a module the backend imports, so it can move to a hosted platform by changing only its URL (proposal Section 3.3.3).
 
 This folder also holds the RQ1 evaluation in [evaluation/](evaluation/README.md), which shares the service's code and environment so that the evaluation measures exactly what the app does.
 
 ## The rules it follows
 
-From [.claude/09-api-contracts.md](../.claude/09-api-contracts.md) and [.claude/02-feature-design.md](../.claude/02-feature-design.md):
+From the proposal, Section 3.3.3 and requirement `REQ_F302`:
 
 - `POST /classify` receives the journal text and nothing else: no mood values, no user id.
 - It returns all four probabilities, the top label, and the per-chunk probabilities, never just a label.
@@ -43,7 +43,7 @@ Check it against a handful of obvious sentences before trusting it. Every probab
 
 ## The model weights
 
-A local copy lives in `models/`, which is not in git (837MB, since the model ships its weights in two formats). CP1 §3.8.3 asks for one, so the project does not depend on the model staying online. To download it again:
+A local copy lives in `models/`, which is not in git (837MB, since the model ships its weights in two formats). The proposal asks for one (Section 3.8.3), so the project does not depend on the model staying online. To download it again:
 
 ```powershell
 python -c "from huggingface_hub import snapshot_download; snapshot_download('ourafla/mental-health-bert-finetuned', local_dir='models/mental-health-bert-finetuned')"

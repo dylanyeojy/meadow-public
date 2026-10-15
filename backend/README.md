@@ -1,8 +1,6 @@
 # Backend
 
-The FastAPI service at the centre of Meadow. It receives each check-in from the app, calls the classifier, runs the deterministic routing and safety core, calls the LLM, runs the Memory Engine, and is the only part of the system that reads or writes the database (CP1 §3.5.1). Built from week 5 of the roadmap.
-
-The endpoints are specified in [.claude/09-api-contracts.md](../.claude/09-api-contracts.md), the routing rules in [.claude/03-routing-safety-core.md](../.claude/03-routing-safety-core.md), and the schema in [.claude/08-database-schema.md](../.claude/08-database-schema.md).
+The FastAPI service at the centre of Meadow. It receives each check-in from the app, calls the classifier, runs the deterministic routing and safety core, calls the LLM, runs the Memory Engine, and is the only part of the system that reads or writes the database. The design follows the project proposal: the routing rules in Section 3.3.4, the response layer and Memory Engine in Sections 3.3.5 to 3.3.7, the architecture in Section 3.5.1, and the database in Section 3.5.3.
 
 ## The rules it follows
 
