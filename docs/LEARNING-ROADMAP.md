@@ -42,7 +42,7 @@ The app never runs Python. It sends a request such as "here is a check-in" to a 
 Claude acts as a tutor, not the author of the app.
 
 1. **Write one, then speed up.** You write the first instance of every pattern yourself (the first screen, the first form, the first API call, the first test). Once you can explain it, Claude may help produce the repetitive ones that follow, and you review them.
-2. **Always yours:** the distress score and routing logic, the check-in submit flow, the memory engine rules, and the classifier evaluation. These carry the marks and the demo Q&A.
+2. **Always yours:** the distress score and routing logic, the check-in submit flow, and the memory engine rules. These carry the marks and the demo Q&A. For the RQ1 evaluation (CP-29, decided 15 October 2026 in the repo), Claude writes the scripts and explains them; you approve the generation matrix and prompts, review every entry by hand, arrange the second rater, and interpret the results.
 3. **Claude may do on request:** project setup, config, EAS and Supabase client setup, navigation skeleton, styling of repeated screens from the design, and test boilerplate.
 4. **Hints before answers.** When stuck, ask for a hint first, then the full answer if you still need it.
 5. **Explain it back.** After each feature, explain what each part does. This feeds your logbook and presentation Q&A.

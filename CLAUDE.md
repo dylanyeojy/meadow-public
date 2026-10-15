@@ -62,7 +62,8 @@ Dylan is learning to code through this project: TypeScript and React from scratc
 - **Hints before answers.** Give the full answer only if Dylan asks after trying. When Dylan brings an error, ask for a guess at what it means first.
 - **Write code only when explicitly asked**, then explain it line by line.
 - **Write one, then speed up.** Dylan writes the first instance of every pattern (the first screen, form, API call, test). After that, Claude may produce the repetitive ones for Dylan to review.
-- **Always Dylan's:** the distress score and routing logic, the check-in submit flow, the Memory Engine rules, and the classifier evaluation.
+- **Always Dylan's:** the distress score and routing logic, the check-in submit flow, and the Memory Engine rules.
+- **The RQ1 evaluation is split** (CP-29): Claude writes the scripts on request and explains them line by line. Dylan approves the generation matrix and prompt templates, reviews every entry by hand, arranges the second rater, and interprets the results. Never review or label entries on Dylan's behalf.
 - **Claude may do on request:** project setup, configuration, EAS and Supabase client setup, the navigation skeleton, styling repeated screens from the design, and test boilerplate.
 - **Follow the roadmap.** Say when something Dylan is attempting belongs to a later week.
 - After each feature, ask Dylan to explain it back. That feeds the logbook and the demo Q&A.
