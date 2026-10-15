@@ -38,6 +38,8 @@ The three values from [.claude/README.md](../.claude/README.md).
 | assets | [assets/README.md](../assets/README.md) and [assets/fonts/README.md](../assets/fonts/README.md) |
 | code, test | Flutter files under `lib/` and `test/`, kept at the git tag `flutter-archive` (commit `a5b4e54`). Read one with `git show flutter-archive:lib/theme/meadow_colors.dart` |
 | roadmap | [docs/LEARNING-ROADMAP.md](LEARNING-ROADMAP.md), from Claude Chat, 12 October 2026 |
+| cp1 | [docs/cp1/](cp1/00-index.md), the submitted proposal verbatim, every chapter |
+| rubric | [docs/CP2-RUBRIC.md](CP2-RUBRIC.md), with the official PDF beside it |
 | handoff | Dylan's planning-chat handoff, pasted into the Claude Code session of 15 October 2026 |
 
 ---
@@ -66,6 +68,11 @@ The three values from [.claude/README.md](../.claude/README.md).
 | CP-18 | Python uses `venv`, `pip` and a `requirements.txt` per service. The classifier runs PyTorch's CUDA build on the development machine's NVIDIA GPU (GTX 1660 Ti, 6 GB) | Locked | Dylan, 15 October 2026 |
 | CP-19 | Dylan creates the Expo app himself in week 4 with `create-expo-app`, as the first step of the Expo tutorial. Claude configures around it on request | Locked | Dylan, 15 October 2026 |
 | CP-20 | The learning roadmap sets the order of work: RQ1 evaluation in weeks 3 and 4, build in weeks 5 to 8, report in weeks 9 to 11, flex week 12, poster and demo, submission in week 14. Where it disagrees with this register, this register wins | Locked | roadmap |
+| CP-21 | **Verification and validation (20% of the CP2 rubric) is assessed in the project demonstration and presentation, not in the written report.** CP-15 therefore stands. The roadmap's week 13 walkthrough uses the README test map | Locked | Dylan, 15 October 2026 |
+| CP-22 | **The final report is due on 24 December 2026**, with the demo and presentation around the same time | Locked | Dylan, 15 October 2026 |
+| CP-23 | **`docs/cp1/` is the verbatim record of what CP1 said**, every chapter including §3.6 and the reference list. Its Chapter 3 text matches `Methodology Chapter.docx` word for word (94 of 94 prose paragraphs; §3.6 is not in the docx, so it could not be checked). It ranks below this register and the interface specification, and above the `.claude/` transcriptions | Locked | Dylan, 15 October 2026 |
+| CP-24 | The Claude Chat decisions log and roadmap snapshots of 15 October 2026 are retired. Their D1 to D4 reasons are kept in A5 to A7, C9 and E of 13, and the roadmap copy is [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) | Locked | Dylan, 15 October 2026 |
+| CP-25 | The report writing-style guides are kept in `.claude/writing-style/`, on this machine only and not in git | Derived | 15 October 2026 |
 
 ## 2. Product and scope
 
@@ -354,7 +361,8 @@ Raised in the specification and not yet decided.
 | OPEN-5 | Where the memory update runs (FastAPI `BackgroundTasks` suggested) | 09 |
 | OPEN-6 | An API version prefix | 09 |
 | OPEN-7 | Whether closing a check-in partway asks for confirmation, since nothing is saved on the device (DATA-13). Raised 4 October 2026, not logged | session notes, 4 Oct 2026 |
-| OPEN-8 | Screen transitions are not on the closed motion list (DS-22), yet the navigation library animates them by default. Raised 4 October 2026, not logged | session notes, 4 Oct 2026 |
+| OPEN-8 | Screen transitions are not on the closed motion list (DS-22), yet the navigation library animates them by default. CP1 §3.6.1 says only "transitions are gentle". Raised 4 October 2026, not logged | session notes, 4 Oct 2026; cp1 |
+| OPEN-9 | **CP1 contradicts itself on threshold calibration.** §3.3.4 says any calibration uses "its own labelled data, kept separate from the evaluation set"; Table 4.2's activity 8.5 calibrates "against the computed metrics" from that set. Decide before the RQ1 results are written: no calibration, calibration on separate data, or calibration on the evaluation set with the overfitting risk stated | cp1, 15 October 2026 |
 
 ## 17. Conflicts and rulings
 

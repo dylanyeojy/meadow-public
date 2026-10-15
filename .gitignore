@@ -39,6 +39,9 @@ classifier/models/
 # reference PDFs and zips. Around 16MB of binaries, kept local only.
 .claude/design/meadow-mental-wellness-app/uploads/
 .claude/settings.local.json
+# Report writing-style guides, kept local: they are notes for drafting
+# prose, not part of the software.
+.claude/writing-style/
 .claude/.headroom*
 .agents/
 skills-lock.json

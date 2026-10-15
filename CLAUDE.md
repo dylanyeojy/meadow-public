@@ -12,20 +12,22 @@ CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier e
 | [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | The week-by-week plan, with the rulings that override it at the top |
 | [.claude/](.claude/README.md) `01` to `13` | The CP1 specification library: requirement ids, the routing rules and eight cases, use cases, schema, API contracts, evaluation protocol |
 | [.claude/10-interface-design.md](.claude/10-interface-design.md) | **The interface specification** and its dated design decision log. Check it before changing anything visual |
-| [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | Everything CP2 does that CP1 does not say, and what to change in the report |
+| [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | **Everything CP2 does that CP1 does not say, and what to change in the report.** The tracker for report revisions |
+| [docs/cp1/](docs/cp1/00-index.md) | **The submitted proposal, verbatim**, every chapter, including §3.6 and the reference list. Quote it rather than paraphrasing from memory |
+| [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md) | The CP2 marking rubric, with the official PDF beside it |
 | `.claude/design/` | The Claude Design bundle, imported 18 September 2026 and never hand-edited. Its colours are superseded by decision 24 |
-| `Methodology Chapter.docx` | CP1 Chapter 3 as a document. Section 3.6 is missing from it |
+| `Methodology Chapter.docx` | CP1 Chapter 3 as a document, without §3.6 |
 | `app/` | The Expo app. Dylan creates it in week 4 |
 | [backend/](backend/README.md), [classifier/](classifier/README.md) | The FastAPI backend, and the MentalBERT service with the RQ1 evaluation in `classifier/evaluation/` |
 | `assets/` | Fonts and icons from the design, moving into `app/assets/` in week 4 |
 
-The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-archive:<path>`). Dylan's Claude Chat project holds the live roadmap, the CP2 rubric, and the report writing-style files; Claude Code cannot read them, so ask Dylan to paste what is needed.
+The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-archive:<path>`). The report writing-style guides are in `.claude/writing-style/`, local only and not in git. Dylan's Claude Chat project holds the live roadmap; Claude Code cannot read it, so ask Dylan to paste it when it changes.
 
 ## What wins when sources disagree
 
 1. [docs/DECISIONS.md](docs/DECISIONS.md), with the decision log in 10 and the entries in 13 for detail.
 2. The interface specification in 10, then the design bundle (except colour).
-3. The CP1 text: the Locked sections of `.claude/`, then `Methodology Chapter.docx`.
+3. The CP1 text: [docs/cp1/](docs/cp1/00-index.md) verbatim, then the Locked sections of `.claude/`, which transcribe it.
 
 If a request conflicts with any of them, say so and ask which wins. Never pick one silently. Once Dylan confirms a change from the plan, offer to add it to `docs/DECISIONS.md`, and to 13 if the report has to explain it.
 
@@ -98,7 +100,7 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 ## Conventions
 
 - **British English** everywhere, and **no em dashes** anywhere, code comments included.
-- In anything written for the report: APA 7, and only cite sources Dylan gives or that are in the CP1 reference list. Never invent a reference, statistic or page number; say when something needs a source.
+- In anything written for the report: APA 7, and only cite sources Dylan gives or that are in the CP1 reference list, [docs/cp1/references.md](docs/cp1/references.md). Never invent a reference, statistic or page number; say when something needs a source.
 - **Keep requirement ids** (`REQ_F101`, `NF001`) in code comments, tests and discussion, so requirements, tests and results stay traceable.
 - **Ask before** adding a dependency, changing the database schema, or touching the routing core.
 - Secrets go in `.env`, never committed. Each service has a `.env.example`.
@@ -115,4 +117,8 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 
 ## Marking awareness
 
-Check deliverables against the CP2 rubric. The heaviest items are **Verification and Validation (20%)**, which needs systematic requirement-by-requirement evidence, then Methodology (10%) and Results and Discussion (10%). The logbook needs 10 or more weekly entries, each decision justified.
+Check deliverables against [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md). The mark is the logbook (10%), the final report (40%, due 24 December 2026), and the presentation and demonstration (50%).
+
+- **Verification and Validation (20%), the heaviest single item, is assessed in the demo**, not the report: systematic requirement-by-requirement verification, a working demonstration, and an honest critical evaluation. The README test map, built in week 8, is its traceability matrix, so every test should name the requirement id it covers.
+- In the report, Chapter 3 Methodology and Chapter 4 Result and Discussion are 10% each.
+- The logbook needs 10 or more weekly entries, each decision justified.
