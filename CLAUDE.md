@@ -25,11 +25,7 @@ The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-
 
 ## Public and private
 
-This repo stays **private** as the full working copy. When Meadow goes public, it is published as a **filtered copy** in a new repo, with the private material removed from every commit (CP-27).
-
-- **Private:** `.claude/`, `CLAUDE.md`, `Methodology Chapter.docx`, and everything in `docs/`. They stay tracked here, because GitHub is their backup. **Do not add them to `.gitignore`.**
-- **Public:** `README.md`, `app/`, `backend/`, `classifier/`, `assets/`, `supabase/`, and the config files.
-- **A public file never mentions private material** (CP-28): no links or paths into `.claude/`, `docs/` or `CLAUDE.md`, and no register ids such as CP-10. Cite requirement ids (`REQ_F302`) and proposal section numbers (Section 3.3.4) instead, in code comments as well as in READMEs.
+**Everything in this repo is written to be public** (CP-27), including `.claude/`, `CLAUDE.md`, the docx and `docs/`, so anything committed can be read by markers, employers and anyone else. The repo itself goes public when Dylan chooses. The only exception is `.claude/writing-style/`, which stays local and out of git. Never commit secrets: `.env` files are ignored, and each service has an `.env.example`.
 
 ## What wins when sources disagree
 
