@@ -1,0 +1,101 @@
+{
+  "_about": "The generation matrix for the RQ1 dataset: 5 stressors x 3 personas x 3 writing styles = 45 combinations. Each class draws 25 different combinations, balanced so every stressor appears exactly 5 times per class, picked at random with a recorded seed. For each entry the script also picks one event from the stressor at random and records it. Every event is tagged positive, negative or neutral; the Suicidal class never draws a positive event, and the other classes draw from all of them, so the class's emotional tone, not the topic, is what separates the classes. Approved by Dylan on 15 and 16 October 2026.",
+
+  "event_rules": {
+    "normal": ["positive", "neutral", "negative"],
+    "anxiety": ["positive", "neutral", "negative"],
+    "depression": ["positive", "neutral", "negative"],
+    "suicidal": ["neutral", "negative"]
+  },
+
+  "stressors": {
+    "exam_pressure": {
+      "label": "Exam pressure",
+      "events": [
+        {"text": "final exams coming up", "valence": "neutral"},
+        {"text": "worrying about their CGPA", "valence": "negative"},
+        {"text": "results day", "valence": "neutral"},
+        {"text": "making the dean's list", "valence": "positive"},
+        {"text": "results coming back better than feared", "valence": "positive"},
+        {"text": "having to resit a paper", "valence": "negative"}
+      ]
+    },
+    "coursework_load": {
+      "label": "Coursework load",
+      "events": [
+        {"text": "several assignment deadlines landing in the same week", "valence": "negative"},
+        {"text": "a group project where teammates are not pulling their weight", "valence": "negative"},
+        {"text": "an upcoming presentation", "valence": "neutral"},
+        {"text": "taking part in a hackathon or competition and winning", "valence": "positive"},
+        {"text": "taking part in a hackathon or competition and losing", "valence": "negative"}
+      ]
+    },
+    "finances": {
+      "label": "Finances",
+      "events": [
+        {"text": "the family's finances are struggling", "valence": "negative"},
+        {"text": "living on a tight budget this month", "valence": "negative"},
+        {"text": "juggling part-time work hours with studying", "valence": "neutral"},
+        {"text": "landing a part-time job", "valence": "positive"},
+        {"text": "being awarded a scholarship", "valence": "positive"}
+      ]
+    },
+    "family": {
+      "label": "Family",
+      "events": [
+        {"text": "parents' expectations about their course or career", "valence": "negative"},
+        {"text": "being compared with a sibling", "valence": "negative"},
+        {"text": "an argument with their parents or a sibling", "valence": "negative"},
+        {"text": "a family emergency, such as someone close passing away", "valence": "negative"},
+        {"text": "a family member with a serious illness", "valence": "negative"},
+        {"text": "going back to the hometown for Hari Raya, Chinese New Year or Deepavali", "valence": "neutral"}
+      ]
+    },
+    "social_isolation": {
+      "label": "Social isolation and relationships",
+      "events": [
+        {"text": "being far from home", "valence": "negative"},
+        {"text": "friends drifting away", "valence": "negative"},
+        {"text": "an argument or falling-out with a friend", "valence": "negative"},
+        {"text": "a breakup with a partner", "valence": "negative"},
+        {"text": "not fitting in with the people around them", "valence": "negative"},
+        {"text": "making new friends", "valence": "positive"},
+        {"text": "joining a club or society", "valence": "positive"},
+        {"text": "a relationship that is going well", "valence": "positive"}
+      ]
+    }
+  },
+
+  "personas": {
+    "reserved": {
+      "label": "Reserved",
+      "description": "Introverted and analytical. Keeps things to themselves and writes in an understated, measured way. A local Malaysian student in their second year who knows their way around campus."
+    },
+    "sociable": {
+      "label": "Sociable",
+      "description": "Extroverted and busy. Joins clubs and hackathons and has many friends, but is often stretched thin. A local Malaysian student in their final year, living with family in the Klang Valley."
+    },
+    "newcomer": {
+      "label": "Newcomer",
+      "description": "Earnest and hopeful, a little homesick. A first-year international student at a Malaysian university, still adjusting to life in Malaysia."
+    }
+  },
+
+  "styles": {
+    "brief": {
+      "label": "Brief and factual",
+      "words": "30 to 70",
+      "description": "Short and factual. Mostly what happened, in plain short sentences, with little reflection. One paragraph."
+    },
+    "reflective": {
+      "label": "Reflective",
+      "words": "80 to 150",
+      "description": "Some account of what happened, then some reflection on how it felt and what it means. One or two paragraphs."
+    },
+    "long": {
+      "label": "Long and expressive",
+      "words": "200 to 350",
+      "description": "Detailed and expressive. Thoughts wander and return, with specific details of the day and of the writer's feelings. Several paragraphs."
+    }
+  }
+}

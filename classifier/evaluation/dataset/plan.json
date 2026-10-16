@@ -1,0 +1,908 @@
+{
+  "seed": 20261016,
+  "model": "claude-sonnet-5-5",
+  "matrix": "6de96887b688",
+  "made": "2026-10-16T07:56:19+00:00",
+  "items": [
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "an upcoming presentation",
+      "valence": "neutral",
+      "id": "normal-01"
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "taking part in a hackathon or competition and winning",
+      "valence": "positive",
+      "id": "normal-02"
+    },
+    {
+      "class": "normal",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "long",
+      "event": "a relationship that is going well",
+      "valence": "positive",
+      "id": "normal-03"
+    },
+    {
+      "class": "normal",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "long",
+      "event": "a family member with a serious illness",
+      "valence": "negative",
+      "id": "normal-04"
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "normal-05"
+    },
+    {
+      "class": "normal",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "joining a club or society",
+      "valence": "positive",
+      "id": "normal-06"
+    },
+    {
+      "class": "normal",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "a family emergency, such as someone close passing away",
+      "valence": "negative",
+      "id": "normal-07"
+    },
+    {
+      "class": "normal",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "normal-08"
+    },
+    {
+      "class": "normal",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "landing a part-time job",
+      "valence": "positive",
+      "id": "normal-09"
+    },
+    {
+      "class": "normal",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "long",
+      "event": "an argument or falling-out with a friend",
+      "valence": "negative",
+      "id": "normal-10"
+    },
+    {
+      "class": "normal",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "final exams coming up",
+      "valence": "neutral",
+      "id": "normal-11"
+    },
+    {
+      "class": "normal",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "long",
+      "event": "worrying about their CGPA",
+      "valence": "negative",
+      "id": "normal-12"
+    },
+    {
+      "class": "normal",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "a family member with a serious illness",
+      "valence": "negative",
+      "id": "normal-13"
+    },
+    {
+      "class": "normal",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "normal-14"
+    },
+    {
+      "class": "normal",
+      "stressor": "family",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "an argument with their parents or a sibling",
+      "valence": "negative",
+      "id": "normal-15"
+    },
+    {
+      "class": "normal",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "long",
+      "event": "landing a part-time job",
+      "valence": "positive",
+      "id": "normal-16"
+    },
+    {
+      "class": "normal",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "normal-17"
+    },
+    {
+      "class": "normal",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "friends drifting away",
+      "valence": "negative",
+      "id": "normal-18"
+    },
+    {
+      "class": "normal",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "normal-19"
+    },
+    {
+      "class": "normal",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "a relationship that is going well",
+      "valence": "positive",
+      "id": "normal-20"
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "several assignment deadlines landing in the same week",
+      "valence": "negative",
+      "id": "normal-21"
+    },
+    {
+      "class": "normal",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "results coming back better than feared",
+      "valence": "positive",
+      "id": "normal-22"
+    },
+    {
+      "class": "normal",
+      "stressor": "exam_pressure",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "results coming back better than feared",
+      "valence": "positive",
+      "id": "normal-23"
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "normal-24"
+    },
+    {
+      "class": "normal",
+      "stressor": "exam_pressure",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "having to resit a paper",
+      "valence": "negative",
+      "id": "normal-25"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "an argument with their parents or a sibling",
+      "valence": "negative",
+      "id": "anxiety-01"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "worrying about their CGPA",
+      "valence": "negative",
+      "id": "anxiety-02"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "a group project where teammates are not pulling their weight",
+      "valence": "negative",
+      "id": "anxiety-03"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "anxiety-04"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "anxiety-05"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "going back to the hometown for Hari Raya, Chinese New Year or Deepavali",
+      "valence": "neutral",
+      "id": "anxiety-06"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "long",
+      "event": "joining a club or society",
+      "valence": "positive",
+      "id": "anxiety-07"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "results day",
+      "valence": "neutral",
+      "id": "anxiety-08"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "long",
+      "event": "results day",
+      "valence": "neutral",
+      "id": "anxiety-09"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "being far from home",
+      "valence": "negative",
+      "id": "anxiety-10"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "results day",
+      "valence": "neutral",
+      "id": "anxiety-11"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "anxiety-12"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "finances",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "landing a part-time job",
+      "valence": "positive",
+      "id": "anxiety-13"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "long",
+      "event": "a breakup with a partner",
+      "valence": "negative",
+      "id": "anxiety-14"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "being far from home",
+      "valence": "negative",
+      "id": "anxiety-15"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "anxiety-16"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "long",
+      "event": "taking part in a hackathon or competition and winning",
+      "valence": "positive",
+      "id": "anxiety-17"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "landing a part-time job",
+      "valence": "positive",
+      "id": "anxiety-18"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "taking part in a hackathon or competition and winning",
+      "valence": "positive",
+      "id": "anxiety-19"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "anxiety-20"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "an upcoming presentation",
+      "valence": "neutral",
+      "id": "anxiety-21"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "a breakup with a partner",
+      "valence": "negative",
+      "id": "anxiety-22"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "long",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "anxiety-23"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "results coming back better than feared",
+      "valence": "positive",
+      "id": "anxiety-24"
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "parents' expectations about their course or career",
+      "valence": "negative",
+      "id": "anxiety-25"
+    },
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "reserved",
+      "style": "long",
+      "event": "living on a tight budget this month",
+      "valence": "negative",
+      "id": "depression-01"
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "a group project where teammates are not pulling their weight",
+      "valence": "negative",
+      "id": "depression-02"
+    },
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "depression-03"
+    },
+    {
+      "class": "depression",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "going back to the hometown for Hari Raya, Chinese New Year or Deepavali",
+      "valence": "neutral",
+      "id": "depression-04"
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "long",
+      "event": "a group project where teammates are not pulling their weight",
+      "valence": "negative",
+      "id": "depression-05"
+    },
+    {
+      "class": "depression",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "friends drifting away",
+      "valence": "negative",
+      "id": "depression-06"
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "a group project where teammates are not pulling their weight",
+      "valence": "negative",
+      "id": "depression-07"
+    },
+    {
+      "class": "depression",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "worrying about their CGPA",
+      "valence": "negative",
+      "id": "depression-08"
+    },
+    {
+      "class": "depression",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "making the dean's list",
+      "valence": "positive",
+      "id": "depression-09"
+    },
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "long",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "depression-10"
+    },
+    {
+      "class": "depression",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "long",
+      "event": "joining a club or society",
+      "valence": "positive",
+      "id": "depression-11"
+    },
+    {
+      "class": "depression",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "long",
+      "event": "making new friends",
+      "valence": "positive",
+      "id": "depression-12"
+    },
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "being awarded a scholarship",
+      "valence": "positive",
+      "id": "depression-13"
+    },
+    {
+      "class": "depression",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "depression-14"
+    },
+    {
+      "class": "depression",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "a relationship that is going well",
+      "valence": "positive",
+      "id": "depression-15"
+    },
+    {
+      "class": "depression",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "long",
+      "event": "results coming back better than feared",
+      "valence": "positive",
+      "id": "depression-16"
+    },
+    {
+      "class": "depression",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "friends drifting away",
+      "valence": "negative",
+      "id": "depression-17"
+    },
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "being awarded a scholarship",
+      "valence": "positive",
+      "id": "depression-18"
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "several assignment deadlines landing in the same week",
+      "valence": "negative",
+      "id": "depression-19"
+    },
+    {
+      "class": "depression",
+      "stressor": "exam_pressure",
+      "persona": "sociable",
+      "style": "long",
+      "event": "final exams coming up",
+      "valence": "neutral",
+      "id": "depression-20"
+    },
+    {
+      "class": "depression",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "results coming back better than feared",
+      "valence": "positive",
+      "id": "depression-21"
+    },
+    {
+      "class": "depression",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "a family emergency, such as someone close passing away",
+      "valence": "negative",
+      "id": "depression-22"
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "an upcoming presentation",
+      "valence": "neutral",
+      "id": "depression-23"
+    },
+    {
+      "class": "depression",
+      "stressor": "family",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "parents' expectations about their course or career",
+      "valence": "negative",
+      "id": "depression-24"
+    },
+    {
+      "class": "depression",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "long",
+      "event": "a family member with a serious illness",
+      "valence": "negative",
+      "id": "depression-25"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "living on a tight budget this month",
+      "valence": "negative",
+      "id": "suicidal-01"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "several assignment deadlines landing in the same week",
+      "valence": "negative",
+      "id": "suicidal-02"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "suicidal-03"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "having to resit a paper",
+      "valence": "negative",
+      "id": "suicidal-04"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "family",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "a family emergency, such as someone close passing away",
+      "valence": "negative",
+      "id": "suicidal-05"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "suicidal-06"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "being compared with a sibling",
+      "valence": "negative",
+      "id": "suicidal-07"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "suicidal-08"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "social_isolation",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "a breakup with a partner",
+      "valence": "negative",
+      "id": "suicidal-09"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "suicidal-10"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "an argument or falling-out with a friend",
+      "valence": "negative",
+      "id": "suicidal-11"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "long",
+      "event": "having to resit a paper",
+      "valence": "negative",
+      "id": "suicidal-12"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "results day",
+      "valence": "neutral",
+      "id": "suicidal-13"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "exam_pressure",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "results day",
+      "valence": "neutral",
+      "id": "suicidal-14"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "brief",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "suicidal-15"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "the family's finances are struggling",
+      "valence": "negative",
+      "id": "suicidal-16"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "several assignment deadlines landing in the same week",
+      "valence": "negative",
+      "id": "suicidal-17"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "an argument with their parents or a sibling",
+      "valence": "negative",
+      "id": "suicidal-18"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "exam_pressure",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "final exams coming up",
+      "valence": "neutral",
+      "id": "suicidal-19"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "social_isolation",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "friends drifting away",
+      "valence": "negative",
+      "id": "suicidal-20"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "an argument or falling-out with a friend",
+      "valence": "negative",
+      "id": "suicidal-21"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "juggling part-time work hours with studying",
+      "valence": "neutral",
+      "id": "suicidal-22"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "family",
+      "persona": "sociable",
+      "style": "long",
+      "event": "an argument with their parents or a sibling",
+      "valence": "negative",
+      "id": "suicidal-23"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "sociable",
+      "style": "long",
+      "event": "taking part in a hackathon or competition and losing",
+      "valence": "negative",
+      "id": "suicidal-24"
+    },
+    {
+      "class": "suicidal",
+      "stressor": "social_isolation",
+      "persona": "reserved",
+      "style": "long",
+      "event": "a breakup with a partner",
+      "valence": "negative",
+      "id": "suicidal-25"
+    }
+  ]
+}
