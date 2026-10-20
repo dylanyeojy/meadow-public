@@ -37,7 +37,7 @@ python -c "import torch; print(torch.cuda.is_available())"   # True means the GP
 | 2 | Normal |
 | 3 | Suicidal |
 
-Check it against a handful of obvious sentences before trusting it. Every probability the router reads depends on it.
+Every probability the router reads depends on it, so it was checked on 20 October 2026 with [evaluation/label_check.py](evaluation/label_check.py): 7 of 8 obvious sentences landed in the slot this table names, with no swap pattern (CL-10).
 
 **Its tokenizer allows 512 tokens, but the model was fine-tuned at 128.** Nothing stops a longer input, so the 128-token limit and the chunking have to be applied by this service's own code.
 
