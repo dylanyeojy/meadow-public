@@ -12,7 +12,7 @@ Sprint plan from week 3 (12 October) to submission. Learn and build in weeks 3 t
 
 | Week | Dates | Stage | App (TypeScript) | Model and server (Python) | Status |
 | --- | --- | --- | --- | --- | --- |
-| 3 | 12 to 18 Oct | Start | JavaScript refresher | RQ1 dataset: generation matrix and prompt templates; start generating entries | In progress (repository and classifier environment set up 15 Oct 2026) |
+| 3 | 12 to 18 Oct | Start | JavaScript refresher | RQ1 dataset: generation matrix and prompt templates; start generating entries | Model side done: dataset frozen 20 Oct 2026 |
 | 4 | 19 to 25 Oct | Learn | TypeScript essentials (`countWords`), then React and Expo basics; create the Expo app; theme, tabs, static login screen | Finish and review the 100 entries; verify the label mapping; run MentalBERT and the zero-shot baseline; compute the metrics | Not started |
 | 5 | 26 Oct to 1 Nov | Build | F001 sign-in and onboarding; F002 check-in screens | Backend sign-in check and PATCH /profile; classifier service; distress score and routing with pytest; POST /check-ins; calibration decision (OPEN-9); draft the RQ1 results | Not started |
 | 6 | 2 to 8 Nov | Build | F003 and F004: processing, response and crisis screens | LLM response call, fallbacks, static crisis layout | Not started |
@@ -55,10 +55,10 @@ The RQ1 evaluation needs no app, uses Python you already know, and its results f
 **Model (Python), following Section 3.7**
 
 - [x] Environment ready (15 October 2026): `classifier/` in the repo, Python 3.13 venv, PyTorch 2.11 with CUDA on the GTX 1660 Ti, and the model weights downloaded to `classifier/models/`, which mitigates CP1 risk R3
-- [ ] Week 3: generation matrix (stressor × persona × writing style) and one prompt template per class, in `classifier/evaluation/dataset/`
-- [ ] Week 3: start generating entries one at a time, reviewing each against its class and the keyword rule
-- [ ] Week 4: finish 100 entries (25 per class, some over 128 tokens); send 5 per class to your second rater
-- [ ] Week 4, first: verify the label mapping (CL-10). The model's config leaves its labels unnamed; the model card gives 0 Anxiety, 1 Depression, 2 Normal, 3 Suicidal. Run a few obvious sentences through it and confirm before trusting any result
+- [x] Week 3: generation matrix (stressor × persona × writing style) and one prompt template per class, in `classifier/evaluation/generation/`
+- [x] Week 3: start generating entries one at a time, reviewing each against its class and the keyword rule
+- [x] Week 4: finish 100 entries (25 per class, some over 128 tokens); send 5 per class to your second rater. Done 20 October 2026: dataset frozen (CP-36); rater 1 κ = 0.67, rater 2 κ = 0.87 (CP-35)
+- [x] Week 4, first: verify the label mapping (CL-10). The model's config leaves its labels unnamed; the model card gives 0 Anxiety, 1 Depression, 2 Normal, 3 Suicidal. Run a few obvious sentences through it and confirm before trusting any result. Done 20 October 2026: 7 of 8 in the card's slots, no swap pattern
 - [ ] Week 4: script that loads the model from `classifier/models/` with [Transformers pipelines](https://huggingface.co/docs/transformers/main_classes/pipelines) and classifies every entry. The tokenizer accepts 512 tokens but the model was fine-tuned at 128, so apply the 128-token limit and chunking explicitly (CL-11). Write the chunking and classification as one reusable function in `classifier/`, so the evaluation and the live service in week 5 run exactly the same code (EV-5)
 - [ ] Week 4: run the same entries through the zero-shot gpt-4o-mini baseline
 - [ ] Week 4: accuracy, macro F1, per-class precision and recall, confusion matrices, and Cohen's Kappa (scikit-learn), saved to `classifier/evaluation/results/` for Chapter 4

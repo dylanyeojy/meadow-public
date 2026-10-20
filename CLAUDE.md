@@ -25,7 +25,7 @@ The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-
 
 ## Public and private
 
-**Everything in this repo is written to be public** (CP-27), including `.claude/`, `CLAUDE.md`, the docx and `docs/`, so anything committed can be read by markers, employers and anyone else. The repo itself goes public when Dylan chooses. The only exception is `.claude/writing-style/`, which stays local and out of git. Never commit secrets: `.env` files are ignored, and each service has an `.env.example`.
+**This repo is private; the public repo will be a clean copy** (CP-37). `.claude/`, `docs/` and `Methodology Chapter.docx` stay private, but they are still committed here, so they keep their backup and history. Do not gitignore them. When Dylan goes public, a separate repo is made from the code without those paths, and README links into `docs/` are fixed then. So code, READMEs and tests should stand on their own without `docs/` or `.claude/`. `.claude/writing-style/` and `.claude/skills/` stay local and out of git. Never commit secrets: `.env` files are ignored, and each service has an `.env.example`.
 
 ## What wins when sources disagree
 
