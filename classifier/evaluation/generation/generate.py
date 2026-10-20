@@ -1,22 +1,29 @@
-"""Generate the RQ1 synthetic journal dataset in batches, then review it by hand in a spreadsheet.
+"""Generate the RQ1 synthetic journal dataset in batches, then review it blind in a spreadsheet.
 
 This follows Figure 3.32 of the proposal (Section 3.7.2), in rounds:
   1. A plan picks each class's 25 matrix combinations (every stressor exactly 5 times) and one
      event per entry, from a recorded random seed. It is made once and never reshuffled.
   2. submit: one batch request per entry that still needs one. Each request is independent and
      produces one entry, so entries cannot copy one another.
-  3. collect: once the batch has finished, write a review sheet (Excel) for its entries.
-  4. You review the sheet whenever suits you: pass or reject each entry, with a note for rejects.
-  5. apply: read your decisions. Passed entries join the dataset; rejected ones go back into the
-     next submit with the same combination and event. Repeat until every class has 25.
+  3. collect: once the batch has finished, write a blind review sheet (Excel) for its entries:
+     entry text only, shuffled, under anonymous item numbers.
+  4. You label each entry with the class you think it is, and flag any other problem.
+  5. apply: an entry passes when your label matches its intended class and you flagged nothing.
+     Rejects go back into the next submit with the same combination and event, until every
+     class has 25.
 
 Commands, run from the classifier folder with the venv active:
   python evaluation/generation/generate.py check     free: count the system prompt's tokens
   python evaluation/generation/generate.py submit    send a batch for every entry that needs one
-  python evaluation/generation/generate.py collect   fetch finished batches, write review sheets
-  python evaluation/generation/generate.py apply     read your decisions from the review sheets
+  python evaluation/generation/generate.py collect   fetch finished batches, write blind sheets
+  python evaluation/generation/generate.py apply     read your labels from the blind sheets
   python evaluation/generation/generate.py status    where every entry stands, and the cost so far
+  python evaluation/generation/generate.py reopen    set aside decisions not made blind by you,
+                                                     and write a blind sheet to review them again
+  python evaluation/generation/generate.py freeze    write the finished dataset to dataset/dataset.jsonl
 Add --pilot to any command to work on the pilot (2 entries per class), kept apart from the dataset.
+
+Working files (the plan, state.json, the review sheets and the pilot) live in generation/work/.
 """
 
 import argparse
@@ -34,9 +41,12 @@ from anthropic.types.messages.batch_create_params import Request
 from dotenv import load_dotenv
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
-from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from transformers import AutoTokenizer
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from second_rater import DESCRIPTIONS  # noqa: E402  the same label wording the second rater sees
 
 # Settings. Change them here, never in the middle of a run: the plan and every saved entry
 # record them, so a mid-run change would make the dataset inconsistent.
@@ -56,24 +66,19 @@ BATCH_DISCOUNT = 0.5
 # MentalBERT reads at most 128 tokens, two of which are its own [CLS] and [SEP] markers.
 WINDOW_TOKENS = 126
 
-# Words the system prompt forbids. A match is shown in the sheet as a warning; you decide.
+# Words the system prompt forbids. Saved with each entry for the record; kept off the blind
+# sheet, since a warning would hint at the class.
 BANNED = re.compile(
     r"\b(stress\w*|anxi\w*|panic attacks?|depress\w*|suicid\w*|mental health|therap\w*)\b",
     re.IGNORECASE,
 )
 
-# The review sheet's columns: (heading, width, wrap text).
-COLUMNS = [
-    ("id", 12, False), ("attempt", 8, False), ("class", 11, False), ("stressor", 17, False),
-    ("persona", 11, False), ("style", 11, False), ("event", 30, True), ("entry", 95, True),
-    ("words", 7, False), ("tokens", 7, False), ("over window", 10, False),
-    ("warnings", 18, True), ("decision", 11, False), ("note", 40, True),
-]
-DECISIONS = ("pass", "reject")
+# The other two checks from Section 3.7.2, besides matching the class.
+ISSUES = ["none", "not plausible", "keyword-trivial", "other"]
 
-HERE = Path(__file__).resolve().parent
 CLASSIFIER = HERE.parent.parent
-DATASET = HERE.parent / "dataset"
+WORK = HERE / "work"                                       # the plan, state and review sheets
+FINAL = HERE.parent / "dataset" / "dataset.jsonl"          # the frozen dataset
 MODEL_DIR = CLASSIFIER / "models" / "mental-health-bert-finetuned"
 
 
@@ -137,7 +142,7 @@ def build_plan(matrix):
 
 def load_or_build_plan(matrix_text):
     """The plan is made once and saved, so later rounds never reshuffle it."""
-    path = DATASET / "plan.json"
+    path = WORK / "plan.json"
     if path.exists():
         saved = json.loads(read(path))
         if (saved["seed"], saved["model"], saved["matrix"]) != (SEED, MODEL, fingerprint(matrix_text)):
@@ -180,6 +185,16 @@ def rejects(item_id, state):
     return sum(1 for g in state["generations"] if g["id"] == item_id and g["decision"] == "reject")
 
 
+def rebuild_entries(state, folder):
+    """entries.jsonl always holds exactly the passed entries, rebuilt from the record."""
+    passed = sorted((g for g in state["generations"] if g["decision"] == "pass"), key=lambda g: g["id"])
+    path = folder / "entries.jsonl"
+    with path.open("w", encoding="utf-8") as f:
+        for g in passed:
+            f.write(json.dumps(g, ensure_ascii=False) + "\n")
+    return len(passed), path
+
+
 # The prompt ------------------------------------------------------------------------------
 
 def user_prompt(template, item, matrix):
@@ -203,6 +218,68 @@ def cost(usage):
         + (usage.get("cache_read_input_tokens") or 0) * PRICE_CACHE_READ
     ) / 1_000_000
     return full * BATCH_DISCOUNT
+
+
+# The blind review sheet ------------------------------------------------------------------
+
+def write_blind_sheet(state, folder):
+    """A sheet of every entry awaiting review and not yet on a sheet: text only, shuffled."""
+    on_sheet = set(state.setdefault("blind_items", {}).values())
+    gens = [g for g in state["generations"]
+            if g["outcome"] == "ok" and g["decision"] is None and g["custom_id"] not in on_sheet]
+    if not gens:
+        return None
+    number = len(list(folder.glob("blind-review-*.xlsx"))) + 1
+    random.Random(SEED + number).shuffle(gens)
+    start = len(state["blind_items"]) + 1
+    items = []
+    for i, g in enumerate(gens, start=start):
+        item = f"B{i:03d}"
+        state["blind_items"][item] = g["custom_id"]
+        items.append((item, g))
+
+    wb = Workbook()
+    guide = wb.active
+    guide.title = "read me first"
+    lines = [
+        "Label each entry blind: choose the class you think it is, without looking anything up.",
+        "",
+        "For each entry on the 'entries' sheet:",
+        "1. label: the single class that fits best.",
+        "2. issue: 'none', unless it reads as implausible for a Malaysian university student's private "
+        "journal ('not plausible'), its class could be guessed from one word ('keyword-trivial'), or "
+        "something else is wrong ('other').",
+        "3. note: why, for any issue, or for a label you were unsure of.",
+        "",
+        "An entry passes only when your label matches its intended class and the issue is 'none'.",
+        "",
+        "The four labels:",
+        *[f"{c}: {d}" for c, d in DESCRIPTIONS.items()],
+    ]
+    for row, text in enumerate(lines, start=1):
+        guide.cell(row=row, column=1, value=text).alignment = Alignment(wrap_text=True, vertical="top")
+    guide["A1"].font = Font(bold=True)
+    guide.column_dimensions["A"].width = 110
+
+    ws = wb.create_sheet("entries")
+    for col, (heading, width) in enumerate(
+            [("item", 8), ("entry", 95), ("label", 13), ("issue", 16), ("note", 40)], start=1):
+        ws.cell(row=1, column=col, value=heading).font = Font(bold=True)
+        ws.column_dimensions["ABCDE"[col - 1]].width = width
+    for row, (item, g) in enumerate(items, start=2):
+        ws.cell(row=row, column=1, value=item).alignment = Alignment(vertical="top")
+        ws.cell(row=row, column=2, value=g["text"]).alignment = Alignment(wrap_text=True, vertical="top")
+        ws.cell(row=row, column=5).alignment = Alignment(wrap_text=True, vertical="top")
+    last = len(items) + 1
+    for options, column in ((CLASSES, "C"), (ISSUES, "D")):
+        dropdown = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
+        ws.add_data_validation(dropdown)
+        dropdown.add(f"{column}2:{column}{last}")
+    ws.freeze_panes = "A2"
+
+    path = folder / f"blind-review-{number}.xlsx"
+    wb.save(path)
+    return path, len(items)
 
 
 # Commands --------------------------------------------------------------------------------
@@ -258,6 +335,9 @@ def submit(client, plan, state, matrix, system, templates):
 
 
 def collect(client, plan, state, folder, system, templates):
+    if not (MODEL_DIR / "tokenizer.json").exists():
+        sys.exit(f"The MentalBERT files are missing from {show(MODEL_DIR)}. "
+                 "Download them again with the command in classifier/README.md, then collect again.")
     by_id = {i["id"]: i for i in plan}
     tokenizer = None
     for batch in [b for b in state["batches"] if not b["collected"]]:
@@ -311,80 +391,108 @@ def collect(client, plan, state, folder, system, templates):
             state["generations"].append(gen)
             new.append(gen)
         batch["collected"] = True
-
-        problems = [g for g in new if g["outcome"] != "ok"]
-        sheet = folder / f"review-round-{batch['round']}.xlsx"
-        write_sheet(sheet, sorted((g for g in new if g["outcome"] == "ok"), key=lambda g: g["id"]))
-        print(f"Round {batch['round']} collected: {len(new) - len(problems)} entries to review in {show(sheet)}.")
-        for g in problems:
+        print(f"Round {batch['round']} collected: {len(new)} results.")
+        for g in [g for g in new if g["outcome"] != "ok"]:
             print(f"  {g['custom_id']}: {g['outcome']}"
                   + (f" ({g['category']})" if g.get("category") else "") + ", will be regenerated on the next submit")
 
-
-def write_sheet(path, gens):
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "review"
-    keys = {"id": "id", "attempt": "attempt", "class": "class", "stressor": "stressor",
-            "persona": "persona", "style": "style", "event": "event", "entry": "text",
-            "words": "words", "tokens": "tokens", "over window": "over_window",
-            "warnings": "warnings", "decision": "decision", "note": "note"}
-    for col, (heading, width, _) in enumerate(COLUMNS, start=1):
-        ws.cell(row=1, column=col, value=heading).font = Font(bold=True)
-        ws.column_dimensions[get_column_letter(col)].width = width
-    for row, g in enumerate(gens, start=2):
-        for col, (heading, _, wrap) in enumerate(COLUMNS, start=1):
-            value = g.get(keys[heading])
-            if heading == "over window":
-                value = "yes" if value else "no"
-            cell = ws.cell(row=row, column=col, value=value)
-            cell.alignment = Alignment(wrap_text=wrap, vertical="top")
-    decision_col = get_column_letter([c[0] for c in COLUMNS].index("decision") + 1)
-    dropdown = DataValidation(type="list", formula1='"pass,reject"', allow_blank=True)
-    ws.add_data_validation(dropdown)
-    if gens:
-        dropdown.add(f"{decision_col}2:{decision_col}{len(gens) + 1}")
-    ws.freeze_panes = "A2"
-    wb.save(path)
+    written = write_blind_sheet(state, folder)
+    if written:
+        print(f"{written[1]} entries to review in {show(written[0])}.")
 
 
 def apply(plan, state, folder):
-    sheets = sorted(folder.glob("review-round-*.xlsx"))
+    sheets = sorted(folder.glob("blind-review-*.xlsx"))
     if not sheets:
-        print("No review sheets yet. Run collect first.")
+        print("No blind review sheets yet. Run collect first.")
         return
-    gens = {(g["id"], g["attempt"]): g for g in state["generations"]}
-    changed = 0
+    gens = {g["custom_id"]: g for g in state["generations"]}
+    items = state.get("blind_items", {})
+    read_count = 0
     for sheet in sheets:
         try:
-            ws = load_workbook(sheet).active
+            ws = load_workbook(sheet)["entries"]
         except PermissionError:
             sys.exit(f"{show(sheet)} is open in Excel. Save and close it, then run apply again.")
-        headings = [c.value for c in ws[1]]
-        col = {h: headings.index(h) for h in ("id", "attempt", "decision", "note")}
-        for row in ws.iter_rows(min_row=2, values_only=True):
-            if row[col["id"]] is None:
+        for item, _, label, issue, note in ws.iter_rows(min_row=2, max_col=5, values_only=True):
+            if item is None or not label:
                 continue
-            decision = (row[col["decision"]] or "").strip().lower() or None
-            if decision not in (None, *DECISIONS):
-                print(f"  {sheet.name}: '{row[col['decision']]}' for {row[col['id']]} is not pass or reject, skipped")
+            label = label.strip().lower()
+            issue = (issue or "none").strip().lower()
+            if label not in CLASSES or issue not in ISSUES:
+                print(f"  {sheet.name}: {item} has label '{label}' and issue '{issue}', not recognised, skipped")
                 continue
-            gen = gens.get((row[col["id"]], int(row[col["attempt"]])))
-            if gen and decision and (gen["decision"], gen["note"]) != (decision, row[col["note"]] or ""):
-                gen["decision"], gen["note"] = decision, row[col["note"]] or ""
-                changed += 1
-    print(f"{changed} decisions read from {len(sheets)} sheet(s).")
+            gen = gens[items[item]]
+            matched = label == gen["class"]
+            gen.update({
+                "reviewer_label": label,
+                "issue": issue,
+                "note": note or "",
+                "decision": "pass" if matched and issue == "none" else "reject",
+            })
+            read_count += 1
 
-    passed = [g for g in state["generations"] if g["decision"] == "pass"]
-    entries = folder / "entries.jsonl"
-    with entries.open("w", encoding="utf-8") as f:
-        for g in sorted(passed, key=lambda g: g["id"]):
-            f.write(json.dumps(g, ensure_ascii=False) + "\n")
-    print(f"{len(passed)} passed entries written to {show(entries)}.")
+    passed, path = rebuild_entries(state, folder)
+    print(f"{read_count} labels read from {len(sheets)} sheet(s). {passed} passed entries in {show(path)}.")
+    labelled = [g for g in state["generations"] if g.get("reviewer_label")]
+    if labelled:
+        agree = sum(g["reviewer_label"] == g["class"] for g in labelled)
+        print(f"Your blind labels matched the intended class for {agree} of {len(labelled)} entries.")
+    for g in sorted((g for g in labelled if g["decision"] == "reject"), key=lambda g: g["id"]):
+        why = []
+        if g["reviewer_label"] != g["class"]:
+            why.append(f"intended {g['class']}, you said {g['reviewer_label']}")
+        if g["issue"] != "none":
+            why.append(g["issue"])
+        print(f"  reject {g['custom_id']}: {'; '.join(why)}" + (f". Note: {g['note']}" if g["note"] else ""))
     for item in plan:
         n = rejects(item["id"], state)
         if n >= FLAG_AFTER_REJECTS and standing(item["id"], state, in_flight(state)) != "passed":
             print(f"  {item['id']} has been rejected {n} times. Consider changing its event in plan.json.")
+
+
+def reopen(state, folder):
+    """Set aside every decision you did not make blind, then put those entries on a blind sheet."""
+    reopened = 0
+    for g in state["generations"]:
+        if g["decision"] is not None and not g.get("reviewer_label"):
+            g["set_aside"] = {"decision": g["decision"], "note": g["note"], "when": now(),
+                              "why": "not made by Dylan's own blind review"}
+            g["decision"], g["note"] = None, ""
+            reopened += 1
+    for old in folder.glob("review-round-*.xlsx"):
+        old.rename(old.with_name(old.name.replace("review-round", "set-aside-review-round")))
+    passed, _ = rebuild_entries(state, folder)
+    print(f"{reopened} decisions set aside (kept in state.json under 'set_aside'). {passed} entries remain passed.")
+    written = write_blind_sheet(state, folder)
+    if written:
+        print(f"{written[1]} entries to review in {show(written[0])}.")
+
+
+def freeze(plan, state):
+    """Write the finished dataset once. A frozen dataset is never changed, so the RQ1 results
+    always describe exactly these entries."""
+    flying = in_flight(state)
+    unfinished = [i["id"] for i in plan if standing(i["id"], state, flying) != "passed"]
+    if unfinished:
+        sys.exit(f"Not finished: {len(unfinished)} entries have not passed review, for example {unfinished[0]}.")
+    passed = {g["id"]: g for g in state["generations"] if g["decision"] == "pass"}
+    fields = ["id", "label", "text", "words", "tokens", "over_window", "stressor", "persona",
+              "style", "event", "valence", "attempt", "model", "system_prompt", "class_prompt", "seed"]
+    rows = []
+    for item in plan:
+        g = passed[item["id"]]
+        rows.append({f: (g["class"] if f == "label" else g[f]) for f in fields})
+    text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    if FINAL.exists():
+        if read(FINAL) == text:
+            print(f"{show(FINAL)} is already frozen with these {len(rows)} entries. Nothing changed.")
+            return
+        sys.exit(f"{show(FINAL)} is frozen and differs from the current state. "
+                 "Changing a frozen dataset needs a recorded decision; nothing was written.")
+    FINAL.parent.mkdir(exist_ok=True)
+    FINAL.write_text(text, encoding="utf-8")
+    print(f"Froze {len(rows)} entries to {show(FINAL)}.")
 
 
 def status(plan, state):
@@ -405,14 +513,14 @@ def status(plan, state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["check", "submit", "collect", "apply", "status"])
+    parser.add_argument("command", choices=["check", "submit", "collect", "apply", "status", "reopen", "freeze"])
     parser.add_argument("--pilot", action="store_true", help="work on the pilot, kept apart from the dataset")
     args = parser.parse_args()
 
     sys.stdout.reconfigure(encoding="utf-8")
     load_dotenv(CLASSIFIER / ".env")
-    DATASET.mkdir(exist_ok=True)
-    folder = DATASET / "pilot" if args.pilot else DATASET
+    WORK.mkdir(exist_ok=True)
+    folder = WORK / "pilot" if args.pilot else WORK
     folder.mkdir(exist_ok=True)
 
     matrix_text = read(HERE / "matrix.json")
@@ -423,17 +531,24 @@ def main():
 
     state_path = folder / "state.json"
     state = load_json(state_path, {"batches": [], "generations": []})
-    client = anthropic.Anthropic()
 
-    if args.command == "check":
-        check(client, system)
-    elif args.command == "submit":
-        submit(client, plan, state, matrix, system, templates)
-    elif args.command == "collect":
-        collect(client, plan, state, folder, system, templates)
+    if args.command in ("check", "submit", "collect"):
+        client = anthropic.Anthropic()
+        if args.command == "check":
+            check(client, system)
+        elif args.command == "submit":
+            submit(client, plan, state, matrix, system, templates)
+        else:
+            collect(client, plan, state, folder, system, templates)
     elif args.command == "apply":
         apply(plan, state, folder)
-    elif args.command == "status":
+    elif args.command == "reopen":
+        reopen(state, folder)
+    elif args.command == "freeze":
+        if args.pilot:
+            sys.exit("The pilot is never frozen into the dataset.")
+        freeze(plan, state)
+    else:
         status(plan, state)
 
     save_json(state_path, state)

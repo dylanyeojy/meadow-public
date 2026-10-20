@@ -1,0 +1,366 @@
+{
+  "batches": [
+    {
+      "id": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "custom_ids": [
+        "suicidal-01-a1",
+        "suicidal-02-a1",
+        "depression-01-a1",
+        "depression-02-a1",
+        "anxiety-01-a1",
+        "anxiety-02-a1",
+        "normal-01-a1",
+        "normal-02-a1"
+      ],
+      "submitted": "2026-10-16T08:22:33+00:00",
+      "collected": true
+    }
+  ],
+  "generations": [
+    {
+      "class": "depression",
+      "stressor": "finances",
+      "persona": "reserved",
+      "style": "long",
+      "event": "living on a tight budget this month",
+      "valence": "negative",
+      "id": "depression-01",
+      "attempt": 1,
+      "custom_id": "depression-01-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "5b8d9686cae8",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 807,
+        "output_tokens": 865,
+        "output_tokens_details": {
+          "thinking_tokens": 331
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "The PTPTN money came in this morning, two days earlier than the portal said. I saw the notification while still lying in bed, read the figure, and put my phone back face down on the pillow. A year ago I would have gone straight to the mamak near the college gate to celebrate with a roti canai and a teh tarik. Today I only did the arithmetic. After the hostel fees and the printing deposit for the project, there is RM312 left to last until the end of the month. That works out to about RM10 a day. It is workable. I noted that it was workable and felt nothing in particular about it.\n\nI had lunch at the cafeteria on the ground floor of the faculty block, the cheapest plate of rice with one vegetable and an egg, RM4.50. I ate all of it without really tasting it. Afterwards I sat in the library for three hours with the statistics notes open to the same page. The words were clear enough, but they would not stay in my head. I kept thinking about my mother's transfer last week, RM200 from her wages, with a message saying not to tell Abah. I replied with a thumbs up because I could not think what else to write. She is skipping something so I can sit here and read the same paragraph over and over.\n\nTwo people from my tutorial group invited me to eat after class. I said I had to return a book. I did not return a book. I walked back to the hostel the long way, past the lake, and noticed how many days in a row I have done this, turning down every invitation with a small, reasonable excuse.\n\nIt is not really the money. The money is just a number. What bothers me is that I cannot find the version of myself who would have used it well. The rest of the semester looks flat and grey, and I cannot make myself picture it any other way.",
+      "words": 341,
+      "tokens": 400,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "an upcoming presentation",
+      "valence": "neutral",
+      "id": "normal-01",
+      "attempt": 1,
+      "custom_id": "normal-01-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "00d9c189c96e",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 777,
+        "output_tokens": 245,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Spent most of the afternoon in the Level 3 corner of the library going through my slides for Thursday's presentation. Ten minutes on the market analysis, then questions. I timed myself twice and came in at eleven both times, so I cut one slide about regional pricing that nobody will miss. Mei Ling and Hafiz sent their parts late, and the formatting was a mess, but it took me twenty minutes to fix and I didn't mind.\n\nWhat I notice is that I'm not dreading it the way I did in first year. My hands will probably still be cold on Thursday, but I know the material and I know where I'd stumble. That feels like enough. I'll rehearse once more tomorrow, then leave it alone and have dinner at the mamak stall near the hostel.",
+      "words": 136,
+      "tokens": 167,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "suicidal",
+      "stressor": "finances",
+      "persona": "sociable",
+      "style": "brief",
+      "event": "living on a tight budget this month",
+      "valence": "negative",
+      "id": "suicidal-01",
+      "attempt": 1,
+      "custom_id": "suicidal-01-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "73c06d805e8d",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 842,
+        "output_tokens": 709,
+        "output_tokens_details": {
+          "thinking_tokens": 584
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "RM43 left until the end of the month. Skipped lunch twice this week and told everyone I had a meeting. Paid for the hackathon team's supper anyway. Mum asked about my allowance and I said it was fine. Dad's overtime is already covering my fees. Everyone would have an easier time if I wasn't here. Went to bed early. I wouldn't mind not waking up.",
+      "words": 65,
+      "tokens": 84,
+      "over_window": false,
+      "warnings": ""
+    },
+    {
+      "class": "suicidal",
+      "stressor": "coursework_load",
+      "persona": "newcomer",
+      "style": "long",
+      "event": "several assignment deadlines landing in the same week",
+      "valence": "negative",
+      "id": "suicidal-02",
+      "attempt": 1,
+      "custom_id": "suicidal-02-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "73c06d805e8d",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 844,
+        "output_tokens": 926,
+        "output_tokens_details": {
+          "thinking_tokens": 388
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Four deadlines in one week. The statistics report is due Monday, the group presentation is Wednesday, the reflective essay is Thursday, and the lab write-up is Friday. I wrote them on the whiteboard above my desk in four colours, as if colours could make them smaller. The hostel fan is loud, and the rain started again around five. I keep telling myself that this is what I came here for.\n\nI really do believe that, which is the strange part. When I got the scholarship letter I read it standing in the kitchen at home, and Mama cried and Baba pretended he wasn't. I promised myself I would make every ringgit of their sacrifice count. Today I sat in the library for six hours and wrote two hundred words. My group chat is full of people who already finished their parts. I typed \"sorry, I'll send mine soon\" and deleted it three times.\n\nI miss the smell of Mama's kitchen in the evening. Her voice note came in at lunch, asking if I was eating properly, and I replied with a photo of my rice so she wouldn't worry. I didn't tell her I haven't slept more than four hours since Sunday. Everyone here is kind, and I still feel like a guest who has stayed too long and is making the room heavier.\n\nLately, when I lie down, I think how nice it would be if I just didn't wake up. Not in a dramatic way. It is more like putting down a bag I've carried too far. I think my family would be fine, maybe even better, if they weren't spending so much on someone who is only falling behind. I know that sounds ugly written out.\n\nTomorrow I will try again. I will open the report first, before anything else. Maybe the rain will stop and I will feel like myself.",
+      "words": 314,
+      "tokens": 378,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "anxiety",
+      "stressor": "exam_pressure",
+      "persona": "sociable",
+      "style": "reflective",
+      "event": "worrying about their CGPA",
+      "valence": "negative",
+      "id": "anxiety-02",
+      "attempt": 1,
+      "custom_id": "anxiety-02-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "45fa8029bb2c",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 834,
+        "output_tokens": 713,
+        "output_tokens_details": {
+          "thinking_tokens": 464
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Finished the hackathon debrief at nine, then sat in the car outside the house for ten minutes before going in. Finals start Monday and I have refreshed the student portal four times tonight, even though nothing will be posted until January. What if I drop below 3.50 this semester? What if the interviewers ask for my transcript and see last year's dip? Mum asked if I wanted dinner and I said I'd eaten, but my stomach was in a knot.\n\nNow it's past two. My heart is racing just lying here, and I keep recalculating my CGPA on my phone with different grades, as if the numbers will change. I laughed a lot at the club meeting and told Aiman I was fine. I haven't opened my Statistics notes since Thursday because looking at them makes my chest tight.",
+      "words": 139,
+      "tokens": 176,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "anxiety",
+      "stressor": "family",
+      "persona": "newcomer",
+      "style": "reflective",
+      "event": "an argument with their parents or a sibling",
+      "valence": "negative",
+      "id": "anxiety-01",
+      "attempt": 1,
+      "custom_id": "anxiety-01-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "45fa8029bb2c",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 818,
+        "output_tokens": 690,
+        "output_tokens_details": {
+          "thinking_tokens": 449
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Mum and I argued on the phone tonight. She wants me to fly home for the semester break, but the ticket costs almost a month of my allowance, so I said I might stay in the hostel and take the extra class. She went quiet, then said Dad hasn't been sleeping well since I left. I hung up quickly and blamed the signal.\n\nNow I keep checking my phone. What if she is crying? What if Dad is really ill and they are hiding it? What if my CGPA slips because I'm distracted, and leaving home was for nothing? My heart is racing and my stomach feels twisted. I've opened our chat four times, typed \"sorry\" and deleted it. I want to be a good daughter and a good student here. I just can't make my mind stop at midnight.",
+      "words": 140,
+      "tokens": 169,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "depression",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "reflective",
+      "event": "a group project where teammates are not pulling their weight",
+      "valence": "negative",
+      "id": "depression-02",
+      "attempt": 1,
+      "custom_id": "depression-02-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "5b8d9686cae8",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 803,
+        "output_tokens": 662,
+        "output_tokens_details": {
+          "thinking_tokens": 429
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Submitted the database design report today, two days before the deadline. Of the four of us, I wrote the ER diagram, the normalisation section and most of the queries. Farhan sent half a page on Tuesday. The other two said they would \"check it over\" and did not. I used to get irritated by this. Now I just opened the file at the library, did the work and closed the laptop.\n\nThe lecturer said our draft was the strongest in the class. I nodded and felt nothing, like hearing the weather in another town. I skipped lunch with the others again. Maybe I should have asked for help earlier, or been easier to work with, and that is why they left it to me. Everything I do seems small and slightly wrong. Next semester looks the same as this one, only longer.",
+      "words": 142,
+      "tokens": 167,
+      "over_window": true,
+      "warnings": ""
+    },
+    {
+      "class": "normal",
+      "stressor": "coursework_load",
+      "persona": "reserved",
+      "style": "brief",
+      "event": "taking part in a hackathon or competition and winning",
+      "valence": "positive",
+      "id": "normal-02",
+      "attempt": 1,
+      "custom_id": "normal-02-a1",
+      "batch": "msgbatch_019B6aKyGmDkgqNVMBaBHwN4",
+      "round": 1,
+      "system_prompt": "b1c0df8d9e8f",
+      "class_prompt": "00d9c189c96e",
+      "seed": 20261016,
+      "collected": "2026-10-16T09:18:12+00:00",
+      "decision": "pass",
+      "note": "",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 786,
+        "output_tokens": 131,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "batch",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "outcome": "ok",
+      "text": "Our team won the faculty hackathon today. Twenty-four hours in the Block C lab, two hours of sleep on the floor. The demo crashed once during rehearsal, but ran fine in front of the judges. Prize was RM1,500 and a certificate. Split four ways. Bought teh tarik at the mamak on the way back. Assignment due Thursday, so I'll start tomorrow.",
+      "words": 61,
+      "tokens": 83,
+      "over_window": false,
+      "warnings": ""
+    }
+  ]
+}
