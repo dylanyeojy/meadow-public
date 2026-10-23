@@ -105,6 +105,7 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 ## Conventions
 
 - **British English** everywhere, and **no em dashes** anywhere, code comments included.
+- **One report, final method only** (CP-38). CP1 and CP2 become one final report that must be consistent with itself. The methodology states the method Meadow actually uses, concisely, not the journey of options tried. The journey lives in `docs/DECISIONS.md`, 13 and the logbook. Anything that affects how a reported result should be read (for example, a choice made by looking at the evaluation data) still gets its one sentence, usually under limitations.
 - In anything written for the report: APA 7, and only cite sources Dylan gives or that are in the CP1 reference list, [docs/cp1/references.md](docs/cp1/references.md). Never invent a reference, statistic or page number; say when something needs a source.
 - **Keep requirement ids** (`REQ_F101`, `NF001`) in code comments, tests and discussion, so requirements, tests and results stay traceable.
 - **Ask before** adding a dependency, changing the database schema, or touching the routing core.
