@@ -15,3 +15,6 @@ matplotlib==3.11.2
 openai==3.31.0
 python-dotenv==1.2.4
 openpyxl==3.1.5
+
+# Tests, run with `pytest` from this folder
+pytest==9.1.1
