@@ -15,7 +15,7 @@ CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier e
 | [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | **Everything CP2 does that CP1 does not say, and what to change in the report.** The tracker for report revisions |
 | [docs/cp1/](docs/cp1/00-index.md) | **The submitted proposal, verbatim**, every chapter, including §3.6 and the reference list. Quote it rather than paraphrasing from memory |
 | [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md) | The CP2 marking rubric, with the official PDF beside it |
-| `.claude/design/` | The Claude Design bundle, imported 18 September 2026 and never hand-edited. Its colours are superseded by decision 24 |
+| `.claude/design/` | The Claude Design bundle, imported 18 September 2026 and never hand-edited. The app should look the same as, or very close to, its screens (CP-41) |
 | `Methodology Chapter.docx` | CP1 Chapter 3 as a document, without §3.6 |
 | `app/` | The Expo app. Dylan creates it in week 4 |
 | [backend/](backend/README.md), [classifier/](classifier/README.md) | The FastAPI backend, and the MentalBERT service with the RQ1 evaluation in `classifier/evaluation/` |
@@ -30,7 +30,7 @@ The Flutter version is kept at the git tag `flutter-archive` (`git show flutter-
 ## What wins when sources disagree
 
 1. [docs/DECISIONS.md](docs/DECISIONS.md), with the decision log in 10 and the entries in 13 for detail.
-2. The interface specification in 10, then the design bundle (except colour).
+2. The interface specification in 10, then the design bundle. Where 10 departs from the design visually, flag it: Dylan wants the app close to the design (CP-41).
 3. The CP1 text: [docs/cp1/](docs/cp1/00-index.md) verbatim, then the Locked sections of `.claude/`, which transcribe it.
 
 If a request conflicts with any of them, say so and ask which wins. Never pick one silently. Once Dylan confirms a change from the plan, offer to add it to `docs/DECISIONS.md`, and to 13 if the report has to explain it.
@@ -96,7 +96,7 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 - **Past entries are read-only.** An entry with no response offers "Generate AI response", which re-runs the full pipeline.
 - **DASS-21:** 21 questions, subscale scores doubled to 0 to 42, published bands, and an AI response that describes the results, with a fixed support chip on Severe results.
 - **Memory screen:** Active and Historical tabs. Active facts can be edited or removed; historical ones restored or removed. Removal always asks first.
-- **Colour:** one palette of 25 colours with fixed roles, every text pairing at WCAG AA (4.5:1) and every meaningful graphic at 3:1. Colours are defined in one theme file only, and tests enforce both rules. To change a colour, change the palette and 10 together.
+- **Colour:** the design's own colours: the token sheet's tokens plus the few values the screens add, 33 in all, each exactly as drawn (CP-41, decision 27 in 10). Colours are defined in one theme file only (`app/src/theme.ts`), and a test enforces it. There is no contrast rule. To change a colour, change the theme and 10 together.
 - **Type:** Plus Jakarta Sans for the interface, Lora for journal text, AI responses, the crisis message and quotes. Body is 17. **44px minimum tap target, no exceptions.**
 - **Motion is a closed list:** press feedback, the toggle knob, the crisis entry, the bottom sheet, plus the holding screen's breathing. Nothing else animates. Follow the phone's reduce-motion setting.
 - **Empty states are specified in 10 and built from it.** Offline, loading and form-error states are not designed: do not invent them.

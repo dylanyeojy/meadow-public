@@ -67,8 +67,8 @@ The RQ1 evaluation needs no app, uses Python you already know, and its results f
 
 - [ ] Week 3: JavaScript refresher, [javascript.info](https://javascript.info/) Part 1 chapters 2, 4 and 5.2 to 5.5, plus "Promises, async/await"
 - [ ] Week 4: [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) "The Basics" and "Everyday Types"; write `countWords` in TypeScript. The distress score and routing are Python only, in the backend (CP-16)
-- [ ] Week 4: [react.dev Quick Start](https://react.dev/learn) and [Thinking in React](https://react.dev/learn/thinking-in-react), then the [Expo tutorial](https://docs.expo.dev/tutorial/create-your-first-app/). Step one: run `npx create-expo-app@latest app` yourself inside the repo (CP-19). Expo SDK 57 puts routes in `app/src/app/`
-- [ ] Week 4: `theme.ts` with colours from decision 24 in `.claude/10-interface-design.md` (the old token sheet's colours are superseded, CP-9; its type, shape, space and motion values still stand), five bottom tabs ([Expo Router tabs](https://docs.expo.dev/router/advanced/tabs/)), and a static login screen you build yourself
+- [ ] Week 4: [react.dev Quick Start](https://react.dev/learn) and [Thinking in React](https://react.dev/learn/thinking-in-react), then the [Expo tutorial](https://docs.expo.dev/tutorial/create-your-first-app/). Step one: run `npx create-expo-app@latest app` yourself inside the repo (CP-19). Expo SDK 58 (chosen 26 October 2026 to match Expo Go on the phone) puts routes in `app/src/app/`
+- [ ] Week 4: `theme.ts` with the design's own colours, type, shape, space and motion values from `.claude/10-interface-design.md` (CP-41), five bottom tabs ([Expo Router tabs](https://docs.expo.dev/router/advanced/tabs/)), and a static login screen you build yourself
 
 ## Weeks 5 to 8 (26 October to 29 November): Build
 
