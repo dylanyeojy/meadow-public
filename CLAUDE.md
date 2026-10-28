@@ -9,7 +9,8 @@ CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier e
 | Path | What |
 | --- | --- |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | **Every decision, with its status and source. Read it first.** Locked, Derived and Open mean what [.claude/README.md](.claude/README.md) says |
-| [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | The week-by-week plan, with the rulings that override it at the top |
+| [docs/BUILD-PLAN.md](docs/BUILD-PLAN.md) | **The current build plan**: a deliverable for every week, and the progress log. Its dates win over the roadmap's |
+| [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | What to learn each week, with the rulings that override it at the top |
 | [.claude/](.claude/README.md) `01` to `13` | The CP1 specification library: requirement ids, the routing rules and eight cases, use cases, schema, API contracts, evaluation protocol |
 | [.claude/10-interface-design.md](.claude/10-interface-design.md) | **The interface specification** and its dated design decision log. Check it before changing anything visual |
 | [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | **Everything CP2 does that CP1 does not say, and what to change in the report.** The tracker for report revisions |
