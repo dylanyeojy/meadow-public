@@ -110,3 +110,5 @@ export const type = {
         fontWeight: "600",
     },
 } as const;
+
+export const inputFont = "sans-serif";
