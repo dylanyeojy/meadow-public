@@ -63,7 +63,13 @@ export function MoreIcon({ color }: { color: string }) {
     );
 }
 
-export function PlusIcon({ color, size = 24 }: { color: string; size?: number }) {
+export function PlusIcon({
+    color,
+    size = 24,
+}: {
+    color: string;
+    size?: number;
+}) {
     return (
         <Svg
             viewBox="0 0 24 24"
@@ -76,6 +82,86 @@ export function PlusIcon({ color, size = 24 }: { color: string; size?: number })
             height={size}
         >
             <Path d="M12 5v14M5 12h14" />
+        </Svg>
+    );
+}
+
+export function SproutIcon({
+    color,
+    size = 32,
+}: {
+    color: string;
+    size?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            strokeWidth={2.2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            width={size}
+            height={size}
+        >
+            <Path d="M12 21V10" />
+            <Path d="M12 21c0-3.5 1.4-6.4 4.5-8.4" />
+            <Path d="M12 21c0-3.5-1.4-6.4-4.5-8.4" />
+            <Path d="M12 21c1-2.4 3-3.8 6-4.4" />
+            <Path d="M12 21c-1-2.4-3-3.8-6-4.4" />
+        </Svg>
+    );
+}
+
+export function EyeOffIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M17.94 17.94A10.1 10.1 0 0 1 12 19.5C5 19.5 1.5 12 1.5 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.74A9.5 9.5 0 0 1 12 4.5c7 0 10.5 7.5 10.5 7.5a18.4 18.4 0 0 1-2.16 3.19" />
+            <Path d="M9.88 9.88a3.2 3.2 0 0 0 4.24 4.24" />
+            <Path d="M2 2l20 20" />
+        </Svg>
+    );
+}
+
+export function EyeOnIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M1.5 12S5 4.5 12 4.5 22.5 12 22.5 12 19 19.5 12 19.5 1.5 12 1.5 12z" />
+            <Circle cx="12" cy="12" r="3" />
         </Svg>
     );
 }

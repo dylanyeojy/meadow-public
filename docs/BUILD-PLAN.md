@@ -28,7 +28,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Fonts and `theme.ts` (design colours, CP-41)
 - [x] Navigation skeleton and the custom bottom bar
 - [ ] Press-feedback component and the primary button
-- [ ] Screen 1, login
+- [x] Screen 1, login
 - [ ] Screen 2, register
 - [ ] Screen 3, onboarding welcome and disclaimer
 - [ ] Screen 4, onboarding profile
