@@ -8,6 +8,9 @@ export default function HomeScreen() {
             <Text>This is the Home Page</Text>
             <HomeIcon color="green" />
             <Link href="/login">Go to login</Link>
+            <Link href="/register">Go to register</Link>
+            <Link href="/onboarding/welcome">Go to welcome</Link>
+            <Link href="/onboarding/reminders">Go to reminders</Link>
         </View>
     );
 }

@@ -2,20 +2,39 @@ import {
     View,
     StyleSheet,
     Text,
-    TextInput,
     KeyboardAvoidingView,
     Image,
     ScrollView,
 } from "react-native";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { type, colors, inputFont } from "@/theme";
+import { type, colors } from "@/theme";
 import * as icon from "@/components/icons";
 import { router } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
+import { PrimaryButton } from "@/components/primary-button";
+import { InputField } from "@/components/input-field";
+import { PasswordField } from "@/components/password-field";
 
 export default function LoginScreen() {
-    const [passwordVisible, setPasswordVisible] = useState(false);
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [submitted, setSubmitted] = useState(false);
+    const emailLooksValid = /^\S+@\S+\.\S+$/.test(email.trim());
+
+    const emailError =
+        submitted && !emailLooksValid ? "Enter a valid email." : undefined;
+
+    const passwordError =
+        submitted && password.trim() === ""
+            ? "Enter your password."
+            : undefined;
+
+    function handleLogin() {
+        setSubmitted(true);
+        if (!emailLooksValid || password.trim() === "") return;
+        router.replace("/");
+    }
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -39,50 +58,22 @@ export default function LoginScreen() {
                     </View>
                     {/* Form Inputs */}
                     <View style={styles.form}>
-                        <View>
-                            <Text style={styles.label}>Email</Text>
-                            <TextInput
-                                style={styles.input}
-                                autoCapitalize="none"
-                                autoComplete="email"
-                                keyboardType="email-address"
-                            />
-                        </View>
+                        <InputField
+                            label="Email"
+                            autoCapitalize="none"
+                            autoComplete="email"
+                            keyboardType="email-address"
+                            value={email}
+                            onChangeText={setEmail}
+                            error={emailError}
+                        />
 
-                        <View>
-                            <Text style={styles.label}>Password</Text>
-                            <View style={styles.passwordBox}>
-                                <TextInput
-                                    style={
-                                        passwordVisible
-                                            ? [
-                                                  styles.passwordInput,
-                                                  { letterSpacing: 1 },
-                                              ]
-                                            : styles.passwordInput
-                                    }
-                                    secureTextEntry={!passwordVisible}
-                                />
-                                <PressableScale
-                                    style={styles.eyeTap}
-                                    onPress={() =>
-                                        setPasswordVisible(!passwordVisible)
-                                    }
-                                >
-                                    {passwordVisible ? (
-                                        <icon.EyeOnIcon
-                                            color={colors.sage}
-                                            size={20}
-                                        />
-                                    ) : (
-                                        <icon.EyeOffIcon
-                                            color={colors.sage}
-                                            size={20}
-                                        />
-                                    )}
-                                </PressableScale>
-                            </View>
-                        </View>
+                        <PasswordField
+                            label="Password"
+                            value={password}
+                            onChangeText={setPassword}
+                            error={passwordError}
+                        />
 
                         <PressableScale
                             style={styles.forgetPassword}
@@ -98,12 +89,11 @@ export default function LoginScreen() {
                             </Text>
                         </PressableScale>
 
-                        <PressableScale
-                            style={styles.loginButton}
-                            onPress={() => router.replace("/")}
-                        >
-                            <Text style={styles.loginText}>Log In</Text>
-                        </PressableScale>
+                        <PrimaryButton
+                            label="Log in"
+                            onPress={handleLogin}
+                            style={{ marginTop: 4 }}
+                        />
 
                         <View style={styles.dividerRow}>
                             <View style={styles.dividerLine} />
@@ -130,7 +120,7 @@ export default function LoginScreen() {
                 <Text style={styles.footerText}>New here?</Text>
                 <PressableScale
                     onPress={() =>
-                        router.replace("/")
+                        router.push("/register")
                     } /* change this to register screen later*/
                     hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
                 >
@@ -157,6 +147,7 @@ const styles = StyleSheet.create({
         paddingBottom: 30,
         flexDirection: "row",
         gap: 4,
+        alignItems: "baseline",
     },
     footerText: {
         ...type.subhead,
@@ -196,49 +187,6 @@ const styles = StyleSheet.create({
     form: {
         gap: 16,
     },
-    label: {
-        ...type.subhead,
-        fontWeight: "500",
-        color: colors.muted,
-        marginBottom: 7,
-    },
-    input: {
-        backgroundColor: colors.surface,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: 16,
-        paddingVertical: 15,
-        paddingHorizontal: 16,
-        fontFamily: inputFont,
-        fontSize: type.body.fontSize,
-        color: colors.ink,
-    },
-    passwordBox: {
-        flexDirection: "row",
-        alignItems: "center",
-        backgroundColor: colors.surface,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: 16,
-        paddingVertical: 15,
-        paddingHorizontal: 16,
-    },
-    passwordInput: {
-        flex: 1,
-        padding: 0,
-        fontFamily: inputFont,
-        fontSize: type.body.fontSize,
-        color: colors.ink,
-        letterSpacing: 3,
-    },
-    eyeTap: {
-        width: 44,
-        height: 44,
-        marginVertical: -14,
-        marginRight: -6,
-        justifyContent: "center",
-        alignItems: "center",
-    },
     keyboard: {
         flex: 1,
     },
@@ -250,19 +198,6 @@ const styles = StyleSheet.create({
         ...type.footnote,
         fontWeight: "500",
         color: colors.muted,
-    },
-    loginButton: {
-        backgroundColor: colors.sage,
-        borderRadius: 16,
-        paddingVertical: 16,
-        alignItems: "center",
-        marginTop: 4,
-    },
-    loginText: {
-        ...type.headline,
-        color: colors.surface,
-        textAlign: "center",
-        includeFontPadding: false,
     },
     dividerRow: {
         flexDirection: "row",
@@ -293,13 +228,13 @@ const styles = StyleSheet.create({
         gap: 10,
         borderColor: colors.border,
         borderWidth: 1,
-        fontSize: 16,
     },
     googleText: {
         ...type.headline,
         color: colors.ink,
         textAlign: "center",
         includeFontPadding: false,
+        fontSize: 16,
     },
     googleLogo: {
         width: 20,

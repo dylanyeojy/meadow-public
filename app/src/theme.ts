@@ -19,7 +19,7 @@ export const colors = {
     ochreInk: "#6B4E1E",
     disabledFill: "#DFDBD1",
     disabledInk: "#6F6B62",
-    destructive: "#B57F6B", // delete only, and the Social series
+    destructive: "#B57F6B", // delete, the Social series, and form errors.
     divider: "#D4CFC4",
     crisisBody: "#DCE7DB", // body text on crisisField
     crisisTertiary: "#C2D5C3", // the 999 line on crisisField
