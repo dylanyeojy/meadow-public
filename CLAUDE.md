@@ -99,8 +99,8 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 - **Memory screen:** Active and Historical tabs. Active facts can be edited or removed; historical ones restored or removed. Removal always asks first.
 - **Colour:** the design's own colours: the token sheet's tokens plus the few values the screens add, 33 in all, each exactly as drawn (CP-41, decision 27 in 10). Colours are defined in one theme file only (`app/src/theme.ts`), and a test enforces it. There is no contrast rule. To change a colour, change the theme and 10 together.
 - **Type:** Plus Jakarta Sans for the interface, Lora for journal text, AI responses, the crisis message and quotes. Body is 17. **44px minimum tap target, no exceptions.**
-- **Motion is a closed list:** press feedback, the toggle knob, the crisis entry, the bottom sheet, plus the holding screen's breathing. Nothing else animates. Follow the phone's reduce-motion setting.
-- **Empty states are specified in 10 and built from it.** Offline, loading and form-error states are not designed: do not invent them.
+- **Motion is a closed list:** press feedback, the toggle knob, the crisis entry, the bottom sheet, list item removal (fade out, items below slide up), plus the holding screen's breathing. Nothing else animates. Follow the phone's reduce-motion setting.
+- **Empty states are specified in 10 and built from it.** Offline, loading and form-error states are not designed: do not invent them. The one exception is the login and register field errors in 10 (CP-43).
 - **Copy:** sentence case, no em dashes. Model output is called "AI responses", never "reflections". No streaks or gamification.
 
 ## Conventions

@@ -27,12 +27,12 @@ The current plan and progress, with a deliverable for every week so nothing is l
 
 - [x] Fonts and `theme.ts` (design colours, CP-41)
 - [x] Navigation skeleton and the custom bottom bar
-- [ ] Press-feedback component and the primary button
+- [x] Press-feedback component and the primary button
 - [x] Screen 1, login
-- [ ] Screen 2, register
-- [ ] Screen 3, onboarding welcome and disclaimer
-- [ ] Screen 4, onboarding profile
-- [ ] Screen 5, onboarding reminders
+- [x] Screen 2, register
+- [x] Screen 3, onboarding welcome and disclaimer
+- [x] Screen 4, onboarding profile
+- [x] Screen 5, onboarding reminders (carried into week 6, finished Tue 3 November)
 
 **Done when:** you can open the app, "log in" or "register", walk through onboarding, and land on Home.
 
@@ -63,6 +63,15 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [ ] Every button and link goes somewhere, and the Android back button behaves
 
 **Done when:** every screen in the design is reachable on the phone. **Front end done.**
+
+### Alongside the front end: the RQ1 evaluation, by Sun 15 November
+
+The classifier work from the RQ1 chat, fitted around the screens. It has to land before the break week, because the classifier service waits on the supervisor decision on MentalBERT.
+
+- [x] Tokeniser check (`tokeniser_check.py`) and the sentence-boundary chunking trial (`trial_sentence_chunks.py`)
+- [x] The RQ1 workbook (`workbook.py`, `results/rq1-workbook.xlsx`)
+- [ ] Test 2: the 100 entries rewritten with GAD-7 and PHQ-9 symptom cues, re-run through MentalBERT, and compared with Test 1
+- [ ] Take the results to Dr Tan and record the MentalBERT decision in `DECISIONS.md`
 
 ## Phase 2: backend
 
@@ -108,4 +117,4 @@ One line a week, written on Sunday.
 
 | Week | What got done | On target? |
 | --- | --- | --- |
-| 5 | Fonts, theme, navigation, bottom bar; CP-40 and CP-41 | In progress |
+| 5 | Fonts, theme, navigation, bottom bar, press feedback, primary button, login, register, onboarding 3 and 4; CP-40, CP-41 and CP-43. RQ1 tokeniser check, chunking trial and workbook | Slipped: screen 5 carried into week 6 (first carry) |
