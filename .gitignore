@@ -56,3 +56,6 @@ GEMINI.md
 
 # Excel lock files, present while a workbook is open
 ~$*
+
+# The public repo export script and README (CP-37), kept local only.
+public-repo/
