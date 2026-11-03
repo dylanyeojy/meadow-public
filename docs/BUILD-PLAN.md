@@ -1,6 +1,6 @@
 # Build plan
 
-The current plan and progress, with a deliverable for every week so nothing is left to the end. Separate from [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) (what to learn) and [DECISIONS.md](DECISIONS.md) (what was decided). Set 29 October 2026.
+The current plan and progress, with a deliverable for every week so nothing is left to the end. Separate from [LEARNING-ROADMAP.md](LEARNING-ROADMAP.md) (what to learn) and [DECISIONS.md](DECISIONS.md) (what was decided). Set 29 October 2026; who builds what revised 3 November 2026 (CP-45, CP-46).
 
 ## Headline dates
 
@@ -17,7 +17,8 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - **The report waits until the freeze**, then gets two and a half weeks of full attention.
 - **One logbook entry a week**, written at the end of the week.
 - **Front end first** (CP-40): fake data in one mock file shaped like the API contracts, and no routing logic in the app.
-- **Write one, then speed up.** Dylan builds the first screen of each pattern; Claude may style the repeated ones for Dylan to review.
+- **Six front-end patterns are Dylan's (CP-45)**, marked *(Dylan)* below. Claude builds the other screens, and the empty, offline and loading states (CP-46), for Dylan to review and explain back.
+- **The backend comes first for Dylan's time.** The routing core, the check-in submit flow, the Memory Engine rules and the DASS-21 scoring are Dylan's.
 
 **Every Sunday, check the week's deliverables.** If one is missed, carry it into the next week once. If it slips a second time, cut from the [cut list](LEARNING-ROADMAP.md#cut-list), top first, and record the cut in `DECISIONS.md`. **The 6 December freeze never moves**: the report needs the time after it.
 
@@ -38,19 +39,21 @@ The current plan and progress, with a deliverable for every week so nothing is l
 
 ### Week 6, 2 to 8 November: the check-in and its responses
 
-- [ ] The mock data file, shaped like `.claude/09-api-contracts.md`
+- [ ] The mock data file, shaped like `.claude/09-api-contracts.md`; its types *(Dylan)*
+- [ ] Check-in flow state carried across screens 6, 7 and 9, with the 10-word gate *(Dylan)*
 - [ ] Screen 6, mood rating
-- [ ] Screen 7, journal entry, with the 10-word gate
+- [ ] Screen 7, journal entry
 - [ ] Screen 8, template picker bottom sheet
-- [ ] Screen 9, processing, with the breathing animation
-- [ ] Screens 10 to 16, the response family, as one component with variants: standard, heightened-caution, temporarily unavailable, no key saved, heightened-caution fallback, crisis, and static crisis
+- [ ] Screen 9, processing, with the breathing animation; its fake request *(Dylan)*
+- [ ] Screens 10 to 16, the response family, as one component with variants: standard *(Dylan)*, then heightened-caution, temporarily unavailable, no key saved, heightened-caution fallback, crisis, and static crisis
 
 **Done when:** Check in runs from the mood rating to any of the seven response screens, using fake responses.
 
 ### Week 7, 9 to 15 November: the read side and the More hub
 
+- [ ] The four-line chart, one component for Home and Stats, with `react-native-svg` *(Dylan)*
 - [ ] Screen 17, Home
-- [ ] Screen 18, Calendar
+- [ ] Screen 18, Calendar; its month grid *(Dylan)*
 - [ ] Screen 19, day detail, and 19b, day detail with no AI response
 - [ ] Screen 20, Stats
 - [ ] Screen 21, More menu
@@ -59,7 +62,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [ ] Screen 24, crisis resources directory
 - [ ] Screen 25, profile
 - [ ] Screen 26, memory management
-- [ ] The empty states from 10
+- [ ] The empty states from 10, and the offline and loading states (CP-46)
 - [ ] Every button and link goes somewhere, and the Android back button behaves
 
 **Done when:** every screen in the design is reachable on the phone. **Front end done.**
@@ -97,7 +100,7 @@ The classifier work from the RQ1 chat, fitted around the screens. It has to land
 
 ### Week 9, 30 November to 6 December: the rest, tests and the APK
 
-- [ ] DASS-21 scoring and its AI response, which never routes
+- [ ] DASS-21 scoring *(Dylan)* and its AI response, which never routes
 - [ ] Profile, encrypted API key, log out, delete account
 - [ ] Reminder notifications
 - [ ] App tests with Jest; the README test map with every requirement id
