@@ -165,3 +165,106 @@ export function EyeOnIcon({
         </Svg>
     );
 }
+
+export function CheckIcon({
+    color,
+    size,
+    strokeWidth = 3,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M5 12l5 5L20 6" />
+        </Svg>
+    );
+}
+
+export function ClockIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Circle cx="12" cy="12" r="9" />
+            <Path d="M12 7.5V12l3 2" />
+        </Svg>
+    );
+}
+
+export function PencilIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M12 20h9"></Path>
+            <Path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></Path>
+        </Svg>
+    );
+}
+
+export function TrashIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"></Path>
+            <Path d="M10 11v6M14 11v6"></Path>
+        </Svg>
+    );
+}
