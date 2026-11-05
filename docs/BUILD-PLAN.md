@@ -39,7 +39,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 
 ### Week 6, 2 to 8 November: the check-in and its responses
 
-- [ ] The mock data file, shaped like `.claude/09-api-contracts.md`; its types *(Dylan)*
+- [x] The mock data file, shaped like `.claude/09-api-contracts.md`; its types *(Dylan)*
 - [ ] Check-in flow state carried across screens 6, 7 and 9, with the 10-word gate *(Dylan)*
 - [ ] Screen 6, mood rating
 - [ ] Screen 7, journal entry
