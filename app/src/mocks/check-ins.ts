@@ -29,7 +29,7 @@ export const standardResponse: CheckInResponse = {
     outcome: "complete",
     display: {
         kind: "response",
-        body: "It sounds like today was a steady one, even with the deadline sitting in the background. Taking that walk between study blocks was a kind thing to do for yourself, and it seems to have helped you settle. It's okay if tomorrow feels busier. You've already shown you can make space for a pause.",
+        body: "It sounds like today was a steady one, even with the deadline sitting in the background. Taking that walk between study blocks was a kind thing to do for yourself, and it seems to have helped you settle. It's okay if tomorrow feels busier. A small idea: try the same 10-minute walk before your next study block.",
     },
 };
 
@@ -40,7 +40,7 @@ export const heightenedResponse: CheckInResponse = {
     outcome: "complete",
     display: {
         kind: "response_gentle",
-        body: "Thank you for being honest about how hard the last few nights have been. Not sleeping well can make everything else feel heavier, so it makes sense that today felt like a lot. You don't have to sort it all out at once. If it would help to talk to someone, the support resources below are there whenever you need them.",
+        body: "Thank you for being honest about how hard the last few nights have been. Not sleeping well can make everything else feel heavier, so it makes sense that today felt like a lot. You don't have to sort it all out at once. A small idea: tonight, put your phone across the room ten minutes before bed. If it would help to talk to someone, the support resources below are there whenever you need them.",
     },
 };
 
