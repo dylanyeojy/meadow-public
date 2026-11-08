@@ -40,11 +40,11 @@ The current plan and progress, with a deliverable for every week so nothing is l
 ### Week 6, 2 to 8 November: the check-in and its responses
 
 - [x] The mock data file, shaped like `.claude/09-api-contracts.md`; its types *(Dylan)*
-- [ ] Check-in flow state carried across screens 6, 7 and 9, with the 10-word gate *(Dylan)*
-- [ ] Screen 6, mood rating
-- [ ] Screen 7, journal entry
-- [ ] Screen 8, template picker bottom sheet
-- [ ] Screen 9, processing, with the breathing animation; its fake request *(Dylan)*
+- [x] Check-in flow state carried across screens 6, 7 and 9, with the 10-word gate *(Dylan)*
+- [x] Screen 6, mood rating
+- [x] Screen 7, journal entry
+- [x] Screen 8, template picker bottom sheet
+- [x] Screen 9, processing, with the breathing animation; its fake request *(Dylan)*
 - [ ] Screens 10 to 16, the response family, as one component with variants: standard *(Dylan)*, then heightened-caution, temporarily unavailable, no key saved, heightened-caution fallback, crisis, and static crisis
 
 **Done when:** Check in runs from the mood rating to any of the seven response screens, using fake responses.
