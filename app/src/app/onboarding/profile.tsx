@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { type, colors } from "@/theme";
+import { type, colors, screenBottomPadding } from "@/theme";
 import { router } from "expo-router";
 import { PrimaryButton } from "@/components/primary-button";
 import { ProgressBar } from "@/components/progress-bar";
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.sand,
         paddingHorizontal: 24,
         paddingTop: 8,
-        paddingBottom: 45, // judge by eye.
+        paddingBottom: screenBottomPadding,
     },
     middle: {
         flexGrow: 1,
