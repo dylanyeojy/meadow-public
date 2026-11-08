@@ -268,3 +268,53 @@ export function TrashIcon({
         </Svg>
     );
 }
+
+export function CloseIcon({
+    color,
+    size,
+    strokeWidth = 1.9,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M6 6l12 12M18 6L6 18" />
+        </Svg>
+    );
+}
+
+export function ListIcon({
+    color,
+    size,
+    strokeWidth = 2.2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M4 5h16M4 12h16M4 19h10" />
+        </Svg>
+    );
+}

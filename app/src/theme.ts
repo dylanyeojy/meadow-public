@@ -42,6 +42,12 @@ export const moodScale = [
     "#9EBF96",
 ] as const;
 
+// The selected rating circle's glow: sage at 35 percent
+export const ratingGlow = `0 3px 10px ${colors.sage}59`;
+
+// Space under a screen's bottom button, on top of the phone's own bottom inset
+export const screenBottomPadding = 12;
+
 export const type = {
     largeTitle: {
         fontFamily: "PlusJakartaSans",
