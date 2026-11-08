@@ -5,6 +5,7 @@
 // None of these carries a label, score or route: the app is told which
 // screen to draw through display.kind and nothing else.
 
+import { CheckInDraft } from "@/contexts/check-in";
 import type { CheckInResponse, Hotline } from "@/types/api";
 
 // Fixed content, never generated (REQ_F404). Exactly two on the crisis path
@@ -117,3 +118,14 @@ export const noApiKeyResponse: CheckInResponse = {
         retryable: true,
     },
 };
+
+function wait(ms: number) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function fakeSubmitCheckIn(
+    draft: CheckInDraft,
+): Promise<CheckInResponse> {
+    await wait(5500);
+    return standardResponse;
+}
