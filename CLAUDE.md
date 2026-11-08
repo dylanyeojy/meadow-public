@@ -92,7 +92,7 @@ Never break these. Flag anything that would.
 The full specification is [.claude/10-interface-design.md](.claude/10-interface-design.md).
 
 - **Five-item bottom navigation:** Home, Calendar, Check in (a centre action, not a tab), Stats, More. DASS-21 lives under More.
-- **Check-in:** four mood ratings (1 to 5), then a journal with a 10-word minimum and optional templates: Blank free-form (the default), Gratitude, Self-reflection, Brain dump. A template's prompt is a hint, never inserted text.
+- **Check-in:** four mood ratings (1 to 5), then a journal with a 10-word minimum and optional templates: Blank free-form (the default), Gratitude, Self-reflection, Brain dump. Choosing a template writes its headings into the journal as real, editable text (CP-51).
 - **Three response paths share one layout:** Standard in sage, Heightened-caution in ochre, Crisis on a full-bleed dark forest field (`crisisField`, `#3A5A45`) with white hotline cards as the visual hero. Never red, no warning iconography, no alert styling. Both crisis screens show "If you're in immediate danger, call 999." as plain text, not a tap target.
 - **Past entries are read-only.** An entry with no response offers "Generate AI response", which re-runs the full pipeline.
 - **DASS-21:** 21 questions, subscale scores doubled to 0 to 42, published bands, and an AI response that describes the results, with a fixed support chip on Severe results.
