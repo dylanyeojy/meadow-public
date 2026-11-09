@@ -45,7 +45,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 7, journal entry
 - [x] Screen 8, template picker bottom sheet
 - [x] Screen 9, processing, with the breathing animation; its fake request *(Dylan)*
-- [ ] Screens 10 to 16, the response family, as one component with variants: standard *(Dylan)*, then heightened-caution, temporarily unavailable, no key saved, heightened-caution fallback, crisis, and static crisis
+- [x] Screens 10 to 16, the response family, as one component with variants: standard *(Dylan)*, then heightened-caution, temporarily unavailable, no key saved, heightened-caution fallback, crisis, and static crisis
 
 **Done when:** Check in runs from the mood rating to any of the seven response screens, using fake responses.
 
