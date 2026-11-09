@@ -45,6 +45,11 @@ export const moodScale = [
 // The selected rating circle's glow: sage at 35 percent
 export const ratingGlow = `0 3px 10px ${colors.sage}59`;
 
+// On crisisField: surface at 14, 16 and 55 percent
+export const crisisTileFill = `${colors.surface}24`;
+export const crisisGhostFill = `${colors.surface}29`;
+export const crisisGhostBorder = `${colors.surface}8C`;
+
 // Space under a screen's bottom button, on top of the phone's own bottom inset
 export const screenBottomPadding = 12;
 

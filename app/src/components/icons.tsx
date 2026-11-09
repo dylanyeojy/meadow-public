@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 
 export function HomeIcon({ color }: { color: string }) {
@@ -290,6 +291,128 @@ export function CloseIcon({
             strokeLinejoin="round"
         >
             <Path d="M6 6l12 12M18 6L6 18" />
+        </Svg>
+    );
+}
+
+export function HeartIcon({
+    color,
+    size,
+    strokeWidth = 2,
+}: {
+    color: string;
+    size: number;
+    strokeWidth?: number;
+}) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z" />
+        </Svg>
+    );
+}
+
+type IconProps = { color: string; size: number };
+
+// The shared outline for the response screens' icons
+function StrokeIcon({
+    color,
+    size,
+    children,
+}: IconProps & { children: ReactNode }) {
+    return (
+        <Svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={color}
+            width={size}
+            height={size}
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            {children}
+        </Svg>
+    );
+}
+
+export function CloudOffIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M17.5 19a4.5 4.5 0 0 0 .5-8.98A6 6 0 0 0 6.3 8.4" />
+            <Path d="M13 16v6" />
+            <Path d="M9.5 19.5 13 16l3.5 3.5" />
+            <Path d="M3 4l18 18" />
+        </StrokeIcon>
+    );
+}
+
+export function KeyIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Circle cx="8" cy="15" r="4" />
+            <Path d="M10.85 12.15 19 4" />
+            <Path d="M18 5l2 2" />
+            <Path d="M15 8l2 2" />
+        </StrokeIcon>
+    );
+}
+
+export function BookmarkIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </StrokeIcon>
+    );
+}
+
+export function InfoIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Circle cx="12" cy="12" r="9" />
+            <Path d="M12 8v5" />
+            <Circle cx="12" cy="16.5" r="0.4" fill={props.color} />
+        </StrokeIcon>
+    );
+}
+
+export function BellIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <Path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </StrokeIcon>
+    );
+}
+
+export function PhoneIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+        </StrokeIcon>
+    );
+}
+
+export function ChevronRightIcon({ color }: { color: string }) {
+    return (
+        <Svg
+            viewBox="0 0 8 14"
+            fill="none"
+            stroke={color}
+            width={9}
+            height={15}
+            strokeWidth={2}
+            strokeLinecap="round"
+        >
+            <Path d="M1 1l6 6-6 6" />
         </Svg>
     );
 }
