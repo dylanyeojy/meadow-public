@@ -121,3 +121,4 @@ One line a week, written on Sunday.
 | Week | What got done | On target? |
 | --- | --- | --- |
 | 5 | Fonts, theme, navigation, bottom bar, press feedback, primary button, login, register, onboarding 3 and 4; CP-40, CP-41 and CP-43. RQ1 tokeniser check, chunking trial and workbook | Slipped: screen 5 carried into week 6 (first carry) |
+| 6 | Screen 5 finished, mock data and types, check-in flow with the 10-word gate, screens 6 to 16 with fake responses, Jest set up; CP-44 to CP-51 | On target: finished overnight on Sun 8 November, nothing carried into week 7 |
