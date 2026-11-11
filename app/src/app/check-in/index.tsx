@@ -55,10 +55,10 @@ export default function MoodRatingScreen() {
                     value={draft.sleep_quality}
                     onChange={(value) => update({ sleep_quality: value })}
                 />
-                {/* The hint is the only thing telling the user that 5 is worst here. */}
+                {/* Like the other three, 5 is best: 1 is tense, 5 is calm (CP-52). */}
                 <RatingCard
                     name="Anxiety"
-                    hint="Calm → tense"
+                    hint="Tense → calm"
                     value={draft.anxiety}
                     onChange={(value) => update({ anxiety: value })}
                 />
