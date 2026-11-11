@@ -51,7 +51,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 
 ### Week 7, 9 to 15 November: the read side and the More hub
 
-- [ ] The four-line chart, one component for Home and Stats, with `react-native-svg` *(Dylan)*
+- [x] The four-line chart, one component for Home and Stats, with `react-native-svg` *(Dylan)*
 - [ ] Screen 17, Home
 - [ ] Screen 18, Calendar; its month grid *(Dylan)*
 - [ ] Screen 19, day detail, and 19b, day detail with no AI response
