@@ -1,5 +1,7 @@
 import { View, StyleSheet, Text, TextStyle } from "react-native";
 import { moodScale, colors, type } from "@/theme";
+import { PressableScale } from "@/components/pressable-scale";
+import { MONTH_NAMES } from "@/lib/dates";
 
 const WEEKDAY = ["M", "T", "W", "T", "F", "S", "S"];
 
@@ -95,9 +97,11 @@ type Props = {
     year: number;
     month: number;
     moods: Record<number, number>;
+    // Called with the day number when a day with an entry is tapped
+    onDayPress?: (day: number) => void;
 };
 
-export function MonthGrid({ year, month, moods }: Props) {
+export function MonthGrid({ year, month, moods, onDayPress }: Props) {
     const cells = buildCells(year, month);
 
     // The empty cells before the 1st show the last days of the previous
@@ -116,42 +120,82 @@ export function MonthGrid({ year, month, moods }: Props) {
             </View>
 
             <View style={styles.grid}>
-                {cells.map((day, index) => (
-                    <View key={`${year}-${month}-${index}`} style={styles.cell}>
+                {cells.map((day, index) => {
+                    // Only a day with an entry opens anything
+                    const tappable =
+                        day !== null &&
+                        moods[day] !== undefined &&
+                        onDayPress !== undefined;
+
+                    return (
                         <View
-                            style={[
-                                styles.tile,
-                                {
-                                    backgroundColor: tileColour(
-                                        year,
-                                        month,
-                                        day,
-                                        moods,
-                                    ),
-                                },
-                                day !== null &&
-                                    isToday(year, month, day) &&
-                                    styles.today,
-                            ]}
+                            key={`${year}-${month}-${index}`}
+                            style={styles.cell}
                         >
-                            {day !== null && (
-                                <Text
+                            <PressableScale
+                                style={styles.press}
+                                disabled={!tappable}
+                                onPress={() => {
+                                    if (day !== null) onDayPress?.(day);
+                                }}
+                                accessibilityRole={
+                                    tappable ? "button" : undefined
+                                }
+                                accessibilityLabel={
+                                    tappable
+                                        ? `${day} ${MONTH_NAMES[month]}, open check-in`
+                                        : undefined
+                                }
+                            >
+                                <View
                                     style={[
-                                        styles.number,
-                                        numberStyle(year, month, day, moods),
+                                        styles.tile,
+                                        {
+                                            backgroundColor: tileColour(
+                                                year,
+                                                month,
+                                                day,
+                                                moods,
+                                            ),
+                                        },
+                                        day !== null &&
+                                            isToday(year, month, day) &&
+                                            styles.today,
                                     ]}
                                 >
-                                    {day}
-                                </Text>
-                            )}
-                            {day === null && (
-                                <Text style={[styles.number, styles.neighbour]}>
-                                    {previousMonthDays - leadingCells + 1 + index}
-                                </Text>
-                            )}
+                                    {day !== null && (
+                                        <Text
+                                            style={[
+                                                styles.number,
+                                                numberStyle(
+                                                    year,
+                                                    month,
+                                                    day,
+                                                    moods,
+                                                ),
+                                            ]}
+                                        >
+                                            {day}
+                                        </Text>
+                                    )}
+                                    {day === null && (
+                                        <Text
+                                            style={[
+                                                styles.number,
+                                                styles.neighbour,
+                                            ]}
+                                        >
+                                            {previousMonthDays -
+                                                leadingCells +
+                                                1 +
+                                                index}
+                                        </Text>
+                                    )}
+                                </View>
+                            </PressableScale>
                         </View>
-                    </View>
-                ))}
+                    );
+                })}
             </View>
         </View>
     );
@@ -185,6 +229,9 @@ const styles = StyleSheet.create({
         width: "14.2857%",
         aspectRatio: 1,
         padding: 3.5,
+    },
+    press: {
+        flex: 1,
     },
     tile: {
         flex: 1,

@@ -38,3 +38,16 @@ export type CheckInSummary = {
     social_connectedness: number;
     has_response: boolean;
 };
+
+// GET /check-ins/{id}, the day detail. The response comes in the same
+// display shape as a live check-in; retryable is true when there is none.
+export type CheckInDetail = {
+    id: string;
+    created_at: string;
+    mood: number;
+    sleep_quality: number;
+    anxiety: number;
+    social_connectedness: number;
+    journal_text: string;
+    display: Display;
+};

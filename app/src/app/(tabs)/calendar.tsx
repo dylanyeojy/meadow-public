@@ -1,49 +1,35 @@
 import { useState } from "react";
+import { router } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MonthGrid } from "@/components/month-grid";
 import { PressableScale } from "@/components/pressable-scale";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 import { colors, moodScale, type } from "@/theme";
+import { MONTH_NAMES } from "@/lib/dates";
 import { checkInHistory } from "@/mocks/history";
 import type { CheckInSummary } from "@/types/api";
 
-const MONTH_NAMES = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-];
-
-// Each day's mood rating in one month, from the user's own ratings only,
-// never the classifier. Where a day has more than one check-in, the latest
-// one colours it.
-function moodsForMonth(
+// The check-in that stands for each day of one month. Where a day has more
+// than one, the latest wins: it colours the day and opens on tap.
+function latestByDay(
     entries: CheckInSummary[],
     year: number,
     month: number,
-): Record<number, number> {
+): Record<number, CheckInSummary> {
     const oldestFirst = [...entries].sort((a, b) =>
         a.created_at.localeCompare(b.created_at),
     );
-    const moods: Record<number, number> = {};
+    const latest: Record<number, CheckInSummary> = {};
 
     for (const entry of oldestFirst) {
         const date = new Date(entry.created_at);
         if (date.getFullYear() === year && date.getMonth() === month) {
-            moods[date.getDate()] = entry.mood;
+            latest[date.getDate()] = entry;
         }
     }
 
-    return moods;
+    return latest;
 }
 
 // Screen 18
@@ -62,7 +48,14 @@ export default function CalendarScreen() {
         });
     }
 
-    const moods = moodsForMonth(checkInHistory, shown.year, shown.month);
+    const latest = latestByDay(checkInHistory, shown.year, shown.month);
+
+    // Each day's mood rating, from the user's own ratings only, never the
+    // classifier
+    const moods: Record<number, number> = {};
+    for (const day in latest) {
+        moods[day] = latest[day].mood;
+    }
     const hasEntries = Object.keys(moods).length > 0;
     const monthName = MONTH_NAMES[shown.month];
 
@@ -102,6 +95,12 @@ export default function CalendarScreen() {
                         year={shown.year}
                         month={shown.month}
                         moods={moods}
+                        onDayPress={(day) =>
+                            router.push({
+                                pathname: "/day/[id]",
+                                params: { id: latest[day].id },
+                            })
+                        }
                     />
                 </View>
 
