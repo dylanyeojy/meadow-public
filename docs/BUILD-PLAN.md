@@ -67,9 +67,9 @@ The current plan and progress, with a deliverable for every week so nothing is l
 
 **Done when:** every screen in the design is reachable on the phone. **Front end done.**
 
-### Alongside the front end: the RQ1 evaluation, by Sun 15 November
+### Alongside the break week: the RQ1 evaluation, by Sun 22 November
 
-The classifier work from the RQ1 chat, fitted around the screens. It has to land before the break week, because the classifier service waits on the supervisor decision on MentalBERT.
+The classifier work from the RQ1 chat. Moved from 15 November to the break week (Dylan, 12 November 2026), so week 7 is screens only. The classifier service waits on the supervisor decision on MentalBERT, so it may slip into week 8.
 
 - [x] Tokeniser check (`tokeniser_check.py`) and the sentence-boundary chunking trial (`trial_sentence_chunks.py`)
 - [x] The RQ1 workbook (`workbook.py`, `results/rq1-workbook.xlsx`)
