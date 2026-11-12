@@ -50,6 +50,9 @@ export const crisisTileFill = `${colors.surface}24`;
 export const crisisGhostFill = `${colors.surface}29`;
 export const crisisGhostBorder = `${colors.surface}8C`;
 
+// The plus circle on Home's check-in card: surface at 20 percent
+export const checkInPlusFill = `${colors.surface}33`;
+
 // Space under a screen's bottom button, on top of the phone's own bottom inset
 export const screenBottomPadding = 12;
 
