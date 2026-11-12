@@ -1,5 +1,5 @@
 import { View, StyleSheet, Text, TextStyle } from "react-native";
-import { moodScale, colors } from "@/theme";
+import { moodScale, colors, type } from "@/theme";
 
 const WEEKDAY = ["M", "T", "W", "T", "F", "S", "S"];
 
@@ -100,12 +100,17 @@ type Props = {
 export function MonthGrid({ year, month, moods }: Props) {
     const cells = buildCells(year, month);
 
+    // The empty cells before the 1st show the last days of the previous
+    // month, faint and unfilled, as the design draws them.
+    const leadingCells = firstWeekday(year, month);
+    const previousMonthDays = daysInMonth(year, month - 1);
+
     return (
         <View>
             <View style={styles.header}>
                 {WEEKDAY.map((weekday, index) => (
                     <View key={index} style={styles.headerCell}>
-                        <Text>{weekday}</Text>
+                        <Text style={styles.weekday}>{weekday}</Text>
                     </View>
                 ))}
             </View>
@@ -131,9 +136,17 @@ export function MonthGrid({ year, month, moods }: Props) {
                         >
                             {day !== null && (
                                 <Text
-                                    style={numberStyle(year, month, day, moods)}
+                                    style={[
+                                        styles.number,
+                                        numberStyle(year, month, day, moods),
+                                    ]}
                                 >
                                     {day}
+                                </Text>
+                            )}
+                            {day === null && (
+                                <Text style={[styles.number, styles.neighbour]}>
+                                    {previousMonthDays - leadingCells + 1 + index}
                                 </Text>
                             )}
                         </View>
@@ -151,10 +164,22 @@ const styles = StyleSheet.create({
     },
     header: {
         flexDirection: "row",
+        marginBottom: 4.5,
     },
     headerCell: {
         width: "14.2857%",
         alignItems: "center",
+    },
+    weekday: {
+        ...type.caption,
+        color: colors.muted,
+    },
+    number: {
+        fontFamily: type.subhead.fontFamily,
+        fontSize: 15,
+    },
+    neighbour: {
+        color: colors.faint,
     },
     cell: {
         width: "14.2857%",
