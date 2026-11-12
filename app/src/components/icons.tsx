@@ -401,6 +401,23 @@ export function PhoneIcon(props: IconProps) {
     );
 }
 
+export function ChevronLeftIcon({ color }: { color: string }) {
+    return (
+        <Svg
+            viewBox="0 0 8 14"
+            fill="none"
+            stroke={color}
+            width={9}
+            height={15}
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <Path d="M7 1L1 7l6 6" />
+        </Svg>
+    );
+}
+
 export function ChevronRightIcon({ color }: { color: string }) {
     return (
         <Svg

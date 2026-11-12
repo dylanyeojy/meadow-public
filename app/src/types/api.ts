@@ -26,3 +26,15 @@ export type CheckInResponse = {
     outcome: "complete" | "no_response";
     display: Display;
 };
+
+// One entry from GET /check-ins, the calendar's history listing.
+// Raw ratings only, exactly as the user entered them.
+export type CheckInSummary = {
+    id: string;
+    created_at: string;
+    mood: number;
+    sleep_quality: number;
+    anxiety: number;
+    social_connectedness: number;
+    has_response: boolean;
+};
