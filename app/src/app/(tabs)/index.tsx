@@ -1,29 +1,278 @@
-import { Text, View } from "react-native";
-import { HomeIcon } from "@/components/icons";
-import { Link } from "expo-router";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Link, router } from "expo-router";
 import { TrendChart } from "@/components/trend-chart";
+import { PressableScale } from "@/components/pressable-scale";
+import { PlusIcon } from "@/components/icons";
+import { formatDayTitle } from "@/lib/dates";
+import { dailyEntries } from "@/lib/history";
+import { checkInHistory } from "@/mocks/history";
+import { mockProfile, mockQuotes } from "@/mocks/profile";
+import { checkInPlusFill, colors, type } from "@/theme";
 
-const moods = [3];
-const sleeps = [1];
-const anxieties = [2];
-const socials = [5];
+const LEGEND = [
+    { label: "Mood", color: colors.sage },
+    { label: "Sleep", color: colors.sleepBlue },
+    { label: "Anxiety", color: colors.ochre },
+    { label: "Social", color: colors.destructive },
+];
 
+function greeting(hour: number): string {
+    if (hour < 12) {
+        return "Good morning";
+    }
+    if (hour < 18) {
+        return "Good afternoon";
+    }
+    return "Good evening";
+}
+
+// PR-9: one quote a day, picked by the date modulo the number of quotes, so
+// it changes at midnight and is never stored or fetched
+function quoteOfTheDay(date: Date, quotes: string[]): string {
+    const dayNumber = Math.floor(
+        Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) /
+            86_400_000,
+    );
+    return quotes[dayNumber % quotes.length];
+}
+
+// Screen 17
 export default function HomeScreen() {
+    const now = new Date();
+    const days = dailyEntries(checkInHistory, 14);
+
     return (
-        <View>
-            <Text>This is the Home Page</Text>
-            <HomeIcon color="green" />
-            <Link href="/login">Go to login</Link>
-            <Link href="/register">Go to register</Link>
-            <Link href="/onboarding/welcome">Go to welcome</Link>
-            <Link href="/onboarding/reminders">Go to reminders</Link>
-            <Link href="/check-in/response">Go to reponses</Link>
-            <TrendChart
-                moods={moods}
-                sleeps={sleeps}
-                anxieties={anxieties}
-                socials={socials}
-            />
-        </View>
+        <SafeAreaView edges={["top"]} style={styles.screen}>
+            <ScrollView contentContainerStyle={styles.content}>
+                {/* No avatar: the profile lives under More (Dylan, 12 November 2026) */}
+                <Text style={styles.date}>{formatDayTitle(now)}</Text>
+                <Text style={styles.title}>
+                    {greeting(now.getHours())}, {mockProfile.name}
+                </Text>
+
+                <View style={styles.quoteCard}>
+                    <Text style={styles.quoteLabel}>Quote of the day</Text>
+                    <Text style={styles.quote}>
+                        “{quoteOfTheDay(now, mockQuotes)}”
+                    </Text>
+                </View>
+
+                <PressableScale
+                    style={styles.checkInCard}
+                    onPress={() => router.push("/check-in")}
+                    accessibilityRole="button"
+                >
+                    <View style={styles.checkInText}>
+                        <Text style={styles.checkInTitle}>
+                            Ready to check in?
+                        </Text>
+                        {/* Restates the NF003 two-minute target */}
+                        <Text style={styles.checkInSubtitle}>
+                            Two minutes, just for you.
+                        </Text>
+                    </View>
+                    <View style={styles.plus}>
+                        <PlusIcon color={colors.surface} size={22} />
+                    </View>
+                </PressableScale>
+
+                <View style={styles.chartCard}>
+                    <View style={styles.chartHeader}>
+                        <Text style={styles.chartTitle}>
+                            Your last two weeks
+                        </Text>
+                        <PressableScale
+                            style={styles.statsLink}
+                            onPress={() => router.navigate("/stats")}
+                            accessibilityRole="link"
+                        >
+                            <Text style={styles.statsLabel}>Stats ›</Text>
+                        </PressableScale>
+                    </View>
+                    {/* Raw ratings; the chart flips anxiety itself (CP-52) */}
+                    <TrendChart
+                        moods={days.map((day) => day.mood)}
+                        sleeps={days.map((day) => day.sleep_quality)}
+                        anxieties={days.map((day) => day.anxiety)}
+                        socials={days.map((day) => day.social_connectedness)}
+                    />
+                    <View style={styles.legend}>
+                        {LEGEND.map((item) => (
+                            <View key={item.label} style={styles.legendItem}>
+                                <View
+                                    style={[
+                                        styles.legendLine,
+                                        { backgroundColor: item.color },
+                                    ]}
+                                />
+                                <Text style={styles.legendLabel}>
+                                    {item.label}
+                                </Text>
+                            </View>
+                        ))}
+                    </View>
+                    {/* With no check-ins the chart stays, empty, rather
+                            than a placeholder (Dylan, 12 November 2026) */}
+                    {days.length === 0 && (
+                        <Text style={styles.caption}>
+                            Your trends start here. The lines appear once you
+                            have two check-ins.
+                        </Text>
+                    )}
+                    {days.length === 1 && (
+                        <Text style={styles.caption}>
+                            One day in. The lines appear once you have two.
+                        </Text>
+                    )}
+                </View>
+
+                {/* Development shortcuts to screens with no way in yet.
+                    Removed once every screen is reachable (week 7). */}
+                {__DEV__ && (
+                    <View style={styles.devLinks}>
+                        <Link href="/login">Login</Link>
+                        <Link href="/register">Register</Link>
+                        <Link href="/onboarding/welcome">Welcome</Link>
+                        <Link href="/onboarding/reminders">Reminders</Link>
+                    </View>
+                )}
+            </ScrollView>
+        </SafeAreaView>
     );
 }
+
+const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: colors.sand,
+    },
+    content: {
+        paddingHorizontal: 22,
+        paddingTop: 8,
+        paddingBottom: 20,
+    },
+    date: {
+        ...type.subhead,
+        fontWeight: "400",
+        color: colors.muted,
+    },
+    title: {
+        ...type.title1,
+        color: colors.ink,
+    },
+    quoteCard: {
+        backgroundColor: colors.sageFill,
+        borderRadius: 20,
+        paddingVertical: 18,
+        paddingHorizontal: 20,
+        marginTop: 20,
+    },
+    quoteLabel: {
+        ...type.caption,
+        fontWeight: "700",
+        letterSpacing: 0.4,
+        textTransform: "uppercase",
+        color: colors.sageDeep,
+    },
+    quote: {
+        ...type.reading,
+        fontStyle: "italic",
+        lineHeight: 26.35,
+        color: colors.forest,
+        marginTop: 8,
+    },
+    checkInCard: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: colors.sage,
+        borderRadius: 20,
+        padding: 20,
+        marginTop: 14,
+    },
+    checkInText: {
+        flex: 1,
+    },
+    checkInTitle: {
+        ...type.title3,
+        color: colors.surface,
+    },
+    checkInSubtitle: {
+        ...type.subhead,
+        fontWeight: "400",
+        color: colors.sageFill,
+        marginTop: 3,
+    },
+    plus: {
+        width: 46,
+        height: 46,
+        borderRadius: 23,
+        backgroundColor: checkInPlusFill,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    chartCard: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 20,
+        padding: 18,
+        marginTop: 14,
+    },
+    chartHeader: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 4,
+    },
+    chartTitle: {
+        ...type.headline,
+        color: colors.ink,
+    },
+    // 44px tall for the tap target, pulled in so the card keeps its spacing
+    statsLink: {
+        minHeight: 44,
+        justifyContent: "center",
+        paddingLeft: 12,
+        marginVertical: -6,
+    },
+    statsLabel: {
+        ...type.footnote,
+        fontWeight: "700",
+        color: colors.sage,
+    },
+    legend: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 12,
+        marginTop: 14,
+    },
+    legendItem: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+    },
+    // Nudged down 1px: the font's box centres on the capitals, but the eye
+    // reads the middle of the lowercase letters
+    legendLine: {
+        width: 12,
+        height: 3,
+        borderRadius: 2,
+        transform: [{ translateY: 1 }],
+    },
+    legendLabel: {
+        ...type.caption,
+        fontWeight: "400",
+        color: colors.muted,
+        includeFontPadding: false,
+    },
+    caption: {
+        ...type.footnote,
+        color: colors.muted,
+        marginTop: 10,
+    },
+    devLinks: {
+        gap: 8,
+        marginTop: 24,
+    },
+});
