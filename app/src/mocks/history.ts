@@ -5,7 +5,11 @@
 // Times are UTC; 13:30Z is 9:30 pm in Malaysia. Anxiety runs tense (1) to
 // calm (5), like the other three (CP-52).
 
-import type { CheckInSummary } from "@/types/api";
+import type {
+    CheckInDetail,
+    CheckInResponse,
+    CheckInSummary,
+} from "@/types/api";
 
 function entry(
     id: number,
@@ -50,3 +54,56 @@ export const checkInHistory: CheckInSummary[] = [
     entry(22, "2026-11-10T14:25:00Z", [1, 2, 1, 2]),
     entry(23, "2026-11-11T13:30:00Z", [3, 4, 3, 3]),
 ];
+
+// Journals and AI responses for the day detail, reused in turn
+const journals = [
+    "Today felt heavy in the morning. The assignment deadline kept looping in my head. But I went for a walk after lunch and the air helped a bit.",
+    "Couldn't sleep again. Kept thinking about the group project and how far behind I feel compared to everyone else.",
+    "Had dinner with my housemates and we laughed a lot. Lectures were long but I actually followed most of it today.",
+];
+
+const responses = [
+    "It sounds like today asked a lot of you, and you still found a way to step outside and breathe. That matters.",
+    "Feeling behind can be exhausting, especially when you're comparing yourself to others late at night. You're still showing up, and that counts.",
+    "What a warm way to end a long day. Moments like that dinner are worth holding on to when the week gets busy.",
+];
+
+function wait(milliseconds: number) {
+    return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+// Fake GET /check-ins/{id}
+export function fakeGetCheckIn(id: string): CheckInDetail | null {
+    const index = checkInHistory.findIndex((summary) => summary.id === id);
+    if (index === -1) {
+        return null;
+    }
+    const summary = checkInHistory[index];
+
+    return {
+        id: summary.id,
+        created_at: summary.created_at,
+        mood: summary.mood,
+        sleep_quality: summary.sleep_quality,
+        anxiety: summary.anxiety,
+        social_connectedness: summary.social_connectedness,
+        journal_text: journals[index % journals.length],
+        display: summary.has_response
+            ? { kind: "response", body: responses[index % responses.length] }
+            : { kind: "generation_failed", body: null, retryable: true },
+    };
+}
+
+// Fake POST /check-ins/{id}/retry. There is no backend yet, so it always
+// fails, which shows the in-flight and failed states on screen 19b. The
+// success path, opening the response screens, is wired in week 8.
+export async function fakeRetryCheckIn(id: string): Promise<CheckInResponse> {
+    await wait(2500);
+    throw new Error(`No backend yet to retry ${id}`);
+}
+
+// Fake DELETE /check-ins/{id}. The mock list is fixed, so the entry comes
+// back on the calendar until the real API is connected.
+export async function fakeDeleteCheckIn(id: string): Promise<void> {
+    await wait(300);
+}
