@@ -20,7 +20,7 @@ function indexToX(index: number, count: number): number {
 
 function ratingToY(rating: number): number {
     const difference = 5 - rating;
-    const y = 15 + difference * 25;
+    const y = 35 + difference * 17.5;
     return y;
 }
 
@@ -44,25 +44,25 @@ export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
             <Svg width="100%" height="100%" viewBox="0 0 300 130">
                 <Line
                     x1="8"
-                    y1="40"
+                    y1="35"
                     x2="292"
-                    y2="40"
+                    y2="35"
                     stroke={colors.border}
                     strokeWidth={1}
                 />
                 <Line
                     x1="8"
-                    y1="65"
+                    y1="70"
                     x2="292"
-                    y2="65"
+                    y2="70"
                     stroke={colors.border}
                     strokeWidth={1}
                 />
                 <Line
                     x1="8"
-                    y1="90"
+                    y1="105"
                     x2="292"
-                    y2="90"
+                    y2="105"
                     stroke={colors.border}
                     strokeWidth={1}
                 />
