@@ -62,6 +62,20 @@ export type DassSubscale = {
     band: DassBand;
 };
 
+// One fact from GET /memories (REQ_F501). Durable facts last; temporary ones
+// are true for now, such as an exam next week.
+export type MemoryCategory = "durable" | "temporary";
+export type MemoryStatus = "active" | "historical";
+
+export type Memory = {
+    id: string;
+    fact_text: string;
+    category: MemoryCategory;
+    status: MemoryStatus;
+    created_at: string;
+    updated_at: string;
+};
+
 // One entry from GET /dass21, the history list on Stats
 export type DassSummary = {
     id: string;

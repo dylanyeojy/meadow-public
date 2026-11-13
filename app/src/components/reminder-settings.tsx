@@ -138,8 +138,7 @@ export function ReminderSettings({ value, onChange }: Props) {
             value: oldTime ? toDate(oldTime) : new Date(),
             mode: "time",
             is24Hour: false,
-            onChange: (event, picked) => {
-                if (event.type !== "set" || !picked) return;
+            onValueChange: (_event, picked) => {
                 saveTime(toTimeString(picked), oldTime);
             },
         });

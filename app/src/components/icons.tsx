@@ -402,6 +402,28 @@ export function MemoryIcon(props: IconProps) {
     );
 }
 
+// archive.svg: a box with a down arrow, for moving a memory to Historical
+export function ArchiveIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Rect x="3" y="3" width="18" height="5" rx="1" />
+            <Path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+            <Path d="M12 11v6" />
+            <Path d="M9 14l3 3 3-3" />
+        </StrokeIcon>
+    );
+}
+
+// restore.svg: the turn arrow, for bringing a memory back to Active
+export function RestoreIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <Path d="M3 3v5h5" />
+        </StrokeIcon>
+    );
+}
+
 export function AssessmentIcon(props: IconProps) {
     return (
         <StrokeIcon {...props}>

@@ -18,6 +18,7 @@ import {
     rowExit,
     rowSlide,
 } from "@/components/reminder-settings";
+import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
 import { customQuotes, mockProfile } from "@/mocks/profile";
 import { colors, type } from "@/theme";
 
@@ -44,6 +45,8 @@ function QuoteCard({
     onRemove,
     onSave,
     onCancel,
+    cardRef,
+    onCardLayout,
 }: {
     quote: Quote;
     editing: boolean;
@@ -51,12 +54,18 @@ function QuoteCard({
     onRemove: () => void;
     onSave: (text: string) => void;
     onCancel: () => void;
+    cardRef: CardRef;
+    onCardLayout: () => void;
 }) {
     const [draft, setDraft] = useState(quote.text);
 
     if (editing) {
         return (
-            <View style={[styles.quoteCard, styles.quoteCardEditing]}>
+            <View
+                ref={cardRef}
+                onLayout={onCardLayout}
+                style={[styles.quoteCard, styles.quoteCardEditing]}
+            >
                 <TextInput
                     style={[styles.quoteText, styles.quoteInput]}
                     value={draft}
@@ -128,6 +137,7 @@ export default function RemindersScreen() {
     );
     const [quotes, setQuotes] = useState<Quote[]>(customQuotes);
     const [editingId, setEditingId] = useState<string | null>(null);
+    const keyboard = useCentreOnKeyboard();
 
     function startAdding() {
         if (editingId === NEW_QUOTE) return;
@@ -169,7 +179,15 @@ export default function RemindersScreen() {
         <SafeAreaView style={styles.screen}>
             <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
                 <ScrollView
-                    contentContainerStyle={styles.content}
+                    ref={keyboard.scrollRef}
+                    onScroll={keyboard.onScroll}
+                    scrollEventThrottle={16}
+                    contentContainerStyle={[
+                        styles.content,
+                        editingId !== null && {
+                            paddingBottom: keyboard.roomBelow,
+                        },
+                    ]}
                     keyboardShouldPersistTaps="handled"
                 >
                     <BackLink label="More" />
@@ -211,6 +229,8 @@ export default function RemindersScreen() {
                                     onRemove={() => remove(quote.id)}
                                     onSave={(text) => save(quote.id, text)}
                                     onCancel={() => cancel(quote.id)}
+                                    cardRef={keyboard.cardRef}
+                                    onCardLayout={keyboard.onCardLayout}
                                 />
                             </Animated.View>
                         ))}

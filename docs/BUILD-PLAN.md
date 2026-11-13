@@ -61,7 +61,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 23, reminders settings
 - [x] Screen 24, crisis resources directory
 - [x] Screen 25, profile
-- [ ] Screen 26, memory management
+- [x] Screen 26, memory management
 - [ ] The empty states from 10, and the offline and loading states (CP-46)
 - [ ] Every button and link goes somewhere, and the Android back button behaves
 
