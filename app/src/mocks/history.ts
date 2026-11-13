@@ -1,5 +1,5 @@
-// Fake GET /check-ins results for October and November 2026, so the calendar
-// can be built before the backend exists (CP-40). Shaped like
+// Fake GET /check-ins results from May to November 2026, so the calendar,
+// Home and Stats can be built before the backend exists (CP-40). Shaped like
 // .claude/09-api-contracts.md. Deleted once the real API is connected.
 //
 // Times are UTC; 13:30Z is 9:30 pm in Malaysia. Anxiety runs tense (1) to
@@ -28,7 +28,39 @@ function entry(
     };
 }
 
+// A rating from 1 to 5 that drifts slowly over the weeks, with a little
+// day-to-day wobble, so the long Stats ranges have something to show
+function drift(day: number, phase: number, wobble: number): number {
+    const wave = 3.2 + 1.1 * Math.sin(day / 9 + phase);
+    const noise = (((day * 37 + phase * 101) % 7) - 3) * wobble;
+    return Math.min(5, Math.max(1, Math.round(wave + noise)));
+}
+
+// About four check-ins a week from 18 May to 30 September, generated rather
+// than written out. Days where (day * 5) % 7 < 3 are skipped.
+function generatedHistory(): CheckInSummary[] {
+    const entries: CheckInSummary[] = [];
+    const first = Date.UTC(2026, 4, 18, 13, 30);
+    for (let day = 0; day < 136; day++) {
+        if ((day * 5) % 7 < 3) {
+            continue;
+        }
+        const time = new Date(first + day * 86_400_000).toISOString();
+        entries.push(
+            entry(100 + day, time, [
+                drift(day, 0, 0.3),
+                drift(day, 1.5, 0.25),
+                drift(day, 3, 0.3),
+                drift(day, 4.5, 0.2),
+            ]),
+        );
+    }
+    return entries;
+}
+
+// Hand-written from October, with the cases worth seeing on screen
 export const checkInHistory: CheckInSummary[] = [
+    ...generatedHistory(),
     entry(1, "2026-10-01T13:30:00Z", [3, 3, 3, 4]),
     entry(2, "2026-10-02T14:05:00Z", [4, 4, 3, 4]),
     entry(3, "2026-10-04T12:40:00Z", [2, 2, 2, 3]),
