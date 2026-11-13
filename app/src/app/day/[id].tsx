@@ -13,7 +13,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
 import { ConfirmCard } from "@/components/confirm-card";
 import { PulsingDots } from "@/components/breathing";
-import { InfoIcon, RefreshIcon, TrashIcon } from "@/components/icons";
+import {
+    ChevronLeftIcon,
+    InfoIcon,
+    RefreshIcon,
+    TrashIcon,
+} from "@/components/icons";
 import { formatDayTitle, formatTime } from "@/lib/dates";
 import {
     fakeDeleteCheckIn,
@@ -241,7 +246,8 @@ export default function DayDetailScreen() {
                         onPress={() => router.back()}
                         accessibilityRole="button"
                     >
-                        <Text style={styles.backLabel}>‹ Calendar</Text>
+                        <ChevronLeftIcon color={colors.sage} height={12} />
+                        <Text style={styles.backLabel}>Calendar</Text>
                     </PressableScale>
                     {entry && (
                         <PressableScale
@@ -252,7 +258,7 @@ export default function DayDetailScreen() {
                         >
                             <TrashIcon
                                 color={colors.tertiary}
-                                size={20}
+                                size={24}
                                 strokeWidth={1.9}
                             />
                         </PressableScale>
@@ -321,12 +327,18 @@ const styles = StyleSheet.create({
     },
     back: {
         minHeight: 44,
-        justifyContent: "center",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
         paddingRight: 12,
     },
+    // A tight line box with no font padding, so the text's middle lines up
+    // with the chevron's
     backLabel: {
         ...type.callout,
         fontWeight: "700",
+        lineHeight: 20,
+        includeFontPadding: false,
         color: colors.sage,
     },
     delete: {
