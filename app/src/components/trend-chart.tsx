@@ -1,5 +1,5 @@
 import { View, StyleSheet } from "react-native";
-import Svg, { Polyline, Line, Circle } from "react-native-svg";
+import Svg, { Path, Line, Circle } from "react-native-svg";
 import { colors } from "@/theme";
 
 type Props = {
@@ -24,20 +24,63 @@ function ratingToY(rating: number): number {
     return y;
 }
 
-function toPoints(ratings: number[]): string {
-    return ratings
-        .map(
-            (rating, index) =>
-                `${indexToX(index, ratings.length)},${ratingToY(rating)}`,
-        )
-        .join(" ");
+// A smooth line through the points, as an SVG path. Each gap between two
+// points is a curve whose slope at each point is a careful average of the
+// slopes either side (monotone cubic interpolation). A curve built this way
+// never bulges past its neighbouring points, so a line can never go above 5
+// or below 1, and a flat stretch stays flat.
+function toPath(ratings: number[]): string {
+    const xs = ratings.map((_, index) => indexToX(index, ratings.length));
+    const ys = ratings.map(ratingToY);
+    const count = ratings.length;
+
+    if (count < 2) {
+        return "";
+    }
+
+    // The width and steepness of each gap between neighbouring points
+    const widths: number[] = [];
+    const steepness: number[] = [];
+    for (let i = 0; i < count - 1; i++) {
+        widths.push(xs[i + 1] - xs[i]);
+        steepness.push((ys[i + 1] - ys[i]) / widths[i]);
+    }
+
+    // The slope the curve takes as it passes through each point
+    const slopes: number[] = [steepness[0]];
+    for (let i = 1; i < count - 1; i++) {
+        const before = steepness[i - 1];
+        const after = steepness[i];
+        if (before * after <= 0) {
+            slopes.push(0); // a peak, a dip or a flat: level out here
+        } else {
+            const total = widths[i - 1] + widths[i];
+            slopes.push(
+                (3 * total) /
+                    ((total + widths[i]) / before +
+                        (total + widths[i - 1]) / after),
+            );
+        }
+    }
+    slopes.push(steepness[count - 2]);
+
+    // M moves to the first point; each C draws one curved gap
+    let path = `M${xs[0]},${ys[0]}`;
+    for (let i = 0; i < count - 1; i++) {
+        const third = widths[i] / 3;
+        path +=
+            ` C${xs[i] + third},${ys[i] + slopes[i] * third}` +
+            ` ${xs[i + 1] - third},${ys[i + 1] - slopes[i + 1] * third}` +
+            ` ${xs[i + 1]},${ys[i + 1]}`;
+    }
+    return path;
 }
 
 export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
-    const moodPoints = toPoints(moods);
-    const sleepsPoints = toPoints(sleeps);
-    const anxietiesPoints = toPoints(anxieties.map((rating) => 6 - rating));
-    const socialsPoints = toPoints(socials);
+    const moodPoints = toPath(moods);
+    const sleepsPoints = toPath(sleeps);
+    const anxietiesPoints = toPath(anxieties);
+    const socialsPoints = toPath(socials);
 
     return (
         <View style={styles.box}>
@@ -66,8 +109,8 @@ export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
                     stroke={colors.border}
                     strokeWidth={1}
                 />
-                <Polyline // social
-                    points={socialsPoints}
+                <Path // social
+                    d={socialsPoints}
                     fill="none"
                     stroke={colors.destructive}
                     strokeWidth={2.5}
@@ -82,8 +125,8 @@ export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
                         fill={colors.destructive}
                     />
                 )}
-                <Polyline // anxiety
-                    points={anxietiesPoints}
+                <Path // anxiety
+                    d={anxietiesPoints}
                     fill="none"
                     stroke={colors.ochre}
                     strokeWidth={2.5}
@@ -93,13 +136,13 @@ export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
                 {anxieties.length === 1 && (
                     <Circle
                         cx={150}
-                        cy={ratingToY(6 - anxieties[0])}
+                        cy={ratingToY(anxieties[0])}
                         r={4}
                         fill={colors.ochre}
                     />
                 )}
-                <Polyline // sleep
-                    points={sleepsPoints}
+                <Path // sleep
+                    d={sleepsPoints}
                     fill="none"
                     stroke={colors.sleepBlue}
                     strokeWidth={2.5}
@@ -114,8 +157,8 @@ export function TrendChart({ moods, sleeps, anxieties, socials }: Props) {
                         fill={colors.sleepBlue}
                     />
                 )}
-                <Polyline // mood
-                    points={moodPoints}
+                <Path // mood
+                    d={moodPoints}
                     fill="none"
                     stroke={colors.sage}
                     strokeWidth={3}

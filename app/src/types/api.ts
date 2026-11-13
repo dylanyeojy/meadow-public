@@ -51,3 +51,22 @@ export type CheckInDetail = {
     journal_text: string;
     display: Display;
 };
+
+// DASS-21, scored on the server against the published bands. These are the
+// user's own answers, never classifier output.
+export type DassBand =
+    "normal" | "mild" | "moderate" | "severe" | "extremely_severe";
+
+export type DassSubscale = {
+    score: number; // doubled, 0 to 42
+    band: DassBand;
+};
+
+// One entry from GET /dass21, the history list on Stats
+export type DassSummary = {
+    id: string;
+    created_at: string;
+    depression: DassSubscale;
+    anxiety: DassSubscale;
+    stress: DassSubscale;
+};
