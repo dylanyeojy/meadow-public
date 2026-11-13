@@ -124,13 +124,12 @@ export default function MoreScreen() {
                         sublabel={reminderSummary(profile.reminder_config)}
                         onPress={() => router.push("/reminders")}
                     />
-                    {/* Opens screen 26 */}
                     <MenuRow
                         icon={<MemoryIcon color={colors.sage} size={18} />}
                         tileColor={colors.sageFill}
                         title="Memory management"
                         sublabel="What Meadow remembers"
-                        onPress={() => {}}
+                        onPress={() => router.push("/memory")}
                     />
                     {/* Opens screen 22a */}
                     <MenuRow

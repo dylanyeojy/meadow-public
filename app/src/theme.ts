@@ -53,6 +53,9 @@ export const crisisGhostBorder = `${colors.surface}8C`;
 // The plus circle on Home's check-in card: surface at 20 percent
 export const checkInPlusFill = `${colors.surface}33`;
 
+// The selected segment's lift on screen 26: black at 6 percent, as drawn
+export const segmentShadow = "0 1px 3px rgba(0, 0, 0, 0.06)";
+
 // Space under a screen's bottom button, on top of the phone's own bottom inset
 export const screenBottomPadding = 12;
 
