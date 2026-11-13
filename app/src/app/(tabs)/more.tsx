@@ -96,10 +96,9 @@ export default function MoreScreen() {
             <ScrollView contentContainerStyle={styles.content}>
                 <Text style={styles.title}>More</Text>
 
-                {/* Opens screen 25 */}
                 <PressableScale
                     style={styles.profileCard}
-                    onPress={() => {}}
+                    onPress={() => router.push("/profile")}
                     accessibilityRole="button"
                     accessibilityLabel={`Profile, ${profile.name}`}
                 >

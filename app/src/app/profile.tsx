@@ -1,0 +1,446 @@
+import { useState } from "react";
+import {
+    KeyboardAvoidingView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
+import { BackLink } from "@/components/back-link";
+import { InputField } from "@/components/input-field";
+import { PressableScale } from "@/components/pressable-scale";
+import { ConfirmCard } from "@/components/confirm-card";
+import { EyeOffIcon, EyeOnIcon, TrashIcon } from "@/components/icons";
+import { mockProfile } from "@/mocks/profile";
+import { colors, inputFont, type } from "@/theme";
+
+// A fixed mask: the stored key is never sent back to the app (NF002)
+const KEY_MASK = "••••••••••••••••••••";
+
+// The key field's three states, decision 15 in 10
+function ApiKeyField() {
+    const [hasKey, setHasKey] = useState(mockProfile.has_api_key);
+    const [editing, setEditing] = useState(false);
+    const [draft, setDraft] = useState("");
+    const [visible, setVisible] = useState(false);
+
+    const typing = editing || !hasKey;
+
+    function close() {
+        setEditing(false);
+        setDraft("");
+        setVisible(false);
+    }
+
+    // PUT /profile/api-key once the backend exists
+    function save() {
+        if (draft.trim() === "") {
+            return;
+        }
+        setHasKey(true);
+        close();
+    }
+
+    // DELETE /profile/api-key once the backend exists
+    function remove() {
+        setHasKey(false);
+        close();
+    }
+
+    return (
+        <>
+            <View style={styles.keyBox}>
+                {typing ? (
+                    <TextInput
+                        style={styles.keyInput}
+                        value={draft}
+                        onChangeText={setDraft}
+                        // Editing a saved key shows the mask until you type; the
+                        // stored key itself never comes back to the app (NF002)
+                        placeholder={hasKey ? KEY_MASK : "Paste your key"}
+                        placeholderTextColor={colors.tertiary}
+                        secureTextEntry={!visible}
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        autoFocus={editing}
+                        accessibilityLabel="Your own AI key"
+                    />
+                ) : (
+                    <Text
+                        style={styles.keyMask}
+                        accessibilityLabel="A key is saved"
+                    >
+                        {KEY_MASK}
+                    </Text>
+                )}
+                {typing ? (
+                    // The eye shows only the key being typed, never a saved one
+                    <PressableScale
+                        style={styles.keyAction}
+                        onPress={() => setVisible(!visible)}
+                        accessibilityRole="button"
+                        accessibilityLabel={visible ? "Hide key" : "Show key"}
+                    >
+                        {visible ? (
+                            <EyeOnIcon color={colors.sage} size={20} />
+                        ) : (
+                            <EyeOffIcon color={colors.sage} size={20} />
+                        )}
+                    </PressableScale>
+                ) : (
+                    <PressableScale
+                        style={styles.keyAction}
+                        onPress={() => setEditing(true)}
+                        accessibilityRole="button"
+                        accessibilityLabel="Edit key"
+                    >
+                        <Text style={styles.linkLabel}>Edit</Text>
+                    </PressableScale>
+                )}
+            </View>
+
+            {typing && (
+                <View style={styles.keyActions}>
+                    {editing && (
+                        <PressableScale
+                            style={styles.textButton}
+                            onPress={remove}
+                            accessibilityRole="button"
+                        >
+                            <Text style={styles.removeLabel}>Remove key</Text>
+                        </PressableScale>
+                    )}
+                    <View style={styles.keyActionsEnd}>
+                        {editing && (
+                            <PressableScale
+                                style={styles.textButton}
+                                onPress={close}
+                                accessibilityRole="button"
+                            >
+                                <Text style={styles.cancelLabel}>Cancel</Text>
+                            </PressableScale>
+                        )}
+                        <PressableScale
+                            style={styles.saveKey}
+                            onPress={save}
+                            accessibilityRole="button"
+                            accessibilityLabel="Save key"
+                        >
+                            <Text style={styles.saveKeyLabel}>Save</Text>
+                        </PressableScale>
+                    </View>
+                </View>
+            )}
+        </>
+    );
+}
+
+// One profile field that saves itself when it loses focus (decision 36).
+// Left empty, it goes back to what was saved, since form errors are not
+// designed.
+function useAutosave(initial: string) {
+    const [value, setValue] = useState(initial);
+    const [saved, setSaved] = useState(initial);
+
+    function onBlur() {
+        const trimmed = value.trim();
+        if (trimmed === "") {
+            setValue(saved);
+            return;
+        }
+        if (trimmed !== saved) {
+            // PATCH /profile with this one field, once the backend exists
+            setSaved(trimmed);
+            setValue(trimmed);
+        }
+    }
+
+    return { value, onChangeText: setValue, onBlur };
+}
+
+// Screen 25
+export default function ProfileScreen() {
+    const name = useAutosave(mockProfile.name);
+    const university = useAutosave(mockProfile.university);
+    const course = useAutosave(mockProfile.course);
+    const year = useAutosave(mockProfile.year_of_study);
+    const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+    // Sign out through supabase-js once sign-in exists (break week)
+    function logOut() {
+        router.replace("/login");
+    }
+
+    // DELETE /account once the backend exists
+    function deleteAccount() {
+        setConfirmingDelete(false);
+        router.replace("/login");
+    }
+
+    return (
+        <SafeAreaView style={styles.screen}>
+            <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
+                <ScrollView
+                    contentContainerStyle={styles.content}
+                    keyboardShouldPersistTaps="handled"
+                >
+                    <BackLink label="More" />
+                    <Text style={styles.title}>Profile</Text>
+
+                    <View style={styles.form}>
+                        <InputField
+                            label="Name"
+                            autoCapitalize="words"
+                            autoComplete="name"
+                            {...name}
+                        />
+                        <InputField
+                            label="University"
+                            autoCapitalize="words"
+                            {...university}
+                        />
+                        <View style={styles.row}>
+                            <View style={styles.course}>
+                                <InputField
+                                    label="Course"
+                                    autoCapitalize="words"
+                                    {...course}
+                                />
+                            </View>
+                            <View style={styles.year}>
+                                <InputField label="Year" {...year} />
+                            </View>
+                        </View>
+                    </View>
+
+                    <View style={styles.divider} />
+
+                    <Text style={styles.sectionTitle}>Your own AI key</Text>
+                    <Text style={styles.sectionBody}>
+                        Optional. Paste a key to receive written replies to your
+                        check-ins.
+                    </Text>
+                    <ApiKeyField />
+                    {/* §3.3.9's keyless mode in plain words, kept verbatim */}
+                    <View style={styles.panel}>
+                        <Text style={styles.panelText}>
+                            Without a key, you can still check in and see your
+                            trends. You just won't get a written reply.{" "}
+                            <Text style={styles.panelBold}>
+                                Crisis resources always show, key or not.
+                            </Text>
+                        </Text>
+                    </View>
+
+                    <View style={styles.divider} />
+
+                    <View style={styles.accountActions}>
+                        <PressableScale
+                            style={styles.logOut}
+                            onPress={logOut}
+                            accessibilityRole="button"
+                        >
+                            <Text style={styles.logOutLabel}>Log out</Text>
+                        </PressableScale>
+                        <PressableScale
+                            style={styles.deleteAccount}
+                            onPress={() => setConfirmingDelete(true)}
+                            accessibilityRole="button"
+                        >
+                            <Text style={styles.deleteLabel}>
+                                Delete account
+                            </Text>
+                        </PressableScale>
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+
+            {confirmingDelete && (
+                <ConfirmCard
+                    icon={<TrashIcon color={colors.clayInk} size={22} />}
+                    tileColor={colors.clayFill}
+                    title="Delete account?"
+                    body="Deleting your account will permanently remove all of your data: every check-in, journal entry, and memory. This can't be undone."
+                    confirmLabel="Delete account"
+                    confirmColor={colors.destructive}
+                    onConfirm={deleteAccount}
+                    onCancel={() => setConfirmingDelete(false)}
+                />
+            )}
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: colors.sand,
+    },
+    keyboard: {
+        flex: 1,
+    },
+    content: {
+        paddingHorizontal: 22,
+        paddingTop: 4,
+        paddingBottom: 24,
+    },
+    title: {
+        ...type.title1,
+        color: colors.ink,
+        marginTop: 2,
+    },
+    form: {
+        gap: 14,
+        marginTop: 18,
+    },
+    row: {
+        flexDirection: "row",
+        gap: 12,
+    },
+    course: {
+        flex: 1,
+    },
+    year: {
+        width: 96,
+    },
+    divider: {
+        height: 1,
+        backgroundColor: colors.border,
+        marginVertical: 22,
+    },
+    sectionTitle: {
+        ...type.headline,
+        color: colors.ink,
+    },
+    sectionBody: {
+        ...type.footnote,
+        lineHeight: 19.5,
+        color: colors.muted,
+        marginTop: 4,
+    },
+    keyBox: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 16,
+        paddingVertical: 15,
+        paddingHorizontal: 16,
+        marginTop: 12,
+    },
+    keyInput: {
+        flex: 1,
+        padding: 0,
+        fontFamily: inputFont,
+        fontSize: type.body.fontSize,
+        color: colors.ink,
+    },
+    keyMask: {
+        flex: 1,
+        fontFamily: inputFont,
+        fontSize: type.body.fontSize,
+        color: colors.ink,
+    },
+    // 44px tall for the tap target, pulled in so the field keeps its height
+    keyAction: {
+        minWidth: 44,
+        height: 44,
+        marginVertical: -14,
+        marginRight: -6,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    linkLabel: {
+        ...type.footnote,
+        fontWeight: "700",
+        color: colors.sage,
+    },
+    keyActions: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginTop: 10,
+    },
+    keyActionsEnd: {
+        flex: 1,
+        flexDirection: "row",
+        justifyContent: "flex-end",
+        alignItems: "center",
+        gap: 8,
+    },
+    textButton: {
+        minHeight: 44,
+        justifyContent: "center",
+        paddingHorizontal: 8,
+    },
+    removeLabel: {
+        ...type.callout,
+        fontWeight: "700",
+        color: colors.destructive,
+    },
+    cancelLabel: {
+        ...type.callout,
+        fontWeight: "600",
+        color: colors.muted,
+    },
+    saveKey: {
+        minHeight: 44,
+        justifyContent: "center",
+        backgroundColor: colors.sage,
+        borderRadius: 16,
+        paddingHorizontal: 22,
+    },
+    saveKeyLabel: {
+        ...type.callout,
+        fontWeight: "700",
+        color: colors.surface,
+    },
+    panel: {
+        backgroundColor: colors.sageFill,
+        borderRadius: 16,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+        marginTop: 12,
+    },
+    panelText: {
+        ...type.footnote,
+        lineHeight: 20,
+        color: colors.forest,
+    },
+    panelBold: {
+        fontWeight: "700",
+    },
+    accountActions: {
+        gap: 10,
+    },
+    logOut: {
+        minHeight: 44,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 16,
+        paddingVertical: 15,
+    },
+    logOutLabel: {
+        ...type.callout,
+        fontWeight: "700",
+        color: colors.muted,
+    },
+    deleteAccount: {
+        minHeight: 44,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 16,
+        paddingVertical: 15,
+    },
+    deleteLabel: {
+        ...type.callout,
+        fontWeight: "700",
+        color: colors.destructive,
+    },
+});

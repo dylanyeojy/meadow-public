@@ -283,17 +283,18 @@ export default function ResponseScreen() {
                 )}
             </ScrollView>
             <View style={styles.actions}>
-                {/* Try again and Add a key are wired up when the retry call and
-                    the profile screen exist. */}
+                {/* Try again is wired up when the retry call exists (week 8). */}
                 <PrimaryButton
                     label={look.primaryLabel}
                     style={{ backgroundColor: look.primaryColor }}
                     onPress={
                         variant === "heightened_fallback"
                             ? () => router.push("/crisis-resources")
-                            : look.hasBackToHome
-                              ? () => {}
-                              : goHome
+                            : variant === "no_key"
+                              ? () => router.push("/profile")
+                              : look.hasBackToHome
+                                ? () => {}
+                                : goHome
                     }
                 />
                 {look.hasBackToHome && (
