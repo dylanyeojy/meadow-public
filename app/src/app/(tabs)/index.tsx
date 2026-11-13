@@ -3,7 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Link, router } from "expo-router";
 import { TrendChart } from "@/components/trend-chart";
 import { PressableScale } from "@/components/pressable-scale";
-import { PlusIcon } from "@/components/icons";
+import { ChevronRightIcon, PlusIcon } from "@/components/icons";
 import { formatDayTitle } from "@/lib/dates";
 import { dailyEntries } from "@/lib/history";
 import { checkInHistory } from "@/mocks/history";
@@ -87,10 +87,11 @@ export default function HomeScreen() {
                             onPress={() => router.navigate("/stats")}
                             accessibilityRole="link"
                         >
-                            <Text style={styles.statsLabel}>Stats ›</Text>
+                            <Text style={styles.statsLabel}>Stats</Text>
+                            <ChevronRightIcon color={colors.sage} height={10} />
                         </PressableScale>
                     </View>
-                    {/* Raw ratings; the chart flips anxiety itself (CP-52) */}
+                    {/* Raw ratings: 5 is best on all four, so every line rises as it improves */}
                     <TrendChart
                         moods={days.map((day) => day.mood)}
                         sleeps={days.map((day) => day.sleep_quality)}
@@ -232,13 +233,19 @@ const styles = StyleSheet.create({
     // 44px tall for the tap target, pulled in so the card keeps its spacing
     statsLink: {
         minHeight: 44,
-        justifyContent: "center",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
         paddingLeft: 12,
         marginVertical: -6,
     },
+    // A tight line box with no font padding, so the text's middle lines up
+    // with the chevron's
     statsLabel: {
         ...type.footnote,
         fontWeight: "700",
+        lineHeight: 16,
+        includeFontPadding: false,
         color: colors.sage,
     },
     legend: {

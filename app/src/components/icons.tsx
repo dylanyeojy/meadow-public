@@ -420,14 +420,20 @@ export function RefreshIcon({ color, size }: IconProps) {
     );
 }
 
-export function ChevronLeftIcon({ color }: { color: string }) {
+export function ChevronLeftIcon({
+    color,
+    height = 15,
+}: {
+    color: string;
+    height?: number;
+}) {
     return (
         <Svg
             viewBox="0 0 8 14"
             fill="none"
             stroke={color}
-            width={9}
-            height={15}
+            width={(height * 9) / 15}
+            height={height}
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -437,14 +443,20 @@ export function ChevronLeftIcon({ color }: { color: string }) {
     );
 }
 
-export function ChevronRightIcon({ color }: { color: string }) {
+export function ChevronRightIcon({
+    color,
+    height = 15,
+}: {
+    color: string;
+    height?: number;
+}) {
     return (
         <Svg
             viewBox="0 0 8 14"
             fill="none"
             stroke={color}
-            width={9}
-            height={15}
+            width={(height * 9) / 15}
+            height={height}
             strokeWidth={2}
             strokeLinecap="round"
         >
