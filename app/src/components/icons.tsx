@@ -393,6 +393,24 @@ export function BellIcon(props: IconProps) {
     );
 }
 
+export function MemoryIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
+            <Path d="M4 11h9m0 0-3-3m3 3-3 3" />
+        </StrokeIcon>
+    );
+}
+
+export function AssessmentIcon(props: IconProps) {
+    return (
+        <StrokeIcon {...props}>
+            <Path d="M9 11l3 3 8-8" />
+            <Path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+        </StrokeIcon>
+    );
+}
+
 export function PhoneIcon(props: IconProps) {
     return (
         <StrokeIcon {...props}>

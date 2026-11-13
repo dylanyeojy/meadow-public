@@ -1,8 +1,17 @@
-// Fake GET /profile and quotes, so Home can be built before the backend
+// Fake GET /profile and quotes, so Home and More can be built before the backend
 // exists (CP-40). Deleted once the real API is connected.
 
 export const mockProfile = {
-    name: "Dylan",
+    name: "Dylan Yeo",
+    university: "Sunway University",
+    course: "Software Engineering",
+    year_of_study: "3",
+    // Sunday first, as in .claude/08-database-schema.md
+    reminder_config: {
+        enabled: true,
+        times: ["09:00", "21:00"],
+        days: [1, 1, 1, 1, 1, 1, 1],
+    },
     has_api_key: true,
 };
 

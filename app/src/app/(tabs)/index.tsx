@@ -48,7 +48,7 @@ export default function HomeScreen() {
                 {/* No avatar: the profile lives under More (Dylan, 12 November 2026) */}
                 <Text style={styles.date}>{formatDayTitle(now)}</Text>
                 <Text style={styles.title}>
-                    {greeting(now.getHours())}, {mockProfile.name}
+                    {greeting(now.getHours())}, {mockProfile.name.split(" ")[0]}
                 </Text>
 
                 <View style={styles.quoteCard}>
