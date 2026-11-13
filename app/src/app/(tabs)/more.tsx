@@ -117,13 +117,12 @@ export default function MoreScreen() {
                 </PressableScale>
 
                 <View style={styles.list}>
-                    {/* Opens screen 23 */}
                     <MenuRow
                         icon={<BellIcon color={colors.sage} size={18} />}
                         tileColor={colors.sageFill}
                         title="Reminders"
                         sublabel={reminderSummary(profile.reminder_config)}
-                        onPress={() => {}}
+                        onPress={() => router.push("/reminders")}
                     />
                     {/* Opens screen 26 */}
                     <MenuRow

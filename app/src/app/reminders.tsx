@@ -1,0 +1,361 @@
+import { useState } from "react";
+import {
+    KeyboardAvoidingView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { BackLink } from "@/components/back-link";
+import { PressableScale } from "@/components/pressable-scale";
+import { PencilIcon, PlusIcon, TrashIcon } from "@/components/icons";
+import {
+    ReminderSettings,
+    Reminders,
+    rowExit,
+    rowSlide,
+} from "@/components/reminder-settings";
+import { customQuotes, mockProfile } from "@/mocks/profile";
+import { colors, type } from "@/theme";
+
+type Quote = { id: string; text: string };
+
+// The id a quote has while it is being added, before it is saved
+const NEW_QUOTE = "new";
+
+// reminder_config stores days as 1 and 0, Sunday first
+function fromConfig(config: typeof mockProfile.reminder_config): Reminders {
+    return {
+        remindersOn: config.enabled,
+        days: config.days.map((day) => day === 1),
+        times: config.times,
+    };
+}
+
+// One quote card. Editing is inline: the card takes an ochre border, the
+// text becomes an input, and Cancel and Save appear beneath.
+function QuoteCard({
+    quote,
+    editing,
+    onEdit,
+    onRemove,
+    onSave,
+    onCancel,
+}: {
+    quote: Quote;
+    editing: boolean;
+    onEdit: () => void;
+    onRemove: () => void;
+    onSave: (text: string) => void;
+    onCancel: () => void;
+}) {
+    const [draft, setDraft] = useState(quote.text);
+
+    if (editing) {
+        return (
+            <View style={[styles.quoteCard, styles.quoteCardEditing]}>
+                <TextInput
+                    style={[styles.quoteText, styles.quoteInput]}
+                    value={draft}
+                    onChangeText={setDraft}
+                    placeholder="A line that helps you"
+                    placeholderTextColor={colors.tertiary}
+                    multiline
+                    autoFocus
+                    accessibilityLabel="Quote"
+                />
+                <View style={styles.editActions}>
+                    <PressableScale
+                        style={[styles.editButton, styles.cancelButton]}
+                        onPress={() => {
+                            setDraft(quote.text);
+                            onCancel();
+                        }}
+                        accessibilityRole="button"
+                    >
+                        <Text style={styles.cancelLabel}>Cancel</Text>
+                    </PressableScale>
+                    <PressableScale
+                        style={[styles.editButton, styles.saveButton]}
+                        onPress={() => onSave(draft)}
+                        accessibilityRole="button"
+                    >
+                        <Text style={styles.saveLabel}>Save</Text>
+                    </PressableScale>
+                </View>
+            </View>
+        );
+    }
+
+    return (
+        <View style={[styles.quoteCard, styles.quoteRow]}>
+            <Text style={[styles.quoteText, styles.quoteFlex]}>
+                {quote.text}
+            </Text>
+            <PressableScale
+                style={styles.iconTap}
+                onPress={onEdit}
+                accessibilityRole="button"
+                accessibilityLabel={`Edit quote: ${quote.text}`}
+            >
+                <View style={[styles.iconCircle, styles.editCircle]}>
+                    <PencilIcon color={colors.sageDeep} size={16} />
+                </View>
+            </PressableScale>
+            <PressableScale
+                style={styles.iconTap}
+                onPress={onRemove}
+                accessibilityRole="button"
+                accessibilityLabel={`Remove quote: ${quote.text}`}
+            >
+                <View style={[styles.iconCircle, styles.deleteCircle]}>
+                    <TrashIcon color={colors.surface} size={16} />
+                </View>
+            </PressableScale>
+        </View>
+    );
+}
+
+// Screen 23. Every change saves straight away, as on Profile: PATCH
+// /profile for the reminders and the /quotes endpoints for quotes, once the
+// backend exists.
+export default function RemindersScreen() {
+    const [reminders, setReminders] = useState(
+        fromConfig(mockProfile.reminder_config),
+    );
+    const [quotes, setQuotes] = useState<Quote[]>(customQuotes);
+    const [editingId, setEditingId] = useState<string | null>(null);
+
+    function startAdding() {
+        if (editingId === NEW_QUOTE) return;
+        setQuotes([
+            ...quotes.filter((q) => q.id !== NEW_QUOTE),
+            { id: NEW_QUOTE, text: "" },
+        ]);
+        setEditingId(NEW_QUOTE);
+    }
+
+    function save(id: string, text: string) {
+        const trimmed = text.trim();
+        if (trimmed === "") return;
+        setQuotes(
+            quotes.map((quote) =>
+                quote.id === id
+                    ? {
+                          id: id === NEW_QUOTE ? `quote-${Date.now()}` : id,
+                          text: trimmed,
+                      }
+                    : quote,
+            ),
+        );
+        setEditingId(null);
+    }
+
+    function cancel(id: string) {
+        if (id === NEW_QUOTE) {
+            setQuotes(quotes.filter((quote) => quote.id !== NEW_QUOTE));
+        }
+        setEditingId(null);
+    }
+
+    function remove(id: string) {
+        setQuotes(quotes.filter((quote) => quote.id !== id));
+    }
+
+    return (
+        <SafeAreaView style={styles.screen}>
+            <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
+                <ScrollView
+                    contentContainerStyle={styles.content}
+                    keyboardShouldPersistTaps="handled"
+                >
+                    <BackLink label="More" />
+                    <Text style={styles.title}>Reminders</Text>
+
+                    <View style={styles.settings}>
+                        <ReminderSettings
+                            value={reminders}
+                            onChange={setReminders}
+                        />
+                    </View>
+
+                    <View style={styles.quotesHeader}>
+                        <Text style={styles.quotesTitle}>
+                            Motivational quotes
+                        </Text>
+                        <PressableScale
+                            style={styles.addLink}
+                            onPress={startAdding}
+                            accessibilityRole="button"
+                            accessibilityLabel="Add a quote"
+                        >
+                            <PlusIcon color={colors.sage} size={14} />
+                            <Text style={styles.addLabel}>Add</Text>
+                        </PressableScale>
+                    </View>
+
+                    <View style={styles.quoteList}>
+                        {quotes.map((quote) => (
+                            <Animated.View
+                                key={quote.id}
+                                exiting={rowExit}
+                                layout={rowSlide}
+                            >
+                                <QuoteCard
+                                    quote={quote}
+                                    editing={editingId === quote.id}
+                                    onEdit={() => setEditingId(quote.id)}
+                                    onRemove={() => remove(quote.id)}
+                                    onSave={(text) => save(quote.id, text)}
+                                    onCancel={() => cancel(quote.id)}
+                                />
+                            </Animated.View>
+                        ))}
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+        backgroundColor: colors.sand,
+    },
+    keyboard: {
+        flex: 1,
+    },
+    content: {
+        paddingHorizontal: 22,
+        paddingTop: 4,
+        paddingBottom: 24,
+    },
+    title: {
+        ...type.title1,
+        color: colors.ink,
+        marginTop: 2,
+    },
+    settings: {
+        marginTop: 18,
+    },
+    quotesHeader: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: 24,
+        marginBottom: 10,
+    },
+    quotesTitle: {
+        ...type.subhead,
+        color: colors.muted,
+    },
+    // 44px tall for the tap target, pulled in so the spacing stays as drawn
+    addLink: {
+        minHeight: 44,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
+        paddingLeft: 12,
+        marginVertical: -12,
+    },
+    // No font padding, so the word sits level with the plus icon
+    addLabel: {
+        ...type.footnote,
+        fontWeight: "700",
+        color: colors.sage,
+        includeFontPadding: false,
+    },
+    quoteList: {
+        gap: 8,
+    },
+    quoteCard: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 16,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+    },
+    // Spaced like the reminder time rows above (decision 37)
+    quoteRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        paddingRight: 12,
+    },
+    quoteCardEditing: {
+        borderWidth: 1.5,
+        borderColor: colors.ochreBorder,
+    },
+    // Lora italic at 15, the one size 10 keeps for Reminders quotes
+    quoteText: {
+        fontFamily: "Lora",
+        fontStyle: "italic",
+        fontSize: 15,
+        lineHeight: 22,
+        color: colors.ink,
+    },
+    quoteFlex: {
+        flex: 1,
+    },
+    quoteInput: {
+        padding: 0,
+        marginBottom: 18,
+    },
+    // Pulled in so a one-line quote card is 56 tall, like a time row
+    iconTap: {
+        width: 44,
+        height: 44,
+        marginVertical: -8,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    iconCircle: {
+        width: 38,
+        height: 38,
+        borderRadius: 999,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    editCircle: {
+        backgroundColor: colors.sageFill,
+    },
+    deleteCircle: {
+        backgroundColor: colors.destructive,
+    },
+    editActions: {
+        flexDirection: "row",
+        justifyContent: "flex-end",
+        gap: 8,
+    },
+    editButton: {
+        minHeight: 44,
+        justifyContent: "center",
+        borderRadius: 12,
+        paddingHorizontal: 15,
+    },
+    cancelButton: {
+        backgroundColor: colors.sand,
+        borderWidth: 1,
+        borderColor: colors.border,
+    },
+    saveButton: {
+        backgroundColor: colors.sage,
+    },
+    cancelLabel: {
+        ...type.subhead,
+        fontSize: 14,
+        fontWeight: "700",
+        color: colors.muted,
+    },
+    saveLabel: {
+        ...type.subhead,
+        fontSize: 14,
+        fontWeight: "700",
+        color: colors.surface,
+    },
+});
