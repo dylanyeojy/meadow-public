@@ -56,7 +56,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 18, Calendar; its month grid *(Dylan)*
 - [x] Screen 19, day detail, and 19b, day detail with no AI response
 - [x] Screen 20, Stats
-- [ ] Screen 21, More menu
+- [x] Screen 21, More menu
 - [ ] Screens 22a, 22 and 27: DASS-21 introduction, assessment and results
 - [ ] Screen 23, reminders settings
 - [ ] Screen 24, crisis resources directory
