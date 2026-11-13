@@ -59,7 +59,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 21, More menu
 - [ ] Screens 22a, 22 and 27: DASS-21 introduction, assessment and results
 - [ ] Screen 23, reminders settings
-- [ ] Screen 24, crisis resources directory
+- [x] Screen 24, crisis resources directory
 - [ ] Screen 25, profile
 - [ ] Screen 26, memory management
 - [ ] The empty states from 10, and the offline and loading states (CP-46)

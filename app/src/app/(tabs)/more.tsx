@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
 import {
     AssessmentIcon,
@@ -141,15 +142,14 @@ export default function MoreScreen() {
                         sublabel={dassSummary()}
                         onPress={() => {}}
                     />
-                    {/* Opens screen 24. The only ochre tile: priority
-                        without alarm */}
+                    {/* The only ochre tile: priority without alarm */}
                     <MenuRow
                         icon={<PhoneIcon color={colors.ochre} size={18} />}
                         tileColor={colors.ochreFill}
                         title="Crisis resources"
                         sublabel="Hotlines, always available"
                         last
-                        onPress={() => {}}
+                        onPress={() => router.push("/crisis-resources")}
                     />
                 </View>
             </ScrollView>
