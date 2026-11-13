@@ -262,17 +262,13 @@ export default function ResponseScreen() {
                     </View>
                 )}
                 {look.hasSupportChip && (
-                    // Opens the support resources screen once it exists (week 7).
                     <PressableScale
                         style={styles.chip}
-                        onPress={() => {}}
+                        onPress={() => router.push("/crisis-resources")}
                         accessibilityRole="button"
                     >
                         <View style={styles.chipLeft}>
-                            <icons.BellIcon
-                                color={colors.ochreInk}
-                                size={20}
-                            />
+                            <icons.BellIcon color={colors.ochreInk} size={20} />
                             <View style={styles.chipText}>
                                 <Text style={styles.chipTitle}>
                                     Support resources
@@ -287,12 +283,18 @@ export default function ResponseScreen() {
                 )}
             </ScrollView>
             <View style={styles.actions}>
-                {/* Try again, Add a key and See support resources are wired up
-                    when the retry call and their screens exist. */}
+                {/* Try again and Add a key are wired up when the retry call and
+                    the profile screen exist. */}
                 <PrimaryButton
                     label={look.primaryLabel}
                     style={{ backgroundColor: look.primaryColor }}
-                    onPress={look.hasBackToHome ? () => {} : goHome}
+                    onPress={
+                        variant === "heightened_fallback"
+                            ? () => router.push("/crisis-resources")
+                            : look.hasBackToHome
+                              ? () => {}
+                              : goHome
+                    }
                 />
                 {look.hasBackToHome && (
                     <PressableScale

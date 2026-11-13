@@ -11,14 +11,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
+import { BackLink } from "@/components/back-link";
 import { ConfirmCard } from "@/components/confirm-card";
 import { PulsingDots } from "@/components/breathing";
-import {
-    ChevronLeftIcon,
-    InfoIcon,
-    RefreshIcon,
-    TrashIcon,
-} from "@/components/icons";
+import { InfoIcon, RefreshIcon, TrashIcon } from "@/components/icons";
 import { formatDayTitle, formatTime } from "@/lib/dates";
 import {
     fakeDeleteCheckIn,
@@ -241,14 +237,7 @@ export default function DayDetailScreen() {
         <SafeAreaView style={styles.screen}>
             <ScrollView contentContainerStyle={styles.content}>
                 <View style={styles.header}>
-                    <PressableScale
-                        style={styles.back}
-                        onPress={() => router.back()}
-                        accessibilityRole="button"
-                    >
-                        <ChevronLeftIcon color={colors.sage} height={12} />
-                        <Text style={styles.backLabel}>Calendar</Text>
-                    </PressableScale>
+                    <BackLink label="Calendar" />
                     {entry && (
                         <PressableScale
                             style={styles.delete}
@@ -324,22 +313,6 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-    },
-    back: {
-        minHeight: 44,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-        paddingRight: 12,
-    },
-    // A tight line box with no font padding, so the text's middle lines up
-    // with the chevron's
-    backLabel: {
-        ...type.callout,
-        fontWeight: "700",
-        lineHeight: 20,
-        includeFontPadding: false,
-        color: colors.sage,
     },
     delete: {
         width: 44,
