@@ -18,6 +18,7 @@ import {
     rowExit,
     rowSlide,
 } from "@/components/reminder-settings";
+import { useBackToClose } from "@/lib/use-back-to-close";
 import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
 import { customQuotes, mockProfile } from "@/mocks/profile";
 import { colors, type } from "@/theme";
@@ -59,6 +60,14 @@ function QuoteCard({
 }) {
     const [draft, setDraft] = useState(quote.text);
 
+    function cancel() {
+        setDraft(quote.text);
+        onCancel();
+    }
+
+    // The Android back button cancels the edit, like Cancel
+    useBackToClose(editing, cancel);
+
     if (editing) {
         return (
             <View
@@ -79,10 +88,7 @@ function QuoteCard({
                 <View style={styles.editActions}>
                     <PressableScale
                         style={[styles.editButton, styles.cancelButton]}
-                        onPress={() => {
-                            setDraft(quote.text);
-                            onCancel();
-                        }}
+                        onPress={cancel}
                         accessibilityRole="button"
                     >
                         <Text style={styles.cancelLabel}>Cancel</Text>

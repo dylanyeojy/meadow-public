@@ -8,11 +8,12 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
 import { BackLink } from "@/components/back-link";
 import { InputField } from "@/components/input-field";
 import { PressableScale } from "@/components/pressable-scale";
 import { ConfirmCard } from "@/components/confirm-card";
+import { useBackToClose } from "@/lib/use-back-to-close";
+import { leaveTo } from "@/lib/leave-to";
 import { EyeOffIcon, EyeOnIcon, TrashIcon } from "@/components/icons";
 import { mockProfile } from "@/mocks/profile";
 import { colors, inputFont, type } from "@/theme";
@@ -34,6 +35,9 @@ function ApiKeyField() {
         setDraft("");
         setVisible(false);
     }
+
+    // The Android back button closes the key editor, like Cancel
+    useBackToClose(editing, close);
 
     // PUT /profile/api-key once the backend exists
     function save() {
@@ -171,13 +175,13 @@ export default function ProfileScreen() {
 
     // Sign out through supabase-js once sign-in exists (break week)
     function logOut() {
-        router.replace("/login");
+        leaveTo("/login");
     }
 
     // DELETE /account once the backend exists
     function deleteAccount() {
         setConfirmingDelete(false);
-        router.replace("/login");
+        leaveTo("/login");
     }
 
     return (

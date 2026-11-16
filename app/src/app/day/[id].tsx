@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-    BackHandler,
     NativeScrollEvent,
     NativeSyntheticEvent,
     ScrollView,
@@ -207,21 +206,6 @@ export default function DayDetailScreen() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const entry = fakeGetCheckIn(id);
     const [confirmingDelete, setConfirmingDelete] = useState(false);
-
-    // With the delete card open, the back button closes it first
-    useEffect(() => {
-        if (!confirmingDelete) {
-            return;
-        }
-        const subscription = BackHandler.addEventListener(
-            "hardwareBackPress",
-            () => {
-                setConfirmingDelete(false);
-                return true;
-            },
-        );
-        return () => subscription.remove();
-    }, [confirmingDelete]);
 
     async function deleteEntry() {
         await fakeDeleteCheckIn(id);
