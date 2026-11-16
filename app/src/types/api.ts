@@ -84,3 +84,13 @@ export type DassSummary = {
     anxiety: DassSubscale;
     stress: DassSubscale;
 };
+
+// One result from GET /dass21/{id}, for screen 27. show_support is set by
+// the server from the bands, so the app holds no threshold (decision 17).
+export type DassAiStatus = "complete" | "no_api_key" | "generation_failed";
+
+export type DassResult = DassSummary & {
+    ai_response: string | null;
+    ai_status: DassAiStatus;
+    show_support: boolean;
+};

@@ -131,13 +131,13 @@ export default function MoreScreen() {
                         sublabel="What Meadow remembers"
                         onPress={() => router.push("/memory")}
                     />
-                    {/* Opens screen 22a */}
+                    {/* Opens the introduction, screen 22a */}
                     <MenuRow
                         icon={<AssessmentIcon color={colors.sage} size={18} />}
                         tileColor={colors.sageFill}
                         title="DASS-21 assessment"
                         sublabel={dassSummary()}
-                        onPress={() => {}}
+                        onPress={() => router.push("/dass")}
                     />
                     {/* The only ochre tile: priority without alarm */}
                     <MenuRow
