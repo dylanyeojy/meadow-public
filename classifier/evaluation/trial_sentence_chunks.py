@@ -1,11 +1,9 @@
 """Trial (21 October 2026): chunk at sentence boundaries instead of every 126 tokens.
 
 Same model, same classify() and the same combine_chunks; only the chunking differs.
-Each chunk is filled with whole sentences up to 126 tokens of text. A single sentence
-longer than that is the only thing ever cut mid-sentence.
+Each chunk is filled with whole sentences up to 126 tokens of text. A single sentence longer than that is the only thing ever cut mid-sentence.
 
-If the trial is adopted, this chunking moves into classify.py; until then the service
-and the main run keep the 126-token chunking.
+If the trial is adopted, this chunking moves into classify.py; until then the service and the main run keep the 126-token chunking.
 
 Run from the classifier folder, with the venv active:
     python evaluation/trial_sentence_chunks.py
@@ -18,7 +16,9 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # so classify.py can be imported
+sys.path.insert(
+    0, str(Path(__file__).resolve().parent.parent)
+)  # so classify.py can be imported
 from classify import WINDOW, Classifier  # noqa: E402
 
 EVALUATION_DIR = Path(__file__).resolve().parent
@@ -57,38 +57,62 @@ class SentenceClassifier(Classifier):
     def chunk(self, text):
         """Same output shape as Classifier.chunk, so classify() works unchanged."""
         chunks = self.chunk_token_lists(text)
-        cls, sep, pad = self.tokenizer.cls_token_id, self.tokenizer.sep_token_id, self.tokenizer.pad_token_id
+        cls, sep, pad = (
+            self.tokenizer.cls_token_id,
+            self.tokenizer.sep_token_id,
+            self.tokenizer.pad_token_id,
+        )
         rows = [[cls] + ids + [sep] for ids in chunks]
         longest = max(len(row) for row in rows)
         return {
-            "input_ids": torch.tensor([row + [pad] * (longest - len(row)) for row in rows]),
-            "attention_mask": torch.tensor([[1] * len(row) + [0] * (longest - len(row)) for row in rows]),
+            "input_ids": torch.tensor(
+                [row + [pad] * (longest - len(row)) for row in rows]
+            ),
+            "attention_mask": torch.tensor(
+                [[1] * len(row) + [0] * (longest - len(row)) for row in rows]
+            ),
         }
 
 
 def main():
-    entries = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines() if line]
+    entries = [
+        json.loads(line)
+        for line in DATASET.read_text(encoding="utf-8").splitlines()
+        if line
+    ]
     classifier = SentenceClassifier()
-    print(f"Classifying {len(entries)} entries on {classifier.device}, sentence-boundary chunks")
+    print(
+        f"Classifying {len(entries)} entries on {classifier.device}, sentence-boundary chunks"
+    )
 
     predictions = []
     for entry in entries:
         result = classifier.classify(entry["text"])
         token_lists = classifier.chunk_token_lists(entry["text"])
-        predictions.append({
-            "id": entry["id"],
-            "intended": entry["label"],
-            "predicted": result["top_label"].lower(),
-            "probabilities": result["probabilities"],
-            "chunk_count": result["chunk_count"],
-            "chunk_lengths": [len(ids) for ids in token_lists],
-            "chunk_probabilities": result["chunk_probabilities"],
-        })
+        predictions.append(
+            {
+                "id": entry["id"],
+                "intended": entry["label"],
+                "predicted": result["top_label"].lower(),
+                "probabilities": result["probabilities"],
+                "chunk_count": result["chunk_count"],
+                "chunk_lengths": [len(ids) for ids in token_lists],
+                "chunk_probabilities": result["chunk_probabilities"],
+            }
+        )
 
-    RESULT.write_text(json.dumps({"chunking": "sentence boundaries, up to 126 tokens of text per chunk",
-                                  "entries": len(predictions),
-                                  "chunked_entries": sum(p["chunk_count"] > 1 for p in predictions),
-                                  "predictions": predictions}, indent=2), encoding="utf-8")
+    RESULT.write_text(
+        json.dumps(
+            {
+                "chunking": "sentence boundaries, up to 126 tokens of text per chunk",
+                "entries": len(predictions),
+                "chunked_entries": sum(p["chunk_count"] > 1 for p in predictions),
+                "predictions": predictions,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     print(f"Saved to results/{RESULT.name}")
 
 
