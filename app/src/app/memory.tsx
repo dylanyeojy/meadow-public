@@ -20,6 +20,7 @@ import {
     RestoreIcon,
     TrashIcon,
 } from "@/components/icons";
+import { useBackToClose } from "@/lib/use-back-to-close";
 import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
 import { mockMemories } from "@/mocks/memories";
 import type { Memory } from "@/types/api";
@@ -135,6 +136,14 @@ function ActiveCard({
 }) {
     const [draft, setDraft] = useState(memory.fact_text);
 
+    function cancel() {
+        setDraft(memory.fact_text);
+        onCancel();
+    }
+
+    // The Android back button cancels the edit, like Cancel
+    useBackToClose(editing, cancel);
+
     if (editing) {
         return (
             <View
@@ -153,10 +162,7 @@ function ActiveCard({
                 <CardActions
                     actionLabel="Save"
                     actionColor={colors.sage}
-                    onCancel={() => {
-                        setDraft(memory.fact_text);
-                        onCancel();
-                    }}
+                    onCancel={cancel}
                     onAction={() => onSave(draft)}
                 />
             </View>
@@ -202,6 +208,9 @@ function HistoricalCard({
     onConfirm: () => void;
     onCancel: () => void;
 }) {
+    // The Android back button closes the confirmation, like Cancel
+    useBackToClose(confirming !== null, onCancel);
+
     if (confirming !== null) {
         const restoring = confirming === "restore";
         return (

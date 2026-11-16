@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { PressableScale } from "@/components/pressable-scale";
+import { useBackToClose } from "@/lib/use-back-to-close";
 import { colors, type } from "@/theme";
 
 const SCRIM_OPACITY = 0.4;
@@ -27,6 +28,9 @@ export function ConfirmCard({
     onConfirm,
     onCancel,
 }: Props) {
+    // The Android back button cancels, like tapping outside
+    useBackToClose(true, onCancel);
+
     return (
         <View style={[StyleSheet.absoluteFill, styles.container]}>
             <Pressable

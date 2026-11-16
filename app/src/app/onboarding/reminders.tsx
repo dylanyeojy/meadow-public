@@ -2,7 +2,7 @@ import { View, StyleSheet, Text, ScrollView } from "react-native";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { type, colors, screenBottomPadding } from "@/theme";
-import { router } from "expo-router";
+import { leaveTo } from "@/lib/leave-to";
 import { PrimaryButton } from "@/components/primary-button";
 import { ProgressBar } from "@/components/progress-bar";
 import { PressableScale } from "@/components/pressable-scale";
@@ -41,7 +41,7 @@ export default function OnboardingRemindersScreen() {
             </ScrollView>
             <PrimaryButton
                 label="Finish setup"
-                onPress={() => router.replace("/")}
+                onPress={() => leaveTo("/")}
                 style={{ marginTop: 20 }}
                 disabled={!canFinish}
             />
@@ -53,7 +53,7 @@ export default function OnboardingRemindersScreen() {
                     right: 8,
                 }}
                 style={styles.skipButton}
-                onPress={() => router.replace("/")}
+                onPress={() => leaveTo("/")}
             >
                 <Text style={styles.skipText}>Skip for now</Text>
             </PressableScale>
