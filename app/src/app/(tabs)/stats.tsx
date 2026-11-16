@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 import { TrendChart } from "@/components/trend-chart";
 import { PressableScale } from "@/components/pressable-scale";
 import { ChevronRightIcon, InfoIcon } from "@/components/icons";
 import { InfoCard, InfoEyebrow, InfoText } from "@/components/info-card";
 import { MONTH_NAMES } from "@/lib/dates";
+import { isRaised } from "@/lib/dass21";
 import { meanPoint, Range, TrendPoint, trendFor } from "@/lib/history";
 import { checkInHistory } from "@/mocks/history";
 import { dassHistory } from "@/mocks/dass21";
-import type { DassBand, DassSubscale, DassSummary } from "@/types/api";
+import type { DassSubscale, DassSummary } from "@/types/api";
 import { colors, type } from "@/theme";
 
 // Decision 34 in 10: five ranges, labelled short so they fit one row
@@ -37,11 +39,6 @@ function formatFullDate(iso: string): string {
     return `${date.getDate()} ${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-// Decision 22 in 10: chips are coloured by band, not by subscale
-function isRaised(band: DassBand): boolean {
-    return band !== "normal" && band !== "mild";
-}
-
 function ScoreChip({
     letter,
     subscale,
@@ -65,10 +62,15 @@ function ScoreChip({
 function DassRow({ result, last }: { result: DassSummary; last: boolean }) {
     const date = formatFullDate(result.created_at);
     return (
-        // Opens screen 27 once it exists (week 7)
+        // Opens the full result, screen 27
         <PressableScale
             style={[styles.dassRow, !last && styles.dassRowDivider]}
-            onPress={() => {}}
+            onPress={() =>
+                router.push({
+                    pathname: "/dass/[id]",
+                    params: { id: result.id, from: "stats" },
+                })
+            }
             accessibilityRole="button"
             accessibilityLabel={`DASS-21 check, ${date}. Depression ${result.depression.score}, anxiety ${result.anxiety.score}, stress ${result.stress.score}`}
         >
@@ -229,10 +231,15 @@ export default function StatsScreen() {
                             <Text style={styles.dassCaption}>
                                 You haven't taken the DASS-21 yet.
                             </Text>
-                            {/* Opens screen 22 once it exists (week 7) */}
+                            {/* Opens the introduction, screen 22a */}
                             <PressableScale
                                 style={styles.takeButton}
-                                onPress={() => {}}
+                                onPress={() =>
+                                    router.push({
+                                        pathname: "/dass",
+                                        params: { from: "stats" },
+                                    })
+                                }
                                 accessibilityRole="button"
                             >
                                 <Text style={styles.takeLabel}>
