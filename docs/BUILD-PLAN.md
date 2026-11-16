@@ -62,7 +62,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 24, crisis resources directory
 - [x] Screen 25, profile
 - [x] Screen 26, memory management
-- [ ] The empty states from 10, and the offline and loading states (CP-46)
+- [ ] The empty states from 10, and the offline and loading states (CP-46). *Loading and offline built and approved 17 November; every empty state built except the Home "no API key" panel, which waits on adding AsyncStorage*
 - [ ] Every button and link goes somewhere, and the Android back button behaves
 
 **Done when:** every screen in the design is reachable on the phone. **Front end done.**

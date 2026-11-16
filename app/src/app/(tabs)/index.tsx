@@ -136,6 +136,7 @@ export default function HomeScreen() {
                         <Link href="/register">Register</Link>
                         <Link href="/onboarding/welcome">Welcome</Link>
                         <Link href="/onboarding/reminders">Reminders</Link>
+                        <Link href="/dev-states">Loading and offline</Link>
                     </View>
                 )}
             </ScrollView>
