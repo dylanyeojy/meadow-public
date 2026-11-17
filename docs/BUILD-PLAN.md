@@ -62,7 +62,7 @@ The current plan and progress, with a deliverable for every week so nothing is l
 - [x] Screen 24, crisis resources directory
 - [x] Screen 25, profile
 - [x] Screen 26, memory management
-- [ ] The empty states from 10, and the offline and loading states (CP-46). *Loading and offline built and approved 17 November; every empty state built except the Home "no API key" panel, which waits on adding AsyncStorage*
+- [x] The empty states from 10, and the offline and loading states (CP-46). *Loading and offline built and approved 17 November; the Home "no API key" panel built the same day, its dismissal kept on the phone with AsyncStorage*
 - [x] Every button and link goes somewhere, and the Android back button behaves. *Except the check-in "Try again", which needs the retry call (week 8)*
 
 **Done when:** every screen in the design is reachable on the phone. **Front end done.**
@@ -122,3 +122,4 @@ One line a week, written on Sunday.
 | --- | --- | --- |
 | 5 | Fonts, theme, navigation, bottom bar, press feedback, primary button, login, register, onboarding 3 and 4; CP-40, CP-41 and CP-43. RQ1 tokeniser check, chunking trial and workbook | Slipped: screen 5 carried into week 6 (first carry) |
 | 6 | Screen 5 finished, mock data and types, check-in flow with the 10-word gate, screens 6 to 16 with fake responses, Jest set up; CP-44 to CP-51 | On target: finished overnight on Sun 8 November, nothing carried into week 7 |
+| 7 | Chart and month grid (Dylan), screens 17 to 27 with fake data including DASS-21, loading, offline and empty states, every button and the back button; CP-52 and CP-53 | Slipped: the last pass (back button, AI key prompt) finished on Tue 17 November in the break week; RQ1 Test 2 moved to the break week |
