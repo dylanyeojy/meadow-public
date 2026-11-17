@@ -1,6 +1,8 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Link, router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { KEY_PROMPT_DISMISSED, KeyPrompt } from "@/components/key-prompt";
 import { TrendChart } from "@/components/trend-chart";
 import { PressableScale } from "@/components/pressable-scale";
 import { ChevronRightIcon, PlusIcon } from "@/components/icons";
@@ -57,6 +59,8 @@ export default function HomeScreen() {
                         “{quoteOfTheDay(now, mockQuotes)}”
                     </Text>
                 </View>
+
+                <KeyPrompt hasKey={mockProfile.has_api_key} />
 
                 <PressableScale
                     style={styles.checkInCard}
@@ -137,6 +141,14 @@ export default function HomeScreen() {
                         <Link href="/onboarding/welcome">Welcome</Link>
                         <Link href="/onboarding/reminders">Reminders</Link>
                         <Link href="/dev-states">Loading and offline</Link>
+                        {/* Brings back a closed key prompt; reopen Home to see it */}
+                        <Text
+                            onPress={() =>
+                                AsyncStorage.removeItem(KEY_PROMPT_DISMISSED)
+                            }
+                        >
+                            Reset key prompt
+                        </Text>
                     </View>
                 )}
             </ScrollView>
