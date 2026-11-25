@@ -15,11 +15,13 @@ import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { InputField } from "@/components/input-field";
 import { PasswordField } from "@/components/password-field";
+import { supabase } from "@/lib/supabase";
 
 export default function LoginScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const [loginError, setLoginError] = useState<string | undefined>(undefined);
     const emailLooksValid = /^\S+@\S+\.\S+$/.test(email.trim());
 
     const emailError =
@@ -30,9 +32,25 @@ export default function LoginScreen() {
             ? "Enter your password."
             : undefined;
 
-    function handleLogin() {
+    async function handleLogin() {
         setSubmitted(true);
+        setLoginError(undefined);
+
         if (!emailLooksValid || password.trim() === "") return;
+
+        const { error } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+        });
+        if (error) {
+            console.log(error);
+            setLoginError(
+                error.code === "invalid_credentials"
+                    ? "Email or password is incorrect."
+                    : "Couldn't log in. Try again.",
+            );
+            return;
+        }
         router.replace("/");
     }
 
@@ -64,15 +82,21 @@ export default function LoginScreen() {
                             autoComplete="email"
                             keyboardType="email-address"
                             value={email}
-                            onChangeText={setEmail}
+                            onChangeText={(text) => {
+                                setEmail(text);
+                                setLoginError(undefined);
+                            }}
                             error={emailError}
                         />
 
                         <PasswordField
                             label="Password"
                             value={password}
-                            onChangeText={setPassword}
-                            error={passwordError}
+                            onChangeText={(text) => {
+                                setPassword(text);
+                                setLoginError(undefined);
+                            }}
+                            error={passwordError ?? loginError}
                         />
 
                         <PressableScale
