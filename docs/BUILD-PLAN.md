@@ -80,11 +80,12 @@ The classifier work from the RQ1 chat. Moved from 15 November to the break week 
 
 ### Break week, 16 to 22 November: data, sign-in and the check-in pipeline
 
-- [ ] Supabase: schema and row-level security from `.claude/08-database-schema.md`
-- [ ] Sign-in and register with supabase-js in the app (REQ_F101 to REQ_F104)
-- [ ] FastAPI checks the user's token on every request; `PATCH /profile` saves onboarding (REQ_F105 to REQ_F108)
-- [ ] Distress score and routing, with pytest for all eight Table 3.2 cases (Dylan's)
-- [ ] `POST /check-ins` with Pydantic validation
+- [x] Supabase: schema and row-level security from `.claude/08-database-schema.md`. *Run 17 November from `backend/db/schema.sql`, advisors clean; OPEN-3 and OPEN-10 settled the same day*
+- [x] Backend skeleton: venv, FastAPI, `GET /health`, reached from the phone over the LAN (21 November)
+- [x] Sign-in and register with supabase-js in the app (REQ_F101, REQ_F103, REQ_F104). *22 November; email confirmation off, minimum password 8 on the server. Google sign-in (REQ_F102) waits for the APK; sending a signed-in user without a profile to onboarding needs `GET /profile` (step 5)*
+- [x] FastAPI checks the user's token on every request; `PATCH /profile` saves onboarding (REQ_F105 to REQ_F108) (22 November; `GET /profile` returns 404 until the first save; tested through `/docs` with the Authorize button)
+- [x] Distress score and routing, with pytest for all eight Table 3.2 cases (Dylan's) (25 November; `backend/routing.py`, 29 tests in `backend/tests/test_routing.py`: all eight cases, the threshold boundaries, anxiety reverse coding, every single extreme, purity)
+- [x] `POST /check-ins` with Pydantic validation (25 November; ratings 1 to 5 and the 10-word minimum give 422 before saving; the row is saved first, then classified and routed; a classifier failure leaves the columns empty and returns `classification_unavailable`. Until week 8 every routed entry returns its no-response fallback. Tried with `scripts/fake_classifier.py`, since the real service waits on the MentalBERT decision)
 - [ ] Classifier service, `POST /classify` and `GET /health`, once the supervisor decision on MentalBERT is in
 
 **Done when:** a real account signs in, and a check-in is saved and routed by the backend.
@@ -105,6 +106,7 @@ The classifier work from the RQ1 chat. Moved from 15 November to the break week 
 - [ ] Reminder notifications
 - [ ] App tests with Jest; the README test map with every requirement id
 - [ ] APK through EAS Build, installed and checked on the phone (the release checklist in `CLAUDE.md`)
+- [ ] Transparent Android autofill highlight (`autofilledHighlight` in the app theme, by a small config plugin). Only visible in the APK, not Expo Go (Dylan, 22 November)
 
 **Done when:** the APK on the phone does everything above. **Feature freeze, Sun 6 December.**
 
