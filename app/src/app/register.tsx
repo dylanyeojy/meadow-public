@@ -14,12 +14,16 @@ import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { InputField } from "@/components/input-field";
 import { PasswordField } from "@/components/password-field";
+import { supabase } from "@/lib/supabase";
 
 export default function RegisterScreen() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const [registerError, setRegisterError] = useState<string | undefined>(
+        undefined,
+    );
     const emailLooksValid = /^\S+@\S+\.\S+$/.test(email.trim());
 
     const nameError =
@@ -31,10 +35,29 @@ export default function RegisterScreen() {
             ? "Use at least 8 characters."
             : undefined;
 
-    function handleCreateAccount() {
+    async function handleCreateAccount() {
         setSubmitted(true);
+        setRegisterError(undefined);
+
         if (name.trim() === "" || !emailLooksValid || password.length < 8)
             return;
+
+        const { error } = await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: { data: { name: name.trim() } },
+        });
+
+        if (error) {
+            console.log(error);
+            setRegisterError(
+                error.code === "user_already_exists"
+                    ? "An account with this email already exists."
+                    : "Couldn't create your account. Try again.",
+            );
+            return;
+        }
+
         router.replace("/onboarding/welcome");
     }
     return (
@@ -67,8 +90,11 @@ export default function RegisterScreen() {
                             autoComplete="email"
                             keyboardType="email-address"
                             value={email}
-                            onChangeText={setEmail}
-                            error={emailError}
+                            onChangeText={(text) => {
+                                setEmail(text);
+                                setRegisterError(undefined);
+                            }}
+                            error={emailError ?? registerError}
                         />
 
                         <PasswordField
