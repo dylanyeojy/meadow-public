@@ -273,11 +273,11 @@ export default function MemoryScreen() {
     );
     const sections = [
         {
-            title: "Lasting",
+            title: "Durable",
             list: active.filter((m) => m.category === "durable"),
         },
         {
-            title: "For now",
+            title: "Temporary",
             list: active.filter((m) => m.category === "temporary"),
         },
     ];
@@ -523,9 +523,9 @@ export default function MemoryScreen() {
                 </InfoText>
                 <InfoEyebrow>Active</InfoEyebrow>
                 <InfoText>
-                    These are used in AI responses. Lasting notes stay until you
-                    change them, and notes for now are archived once they pass.
-                    Editing or archiving one takes effect from your next
+                    These are used in AI responses. Durable notes stay until you
+                    change them, and temporary notes are archived once they
+                    pass. Editing or archiving one takes effect from your next
                     check-in.
                 </InfoText>
                 <InfoEyebrow>Historical</InfoEyebrow>
