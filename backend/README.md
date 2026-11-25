@@ -15,3 +15,15 @@ The FastAPI service at the centre of Meadow. It receives each check-in from the 
 ## Secrets
 
 Copy `.env.example` to `.env` and fill it in. `.env` is never committed.
+
+## Running
+
+Python 3.13, from this folder:
+
+```bash
+py -3.13 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+`--host 0.0.0.0` listens on every network interface, so a phone on the same network can reach it at `http://<this machine's LAN IP>:8000`. Check it with `GET /health`, which returns `{"status": "ok"}`. On Windows, the network must be set to Private and port 8000 allowed through the firewall.

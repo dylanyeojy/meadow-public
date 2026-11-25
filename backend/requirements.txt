@@ -1,0 +1,20 @@
+# The direct dependencies, pinned. requirements.lock pins everything
+# they pull in as well (regenerate it with pip freeze after a change).
+
+# The web framework and the server that runs it. Same pins as the
+# classifier service.
+fastapi==0.143.1
+uvicorn[standard]==0.54.0
+
+# Supabase: database calls with the user's own token, and token checks.
+supabase==2.34.1
+
+# Calls the classifier service over HTTP. Already pulled in by supabase;
+# listed because classifier_client.py imports it directly.
+httpx==0.28.1
+
+# Reads backend/.env. Same pin as the classifier service.
+python-dotenv==1.2.4
+
+# Tests, run with `pytest` from this folder. Same pin as the classifier.
+pytest==9.1.1
