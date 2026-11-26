@@ -1,5 +1,5 @@
 from typing import Literal
-from datetime import datetime
+from datetime import date, datetime, timedelta, timezone
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
@@ -10,9 +10,16 @@ from routing import route
 from api_key import get_api_key
 from llm_client import generate
 from prompts import system_prompt, user_message
+from memory import load_memory_block
 
 MIN_JOURNAL_WORDS = 10
+MALAYSIA = timezone(timedelta(hours=8))  # no daylight saving, so a fixed offset is exact
 app = FastAPI(title="Meadow backend")
+
+
+def entry_date(created_at: str) -> date:
+    """The day the entry was written, in Malaysia, so dated facts read correctly."""
+    return datetime.fromisoformat(created_at).astimezone(MALAYSIA).date()
 
 
 class Hotline(BaseModel):
@@ -204,7 +211,8 @@ def create_check_in(
         body.anxiety,
         body.social_connectedness,
         body.journal_text,
-        "Nothing recorded yet.",
+        load_memory_block(user),  # REQ_F306, read before the prompt is built
+        entry_date(row["created_at"]),
     )
 
     # Crisis first: no key and a failed call both end on the static crisis layout (REQ_F405).
