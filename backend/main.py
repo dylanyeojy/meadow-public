@@ -7,6 +7,9 @@ from auth import CurrentUser, get_current_user
 from supabase_clients import user_db
 from classifier_client import classify
 from routing import route
+from api_key import get_api_key
+from llm_client import generate
+from prompts import system_prompt, user_message
 
 MIN_JOURNAL_WORDS = 10
 app = FastAPI(title="Meadow backend")
@@ -191,16 +194,81 @@ def create_check_in(
             .execute()
         )
 
+    # The AI response, shaped by the route (REQ_F307). The model never chooses the path.
+    api_key = get_api_key(user)
+    prompt = system_prompt(decision.path, decision.case)
+    message = user_message(
+        decision,
+        body.mood,
+        body.sleep_quality,
+        body.anxiety,
+        body.social_connectedness,
+        body.journal_text,
+        "Nothing recorded yet.",
+    )
+
+    # Crisis first: no key and a failed call both end on the static crisis layout (REQ_F405).
     if decision.path == "crisis":
-        display = Display(kind="crisis", hotlines=CRISIS_HOTLINES, retryable=True)
-    elif decision.path == "heightened":
-        display = Display(kind="supportive_fallback", retryable=True)
-    else:
-        display = Display(kind="generation_failed", retryable=True)
+        reply = generate(api_key, prompt, message) if api_key else None
+
+        if reply is None:
+            return CheckInResult(
+                check_in_id=row["id"],
+                created_at=row["created_at"],
+                outcome="no_response",
+                display=Display(
+                    kind="crisis", hotlines=CRISIS_HOTLINES, retryable=True
+                ),
+            )
+
+        with user_db(user.token) as db:
+            db.table("check_ins").update({"llm_response": reply}).eq(
+                "id", row["id"]
+            ).execute()
+
+        return CheckInResult(
+            check_in_id=row["id"],
+            created_at=row["created_at"],
+            outcome="complete",
+            display=Display(kind="crisis", body=reply, hotlines=CRISIS_HOTLINES),
+        )
+
+    # Standard and heightened from here. No hotlines on either.
+    if not api_key:
+        # LLM-9: saved, no response, and the app points to the key field.
+        return CheckInResult(
+            check_in_id=row["id"],
+            created_at=row["created_at"],
+            outcome="no_response",
+            display=Display(kind="no_api_key", retryable=True),
+        )
+
+    reply = generate(api_key, prompt, message)
+    heightened = decision.path == "heightened"
+
+    if reply is None:
+        # REQ_F310: fixed supportive message on heightened, a plain error on standard.
+        # Nothing is invented on either.
+        return CheckInResult(
+            check_in_id=row["id"],
+            created_at=row["created_at"],
+            outcome="no_response",
+            display=Display(
+                kind="supportive_fallback" if heightened else "generation_failed",
+                retryable=True,
+            ),
+        )
+
+    with user_db(user.token) as db:
+        db.table("check_ins").update({"llm_response": reply}).eq(
+            "id", row["id"]
+        ).execute()
 
     return CheckInResult(
         check_in_id=row["id"],
         created_at=row["created_at"],
-        outcome="no_response",
-        display=display,
+        outcome="complete",
+        display=Display(
+            kind="response_gentle" if heightened else "response", body=reply
+        ),
     )
