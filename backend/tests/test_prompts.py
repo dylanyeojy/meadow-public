@@ -1,5 +1,7 @@
 """Tests for the response prompts (REQ_F307, REQ_F401, REQ_F404, REQ_F406, LLM-2, LLM-3)."""
 
+from datetime import date
+
 import pytest
 
 from prompts import BASE, CASE_TONES, PATH_INSTRUCTIONS, system_prompt, user_message
@@ -40,7 +42,10 @@ def test_req_f406_only_the_ordinary_paths_ask_for_a_small_idea():
 
 def test_llm3_user_message_carries_the_ratings_indicators_memory_and_journal():
     decision = route({"Normal": 0.1, "Anxiety": 0.7, "Depression": 0.15, "Suicidal": 0.05}, 2, 3, 1, 4)
-    message = user_message(decision, 2, 3, 1, 4, "Exams next week and I cannot sleep at all.", "Name: Aina.")
+    message = user_message(
+        decision, 2, 3, 1, 4, "Exams next week and I cannot sleep at all.", "Name: Aina.", date(2026, 12, 7)
+    )
+    assert message.startswith("Written on Monday 7 December 2026.")
     assert "- Mood (low to bright): 2" in message
     assert "- Sleep quality (poor to restful): 3" in message
     assert "- Anxiety (tense to calm): 1" in message

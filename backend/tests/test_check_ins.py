@@ -105,6 +105,7 @@ def classifier_returning(monkeypatch, probabilities):
 
 
 REPLY = "That sounds like a full day, and you still made time to write."
+MEMORY_BLOCK = "Name: Aina\n\nDurable facts (ongoing):\n- Finds group projects stressful"
 
 
 @pytest.fixture(autouse=True)
@@ -116,6 +117,8 @@ def no_real_llm(monkeypatch):
 
     monkeypatch.setattr(main, "get_api_key", lambda user: None)
     monkeypatch.setattr(main, "generate", must_not_be_called)
+    # The memory read has its own tests in test_memory.py.
+    monkeypatch.setattr(main, "load_memory_block", lambda user: MEMORY_BLOCK)
 
 
 def llm_returning(monkeypatch, reply, key="sk-test"):
@@ -370,6 +373,8 @@ def test_req_f307_llm_gets_the_routed_prompt_and_the_journal(client, database, m
     assert api_key == "sk-test"
     assert system_prompt == main.system_prompt("standard", "standard_all_clear")
     assert f"<journal>\n{VALID_BODY['journal_text']}\n</journal>" in user_message
+    assert f"<memory>\n{MEMORY_BLOCK}\n</memory>" in user_message  # REQ_F306
+    assert user_message.startswith("Written on Wednesday 25 November 2026.")  # CREATED_AT, Malaysia time
     assert USER.id not in user_message  # no user id leaves the backend
 
 
