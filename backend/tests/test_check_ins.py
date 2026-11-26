@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 
 import main
 from auth import CurrentUser, get_current_user
+from prompts import PATH_INSTRUCTIONS
 
 USER = CurrentUser(id="user-123", token="the-users-own-token")
 CHECK_IN_ID = "check-in-456"
@@ -101,6 +102,38 @@ def classifier_returning(monkeypatch, probabilities):
 
     monkeypatch.setattr(main, "classify", fake_classify)
     return sent
+
+
+REPLY = "That sounds like a full day, and you still made time to write."
+
+
+@pytest.fixture(autouse=True)
+def no_real_llm(monkeypatch):
+    """Every test starts with no key and an LLM that must not be called."""
+
+    def must_not_be_called(*args):
+        pytest.fail("generate was called")
+
+    monkeypatch.setattr(main, "get_api_key", lambda user: None)
+    monkeypatch.setattr(main, "generate", must_not_be_called)
+
+
+def llm_returning(monkeypatch, reply, key="sk-test"):
+    """Give the user a key and replace the LLM. Returns the (key, system prompt, user message) of each call."""
+    calls = []
+
+    def fake_generate(api_key, system_prompt, user_message):
+        calls.append((api_key, system_prompt, user_message))
+        return reply
+
+    monkeypatch.setattr(main, "get_api_key", lambda user: key)
+    monkeypatch.setattr(main, "generate", fake_generate)
+    return calls
+
+
+def saved_response(database):
+    """The llm_response values written to check_ins."""
+    return [values["llm_response"] for table, values, _ in database.updates if "llm_response" in values]
 
 
 # ---------------------------------------------------------------------------
@@ -222,31 +255,137 @@ def test_req_f311_classifier_failure_saves_without_a_route(client, database, mon
 # ---------------------------------------------------------------------------
 
 
-def test_req_f403_crisis_shows_exactly_the_two_fixed_hotlines(client, database, monkeypatch):
+HOTLINES = [
+    ("MIASA Crisis Helpline", "1800-180-066"),
+    ("Befrienders KL", "03-7627 2929"),
+]
+
+
+def hotlines(display):
+    return [(h["name"], h["number"]) for h in display["hotlines"]]
+
+
+# Crisis (REQ_F401 to REQ_F406, Figure 3.8).
+
+
+def test_req_f405_keyless_crisis_shows_the_static_crisis_layout(client, database, monkeypatch):
     # Best possible mood: the classifier signal alone escalates (REQ_F305).
+    # No key (the default fixture), so the LLM is never called.
     classifier_returning(monkeypatch, SUICIDAL_TOP)
     body = {**VALID_BODY, "mood": 5, "sleep_quality": 5, "anxiety": 5, "social_connectedness": 5}
-    display = client.post("/check-ins", json=body).json()["display"]
-    assert display["kind"] == "crisis"
-    assert display["body"] is None  # static crisis layout (REQ_F405)
-    assert [(h["name"], h["number"]) for h in display["hotlines"]] == [
-        ("MIASA Crisis Helpline", "1800-180-066"),
-        ("Befrienders KL", "03-7627 2929"),
-    ]
+    response = client.post("/check-ins", json=body).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"]["kind"] == "crisis"  # never no_api_key on crisis
+    assert response["display"]["body"] is None
+    assert response["display"]["retryable"] is True
+    assert hotlines(response["display"]) == HOTLINES  # REQ_F403
 
 
-def test_req_f310_heightened_gets_the_supportive_fallback(client, database, monkeypatch):
+def test_req_f405_failed_crisis_generation_shows_the_static_crisis_layout(client, database, monkeypatch):
+    classifier_returning(monkeypatch, SUICIDAL_TOP)
+    llm_returning(monkeypatch, None)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"]["kind"] == "crisis"
+    assert response["display"]["body"] is None
+    assert response["display"]["retryable"] is True
+    assert hotlines(response["display"]) == HOTLINES
+    assert saved_response(database) == []
+
+
+def test_req_f401_crisis_reply_comes_with_the_two_fixed_hotlines(client, database, monkeypatch):
+    classifier_returning(monkeypatch, SUICIDAL_TOP)
+    calls = llm_returning(monkeypatch, REPLY)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "complete"
+    assert response["display"]["kind"] == "crisis"
+    assert response["display"]["body"] == REPLY
+    assert response["display"]["retryable"] is False
+    assert hotlines(response["display"]) == HOTLINES  # REQ_F403, REQ_F404
+    assert saved_response(database) == [REPLY]
+    # The crisis instruction set was used, not the ordinary one (REQ_F401).
+    _, system_prompt, _ = calls[0]
+    assert PATH_INSTRUCTIONS["crisis"] in system_prompt
+
+
+# Standard and heightened (REQ_F307, REQ_F310, LLM-9).
+
+
+@pytest.mark.parametrize(
+    "probabilities", [GREY_ZONE, NORMAL_CLEAR], ids=["heightened", "standard"]
+)
+def test_llm9_no_key_saves_and_points_to_the_key_field(client, database, monkeypatch, probabilities):
+    classifier_returning(monkeypatch, probabilities)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"] == {
+        "kind": "no_api_key", "body": None, "hotlines": None, "retryable": True
+    }
+    assert len(database.inserts) == 1  # REQ_F309
+
+
+def test_req_f310_heightened_failure_gets_the_supportive_fallback(client, database, monkeypatch):
     classifier_returning(monkeypatch, GREY_ZONE)
-    display = client.post("/check-ins", json=VALID_BODY).json()["display"]
-    assert display["kind"] == "supportive_fallback"
-    assert display["hotlines"] is None
+    llm_returning(monkeypatch, None)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"] == {
+        "kind": "supportive_fallback", "body": None, "hotlines": None, "retryable": True
+    }
+    assert saved_response(database) == []
 
 
-def test_req_f310_standard_gets_generation_failed(client, database, monkeypatch):
+def test_req_f310_standard_failure_gets_generation_failed(client, database, monkeypatch):
     classifier_returning(monkeypatch, NORMAL_CLEAR)
-    display = client.post("/check-ins", json=VALID_BODY).json()["display"]
-    assert display["kind"] == "generation_failed"
-    assert display["hotlines"] is None
+    llm_returning(monkeypatch, None)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"] == {
+        "kind": "generation_failed", "body": None, "hotlines": None, "retryable": True
+    }
+    assert saved_response(database) == []
+
+
+@pytest.mark.parametrize(
+    "probabilities, kind",
+    [(GREY_ZONE, "response_gentle"), (NORMAL_CLEAR, "response")],
+    ids=["heightened", "standard"],
+)
+def test_req_f307_reply_is_saved_and_shown(client, database, monkeypatch, probabilities, kind):
+    classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, REPLY)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "complete"
+    assert response["display"] == {
+        "kind": kind, "body": REPLY, "hotlines": None, "retryable": False
+    }
+    assert saved_response(database) == [REPLY]
+
+
+def test_req_f307_llm_gets_the_routed_prompt_and_the_journal(client, database, monkeypatch):
+    classifier_returning(monkeypatch, NORMAL_CLEAR)
+    calls = llm_returning(monkeypatch, REPLY)
+    client.post("/check-ins", json=VALID_BODY)
+    api_key, system_prompt, user_message = calls[0]
+    assert api_key == "sk-test"
+    assert system_prompt == main.system_prompt("standard", "standard_all_clear")
+    assert f"<journal>\n{VALID_BODY['journal_text']}\n</journal>" in user_message
+    assert USER.id not in user_message  # no user id leaves the backend
+
+
+@pytest.mark.parametrize(
+    "probabilities, reply",
+    [(SUICIDAL_TOP, None), (SUICIDAL_TOP, REPLY), (GREY_ZONE, None), (GREY_ZONE, REPLY),
+     (NORMAL_CLEAR, None), (NORMAL_CLEAR, REPLY)],
+    ids=["crisis_failed", "crisis_reply", "heightened_failed", "heightened_reply",
+         "standard_failed", "standard_reply"],
+)
+def test_req_f309_check_in_is_saved_whatever_the_outcome(client, database, monkeypatch, probabilities, reply):
+    classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, reply)
+    response = client.post("/check-ins", json=VALID_BODY)
+    assert response.status_code == 200
+    assert database.inserts == [("check_ins", {**VALID_BODY, "user_id": USER.id})]
 
 
 @pytest.mark.parametrize(
@@ -257,6 +396,7 @@ def test_req_f310_standard_gets_generation_failed(client, database, monkeypatch)
 def test_reply_carries_no_label_score_or_route(client, database, monkeypatch, probabilities):
     # Safety rule: nothing the classifier or router produced reaches the app.
     classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, REPLY)
     response = client.post("/check-ins", json=VALID_BODY)
     reply = response.json()
     assert set(reply) == {"check_in_id", "created_at", "outcome", "display"}
