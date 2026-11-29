@@ -12,7 +12,7 @@ export const mockProfile = {
         times: ["09:00", "21:00"],
         days: [1, 1, 1, 1, 1, 1, 1],
     },
-    has_api_key: true,
+    has_api_key: false,
 };
 
 // GET /quotes: the built-ins, which cannot be edited, then the user's own,
