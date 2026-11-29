@@ -1,8 +1,12 @@
-"""Calls the OpenAI chat completions API over HTTP with the user's own key (REQ_F307).
+"""Calls the OpenAI chat completions API over HTTP with the user's own key (REQ_F307, REQ_F308).
 
 Sent the system prompt and the user message, which carry the journal text,
 the four ratings and the memory block. No user id or email.
 """
+
+import json
+import logging
+import os
 
 import httpx
 
@@ -10,23 +14,63 @@ OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 TIMEOUT_SECONDS = 30.0
 MODEL = "gpt-4o-mini"
 
+log = logging.getLogger(__name__)
 
-def generate(api_key: str, system_prompt: str, user_message: str) -> str | None:
+
+def prompt_logging_on() -> bool:
+    """True when LOG_PROMPTS=true in .env. Development only: the log holds journal text.
+
+    Read on every call, so changing .env needs only a restart, not a code change.
+    """
+    return os.environ.get("LOG_PROMPTS", "").strip().lower() == "true"
+
+
+def log_call(label: str, system_prompt: str, user_message: str, reply: str | None) -> None:
+    """Print one call to the backend terminal, so the prompts can be checked by eye. Never the key."""
+    log.info(
+        "\n--- %s: system prompt ---\n%s\n--- %s: user message ---\n%s\n--- %s: reply ---\n%s\n",
+        label, system_prompt, label, user_message, label, reply,
+    )
+
+
+def generate(
+    api_key: str,
+    system_prompt: str,
+    user_message: str,
+    response_format: dict | None = None,
+) -> str | None:
     """The model's reply, or None on any failure: network, timeout, bad key, or an empty or malformed reply.
 
     Never invents text. The caller shows the path's fallback instead (REQ_F310, REQ_F405).
+    `response_format` is only for generate_json; the AI response leaves it out.
     """
+    payload = {
+        "model": MODEL,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
+        ],
+    }
+    if response_format is not None:
+        payload["response_format"] = response_format
+
+    reply = post_chat(api_key, payload)
+
+    if prompt_logging_on():
+        # The memory update names its schema; the AI response has none.
+        label = response_format["json_schema"]["name"] if response_format else "ai_response"
+        log_call(label, system_prompt, user_message, reply)
+
+    return reply
+
+
+def post_chat(api_key: str, payload: dict) -> str | None:
+    """Send one request. The trimmed reply text, or None on any failure."""
     try:
         response = httpx.post(
             OPENAI_URL,
             headers={"Authorization": f"Bearer {api_key}"},
-            json={
-                "model": MODEL,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_message},
-                ],
-            },
+            json=payload,
             timeout=TIMEOUT_SECONDS,
         )
         response.raise_for_status()
@@ -39,3 +83,31 @@ def generate(api_key: str, system_prompt: str, user_message: str) -> str | None:
 
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         return None
+
+
+def generate_json(
+    api_key: str, system_prompt: str, user_message: str, name: str, schema: dict
+) -> dict | None:
+    """A reply that must match `schema` (structured output), parsed, or None on any failure.
+
+    Used by the memory update. A refusal comes back with no content, so it is None too.
+    The caller still checks every value: the schema fixes the shape, not the meaning.
+    """
+    text = generate(
+        api_key,
+        system_prompt,
+        user_message,
+        response_format={
+            "type": "json_schema",
+            "json_schema": {"name": name, "strict": True, "schema": schema},
+        },
+    )
+    if text is None:
+        return None
+
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return None
+
+    return value if isinstance(value, dict) else None
