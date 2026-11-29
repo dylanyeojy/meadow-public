@@ -15,7 +15,9 @@ CP1, the proposal, is submitted. CP2 is now: build the app, run the classifier e
 | [.claude/10-interface-design.md](.claude/10-interface-design.md) | **The interface specification** and its dated design decision log. Check it before changing anything visual |
 | [.claude/13-deviations-from-cp1.md](.claude/13-deviations-from-cp1.md) | **Everything CP2 does that CP1 does not say, and what to change in the report.** The tracker for report revisions |
 | [docs/cp1/](docs/cp1/00-index.md) | **The submitted proposal, verbatim**, every chapter, including §3.6 and the reference list. Quote it rather than paraphrasing from memory |
-| [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md) | The CP2 marking rubric, with the official PDF beside it |
+| [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md) | The CP2 marking rubric, 2026 update (CP-58). Official PDF, report template and sample poster in [docs/cp2-2026-update/](docs/cp2-2026-update/) |
+| [docs/report-structure.md](docs/report-structure.md) | **The final report's structure** from the SCAI template, with every CP1 section mapped to its slot |
+| [docs/poster.md](docs/poster.md) | The SCAI SPARK poster brief: the two editable areas, the diagram plan, the checklist |
 | `.claude/design/` | The Claude Design bundle, imported 18 September 2026 and never hand-edited. The app should look the same as, or very close to, its screens (CP-41) |
 | `Methodology Chapter.docx` | CP1 Chapter 3 as a document, without §3.6 |
 | `app/` | The Expo app. Dylan creates it in week 4 |
@@ -120,12 +122,15 @@ The full specification is [.claude/10-interface-design.md](.claude/10-interface-
 - **Backend** (from week 5): run with `--host 0.0.0.0` on port 8000 so a phone can reach it. The classifier listens on 8001.
 - **App** (from week 4): Expo Go on Dylan's Android phone for day-to-day work; APKs through EAS Build, since this machine has no Android SDK.
 - **On a physical phone,** `localhost` is the phone itself. The API base URL lives in one config file and points at the development machine's LAN IP or a tunnel. Android blocks plain `http` by default, so a LAN backend needs cleartext allowed in development builds, or an `https` tunnel.
-- **Check on a real phone before release:** light status bar icons on the crisis screens, the Android back button, Google sign-in's package and SHA-1 registration, LAN access to the backend, and reminder notifications. The package id is `com.dylanyeo.meadow`.
+- **Check on a real phone before release:** light status bar icons on the crisis screens, the Android back button, and LAN access to the backend. The package id is `com.dylanyeo.meadow`.
 
 ## Marking awareness
 
-Check deliverables against [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md). The mark is the logbook (10%), the final report (40%, due 24 December 2026), and the presentation and demonstration (50%).
+Check deliverables against [docs/CP2-RUBRIC.md](docs/CP2-RUBRIC.md) (2026 update, CP-58). The mark is the logbook (10%, supervisor), the final report (50%), and the presentation and demonstration (40%). The report and presentation are marked by two non-supervisor examiners, averaged, so **the report must make sense to a reader who has never seen Meadow**.
 
-- **Verification and Validation (20%), the heaviest single item, is assessed in the demo**, not the report: systematic requirement-by-requirement verification, a working demonstration, and an honest critical evaluation. The README test map, built in week 8, is its traceability matrix, so every test should name the requirement id it covers.
-- In the report, Chapter 3 Methodology and Chapter 4 Result and Discussion are 10% each.
-- The logbook needs 10 or more weekly entries, each decision justified.
+- **Deadlines (CP-57, final):** poster Fri 11 December 2026, 11:59 PM, in the assigned Canva poster with the completion form; report **and logbook** Thu 24 December 2026, 11:59 PM; SCAI SPARK presentation and demo Thu 7 January 2027, on Dylan's own laptop.
+- **Heaviest items:** Chapter 3 Methodology and Chapter 4 Result and Discussion (10% each), Topic Knowledge and Technical Approach (10% each), and Verification and Validation (12%).
+- **Abstract, Chapter 5, References and Structure are 5% each**, no longer quick wins to skip. The report follows the SCAI template: [docs/report-structure.md](docs/report-structure.md).
+- **Verification and Validation is shown in the demo and summarised in the report** (CP-54): evidence organised by objective, then by requirement id. The README test map is the traceability matrix, so every test should name the requirement id it covers; the report's 4.4 carries a summary table and the full map goes in an appendix. NF001 and NF003 are listed as not validated (CP-15).
+- **Poster** 2% and Presentation Skills 2%: a fixed school template with two editable areas ([docs/poster.md](docs/poster.md)).
+- The logbook needs 10 or more weekly entries, each decision justified, and records each supervisor meeting (at least twice a month) under "Supervisor's Feedback".

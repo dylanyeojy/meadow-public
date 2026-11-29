@@ -4,9 +4,11 @@
 >
 > **This copy adds four things Claude Chat's version is missing**, so paste them back there too: the backend sign-in check and `PATCH /profile` in week 5, which onboarding depends on; the classifier service in weeks 4 and 5, built from the same code as the evaluation; deviations B1 to B3 and D in week 9; and CP-15 in place of Claude Chat's id D5.
 
-Last updated 15 October 2026 · Dylan
+> **Weeks 8 to 14 re-planned 23 November 2026** (CP-59) around the official deadlines (CP-57): poster Fri 11 December, report and logbook Thu 24 December, SCAI SPARK Thu 7 January 2027. The feature freeze stays on Sun 6 December (CP-42). Paste this version back into Claude Chat.
 
-Sprint plan from week 3 (12 October) to submission. Learn and build in weeks 3 to 8, with the mid-semester break (16 to 22 November) used as a full work week for build catch-up. Write the report in weeks 9 to 11 and submit it on or before Thursday 24 December, in week 12 (CP-22). The poster and demo come after 24 December, on dates still to be announced. The model is tested first: the RQ1 evaluation runs in Python in weeks 3 and 4, alongside the JavaScript and TypeScript crash course. Write a logbook entry every week.
+Last updated 23 November 2026 · Dylan
+
+Sprint plan from week 3 (12 October) to the presentation. Learn and build in weeks 3 to 9, with the mid-semester break (16 to 22 November) used as a full work week, and freeze on Sun 6 December. The poster is drafted in week 9, approved by Dr Tan, and submitted by Wed 9 December, ahead of the official Fri 11 December deadline. The report is written from 7 December to the SCAI template and submitted with the logbook by Thu 24 December, 11:59 PM. Weeks 13 and 14 prepare the demo for SCAI SPARK on Thu 7 January 2027. The model was tested first: the RQ1 evaluation ran in Python alongside the JavaScript and TypeScript crash course. Write a logbook entry every week, and meet Dr Tan at least twice a month, recording each meeting under "Supervisor's Feedback".
 
 ## At a glance
 
@@ -18,12 +20,13 @@ Sprint plan from week 3 (12 October) to submission. Learn and build in weeks 3 t
 | 6 | 2 to 8 Nov | Build | F003 and F004: processing, response and crisis screens | LLM response call, fallbacks, static crisis layout | Not started |
 | 7 | 9 to 15 Nov | Build | F005 memory screen; F006 Home, Calendar, Day detail, Stats | Memory engine; retry (REQ_F312). Milestone: core loop works end to end | Not started |
 | Break | 16 to 22 Nov | Catch-up | Finish anything left from weeks 5 to 7; start F007 if on track | Same | Not started |
-| 8 | 23 to 29 Nov | Build | F007 DASS-21 and F008 settings; APK; feature freeze | DASS-21 scoring and AI response; finish tests and the README test map | Not started |
-| 9 | 30 Nov to 6 Dec | Report | Deviations A1 to A7, B1 to B3 and D (13-deviations-from-cp1.md) | | Not started |
-| 10 | 7 to 13 Dec | Report | Deviations C1 to C9; Chapter 4 Results and Discussion | | Not started |
-| 11 | 14 to 20 Dec | Report | Chapter 5, Abstract, appendix, full proofread | | Not started |
-| 12 | 21 to 24 Dec | Submit | Final pass; submit on or before Thursday 24 Dec (CP-22) | | Not started |
-| After | From 28 Dec, dates TBA | Present | Poster; rehearse the demo and V&V walkthrough | | Not started |
+| 8 | 23 to 29 Nov | Build | Replace the mock file with real API calls; architecture diagram v1 (report Figure 3.1 and poster) | Routing with pytest, POST /check-ins, classifier service; LLM response and fallbacks; Memory Engine; history endpoints and retry | Not started |
+| 9 | 30 Nov to 6 Dec | Build, poster | F007 DASS-21 and F008 settings, reminders, Jest tests, README test map, APK. **Poster diagram, 200-word description and 1.3 objectives to Dr Tan by Thu 3 Dec.** Feature freeze Sun 6 Dec | DASS-21 scoring and AI response | Not started |
+| 10 | 7 to 13 Dec | Poster, report | **Poster finished and completion form in by Wed 9 Dec** (deadline Fri 11 Dec). RQ1 results; Chapter 3 into the template with deviations A, B, C and D; Chapter 4 | | Not started |
+| 11 | 14 to 20 Dec | Report | Chapters 1 and 2 into the template (objectives, Table 2.1, research gap); Chapter 5, Abstract, appendices; proofread; similarity check | | Not started |
+| 12 | 21 to 24 Dec | Submit | Final pass; **report and logbook by Thu 24 Dec, 11:59 PM** | | Not started |
+| 13 to 14 | 28 Dec to 6 Jan | Present | Demo script; V&V walkthrough by objective; research gap out loud; venue dry run on the laptop | | Not started |
+| SPARK | Thu 7 Jan 2027 | Present | Poster presentation and live demo, Jeffrey Cheah Hall | | |
 
 ## Stack and why FastAPI stays Python
 
@@ -104,23 +107,43 @@ Four build weeks plus the break week for the whole app, in SRS order. Write test
 - [ ] Finish anything left from weeks 5 to 7, so the core loop works end to end
 - [ ] If on track, start F007 (DASS-21) early
 
-**Week 8 (23 to 29 November): F007, F008 and freeze**
+**Week 8 (23 to 29 November): the backend core**
 
+The build plan (CP-42) moved F007, F008 and the freeze into week 9; this week finishes the core loop.
+
+- [ ] Distress score and routing with pytest for all eight Table 3.2 cases (Dylan's); `POST /check-ins`; the classifier service once the MentalBERT decision is in
+- [ ] LLM response shaped by the route, fallbacks and the static crisis layout; Memory Engine, insert and archive only; history endpoints and retry (REQ_F312)
+- [ ] Replace the mock file with real API calls, screen by screen
+- [ ] Architecture diagram v1: one drawing for report Figure 3.1 and, simplified to four labelled boxes, the poster (`docs/poster.md`)
+- [ ] Done when: a full check-in runs on your phone from login to response to saved memory to calendar
+
+**Week 9 (30 November to 6 December): F007, F008, the poster draft and freeze**
+
+- [ ] **Poster first:** the four-box diagram, the project description (one paragraph, at most 200 words) and the 1.3 objectives (CP-56), sent to Dr Tan by about **Thu 3 December**
 - [ ] DASS-21 questions, doubled scores and bands, AI response that describes and never routes
-- [ ] More menu, profile and encrypted API key, crisis directory, log out and delete account, reminders with [Expo Notifications](https://docs.expo.dev/versions/latest/sdk/notifications/)
+- [ ] Profile and encrypted API key, log out and delete account, reminders with [Expo Notifications](https://docs.expo.dev/versions/latest/sdk/notifications/)
 - [ ] APK through [EAS Build](https://docs.expo.dev/build-reference/apk/); app tests with [Jest](https://docs.expo.dev/develop/unit-testing/)
-- [ ] README test map as the traceability matrix for Verification and Validation, which is assessed in the demo (CP-21): every requirement ID maps to a test or to demo evidence, and NF001 and NF003 are listed as not validated (CP-15)
-- [ ] Feature freeze at the end of the week
+- [ ] README test map: every requirement ID maps to a test or to demo evidence, and NF001 and NF003 are listed as not validated (CP-15). It feeds the report's 4.4 traceability table and appendix (CP-54) and the demo
+- [ ] **Feature freeze, Sun 6 December**
 
-## Weeks 9 to 12 (30 November to 24 December): Report, then poster and demo
+## Weeks 10 to 12 (7 to 24 December): Poster, then the report
 
-The app is frozen from week 9. The revision worklist is `13-deviations-from-cp1.md` in the repo, not a list rebuilt from memory. The report is submitted on or before Thursday 24 December (CP-22); the poster and demo follow on dates still to be announced.
+The app is frozen from week 10. The report follows the SCAI template (`docs/report-structure.md`). The revision worklist is `13-deviations-from-cp1.md` in the repo, sections A to D plus the template changes in F, not a list rebuilt from memory.
 
-- [ ] **Week 9 (30 November to 6 December):** work through A1 to A7, B1 to B3 and D. A1 revises Section 3.6 against its 13 listed differences. Do not claim that no Flutter work was done (A5). B1 redraws figure 3.11 for the new `ai_response` column on `dass21_results`. D puts the memory ceiling of 50 and the 60-day expiry, with their reasoning, into Section 3.3.7
-- [ ] **Week 10 (7 to 13 December):** work through C1 to C9, then Chapter 4 Results and Discussion: RQ1 metrics against the zero-shot baseline with Suicidal recall first, RQ2 as the working system tied back to its requirements, the calibration decision (OPEN-9) recorded, and a statement that NF001 and NF003 were not validated (CP-15)
-- [ ] **Week 11 (14 to 20 December):** Chapter 5 Conclusion and Future Work, carrying NF001 and NF003 as future work tied to that limitation and every other item tied to a stated limitation; Abstract; appendix with the GitHub link; full proofread
-- [ ] **Week 12 (21 to 24 December):** final pass, then submit on or before Thursday 24 December
-- [ ] **After 24 December (dates TBA):** poster, demo script, and a rehearsed V&V walkthrough using the README test map
+- [ ] **Week 10 (7 to 13 December):** apply Dr Tan's feedback, finish the Canva poster and submit the **Poster Completion Form by Wed 9 December** (official deadline Fri 11 December, 11:59 PM). Then the RQ1 results, and Chapter 3 re-sliced into the template (3.1 to 3.5, Figure 3.1, Table 3.1) while applying A1 to A9, B1 to B4, C1 to C19 and D. A1 revises Section 3.6 against its listed differences; do not claim no Flutter work was done (A5); B1 and B4 redraw figure 3.11; D puts the memory ceiling of 50 and the 60-day expiry into the memory section. Then Chapter 4: 4.1 with the few major deviations only (CP-55), 4.2 with Table 4.1 by objective, 4.3 with Table 4.2 against previous research, 4.4 with the traceability table (CP-54), 4.5 limitations, including that NF001 and NF003 were not validated (CP-15)
+- [ ] **Week 11 (14 to 20 December):** Chapters 1 and 2 into the template (1.3 objectives final, 1.4 scope and limitations merged, 2.1 search method, Table 2.1 comparative analysis, 2.4 research gap); Chapter 5, each objective achieved or not with evidence, and each future-work item tied to a 4.5 limitation; Abstract (250 to 300 words) and 5 keywords; appendices with the test map and the GitHub link; full proofread; Turnitin similarity under 20%
+- [ ] **Week 12 (21 to 24 December):** final pass, then submit the **report and logbook by Thu 24 December, 11:59 PM**
+
+## Weeks 13 to 14 (28 December to 6 January): Presentation
+
+SCAI SPARK, **Thu 7 January 2027**, Jeffrey Cheah Hall, presented on your own laptop: poster, prototype and results. Marked by two examiners (40%, of which V&V is 12%).
+
+- [ ] Demo script
+- [ ] Rehearse the V&V walkthrough organised by objective, with the README test map as the evidence underneath
+- [ ] Rehearse saying the research gap out loud
+- [ ] Full venue dry run on the laptop
+
+**Demo risk.** The backend and classifier run on the laptop and the phone reaches them over the LAN; the hall Wi-Fi may block device-to-device traffic. Fallback: a phone or laptop hotspot, or an `https` tunnel, tested in the dry run. Mirror the phone onto the laptop so the examiners can see it.
 
 ## Cut list
 
