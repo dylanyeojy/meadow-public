@@ -5,6 +5,7 @@ without Supabase, the classifier or a network. The routing core is the real
 one, already covered by test_routing.py.
 """
 
+from datetime import date
 from types import SimpleNamespace
 
 import pytest
@@ -109,16 +110,23 @@ MEMORY_BLOCK = "Name: Aina\n\nDurable facts (ongoing):\n- Finds group projects s
 
 
 @pytest.fixture(autouse=True)
-def no_real_llm(monkeypatch):
-    """Every test starts with no key and an LLM that must not be called."""
+def memory_updates(monkeypatch):
+    """Every test starts with no key and an LLM that must not be called.
+
+    The memory read and write are faked; they have their own tests in
+    test_memory.py and test_memory_update.py. Returns the arguments of each
+    scheduled memory update (the test client runs background tasks at once).
+    """
 
     def must_not_be_called(*args):
         pytest.fail("generate was called")
 
+    scheduled = []
     monkeypatch.setattr(main, "get_api_key", lambda user: None)
     monkeypatch.setattr(main, "generate", must_not_be_called)
-    # The memory read has its own tests in test_memory.py.
     monkeypatch.setattr(main, "load_memory_block", lambda user: MEMORY_BLOCK)
+    monkeypatch.setattr(main, "update_memory", lambda *args: scheduled.append(args))
+    return scheduled
 
 
 def llm_returning(monkeypatch, reply, key="sk-test"):
@@ -376,6 +384,43 @@ def test_req_f307_llm_gets_the_routed_prompt_and_the_journal(client, database, m
     assert f"<memory>\n{MEMORY_BLOCK}\n</memory>" in user_message  # REQ_F306
     assert user_message.startswith("Written on Wednesday 25 November 2026.")  # CREATED_AT, Malaysia time
     assert USER.id not in user_message  # no user id leaves the backend
+
+
+# The memory update (REQ_F308, MEM-7, Figure 3.5).
+
+
+@pytest.mark.parametrize(
+    "probabilities", [SUICIDAL_TOP, GREY_ZONE, NORMAL_CLEAR],
+    ids=["crisis", "heightened", "standard"],
+)
+def test_req_f308_memory_update_is_scheduled_after_every_generated_reply(
+    client, database, monkeypatch, memory_updates, probabilities
+):
+    # All three paths, crisis included (CP-61). No classifier label is passed on.
+    classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, REPLY)
+    client.post("/check-ins", json=VALID_BODY)
+    assert memory_updates == [
+        (USER, "sk-test", VALID_BODY["journal_text"], REPLY, date(2026, 11, 25))
+    ]
+
+
+@pytest.mark.parametrize(
+    "probabilities, reply, key",
+    [(SUICIDAL_TOP, None, "sk-test"), (SUICIDAL_TOP, None, None),
+     (GREY_ZONE, None, "sk-test"), (NORMAL_CLEAR, None, "sk-test"), (NORMAL_CLEAR, None, None),
+     (None, None, "sk-test")],
+    ids=["crisis_failed", "crisis_no_key", "heightened_failed",
+         "standard_failed", "no_key", "classifier_failed"],
+)
+def test_req_f308_no_memory_update_without_a_generated_reply(
+    client, database, monkeypatch, memory_updates, probabilities, reply, key
+):
+    # No reply, no memory update: the static crisis layout and every fallback.
+    classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, reply, key=key)
+    client.post("/check-ins", json=VALID_BODY)
+    assert memory_updates == []
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,7 @@
+import logging
 from typing import Literal
-from datetime import date, datetime, timedelta, timezone
-from fastapi import Depends, FastAPI, HTTPException
+from datetime import datetime
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from auth import CurrentUser, get_current_user
@@ -11,15 +12,16 @@ from api_key import get_api_key
 from llm_client import generate
 from prompts import system_prompt, user_message
 from memory import load_memory_block
+from memory_update import update_memory
+from clock import malaysia_date
 
 MIN_JOURNAL_WORDS = 10
-MALAYSIA = timezone(timedelta(hours=8))  # no daylight saving, so a fixed offset is exact
 app = FastAPI(title="Meadow backend")
 
-
-def entry_date(created_at: str) -> date:
-    """The day the entry was written, in Malaysia, so dated facts read correctly."""
-    return datetime.fromisoformat(created_at).astimezone(MALAYSIA).date()
+# Show Meadow's own INFO lines (the LOG_PROMPTS output) in the terminal.
+# httpx stays at WARNING, or every Supabase request would be printed too.
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 class Hotline(BaseModel):
@@ -158,7 +160,9 @@ def patch_profile(
 
 @app.post("/check-ins")
 def create_check_in(
-    body: CheckInCreate, user: CurrentUser = Depends(get_current_user)
+    body: CheckInCreate,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser = Depends(get_current_user),
 ) -> CheckInResult:
     with user_db(user.token) as db:
         response = (
@@ -212,7 +216,7 @@ def create_check_in(
         body.social_connectedness,
         body.journal_text,
         load_memory_block(user),  # REQ_F306, read before the prompt is built
-        entry_date(row["created_at"]),
+        malaysia_date(row["created_at"]),  # so dated facts read correctly
     )
 
     # Crisis first: no key and a failed call both end on the static crisis layout (REQ_F405).
@@ -233,6 +237,12 @@ def create_check_in(
             db.table("check_ins").update({"llm_response": reply}).eq(
                 "id", row["id"]
             ).execute()
+
+        # REQ_F308: memory updates after every generated reply, crisis included (CP-61).
+        # The update never records self-harm or suicide content.
+        background_tasks.add_task(
+            update_memory, user, api_key, body.journal_text, reply, malaysia_date(row["created_at"])
+        )
 
         return CheckInResult(
             check_in_id=row["id"],
@@ -271,6 +281,11 @@ def create_check_in(
         db.table("check_ins").update({"llm_response": reply}).eq(
             "id", row["id"]
         ).execute()
+
+    # REQ_F308: the memory update runs after this response is sent (MEM-7).
+    background_tasks.add_task(
+        update_memory, user, api_key, body.journal_text, reply, malaysia_date(row["created_at"])
+    )
 
     return CheckInResult(
         check_in_id=row["id"],
