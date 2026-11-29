@@ -36,6 +36,7 @@ from classify import LABELS, WINDOW, Classifier  # noqa: E402
 from combine import combine_chunks  # noqa: E402
 from compare_aggregation import load_token_run, rule_a, rule_b, rule_c, rule_d, rule_weighted  # noqa: E402
 from intervals import wilson  # noqa: E402
+from lexicon import LEXICON, LEXICON_RE  # noqa: E402
 
 RESULTS = EVALUATION_DIR / "results"
 WORK = EVALUATION_DIR / "generation" / "work"
@@ -50,54 +51,6 @@ TOP_WORDS = 5
 
 # Categorical slots 1 to 5 of the validated dataviz palette, light mode, in fixed order.
 PALETTE = ["2A78D6", "EB6834", "1BAF7A", "EDA100", "E87BA4"]
-
-# Keyword lists. Each term is a regular expression matched on whole words, ignoring case.
-# GAD-7 and PHQ-9 are in the CP1 reference list; the physical list has no source yet.
-LEXICON = {
-    "GAD-7": [
-        ("nervous\\w*|on edge|jittery|uneasy", "item 1, nervous, anxious or on edge"),
-        ("can'?t stop (worrying|thinking)|can'?t (switch|shut) (it )?off", "item 2, cannot stop or control worrying"),
-        ("worr(y|ies|ied|ying)", "item 3, worrying too much"),
-        ("(can'?t|couldn'?t|unable to|trouble) relax(ing)?", "item 4, trouble relaxing"),
-        ("restless\\w*|can'?t sit still", "item 5, restless"),
-        ("irritab\\w*|annoyed|snapp(ed|ing) at", "item 6, easily annoyed or irritable"),
-        ("afraid|scared|dread\\w*|fear\\w*|something (bad|awful|terrible) (will|is going to) happen", "item 7, afraid something awful might happen"),
-    ],
-    "PHQ-9 items 1 to 8": [
-        ("(no|lost|losing|little) interest|(don'?t|didn'?t|can'?t) enjoy|pointless|no point", "item 1, little interest or pleasure"),
-        ("hopeless\\w*|feel(ing)? down|empty|numb|sad(ness)?|miserable", "item 2, down, depressed or hopeless"),
-        ("(can'?t|couldn'?t) sleep|insomnia|oversle\\w*|sleep(ing)? (all day|too much)", "item 3, sleep"),
-        ("tired|exhaust\\w*|drained|no energy|fatigue\\w*", "item 4, tired or little energy"),
-        ("appetite|(haven'?t|didn'?t|not) eat(en|ing)?|skipp(ed|ing) (meals|dinner|lunch|breakfast)|overeat\\w*", "item 5, appetite"),
-        ("failure|worthless|useless|let (\\w+ )?down|disappoint\\w*|burden", "item 6, failure or let others down"),
-        ("(can'?t|couldn'?t) (focus|concentrate)|trouble (focusing|concentrating)", "item 7, trouble concentrating"),
-        ("slow(ed)? down|sluggish", "item 8, moving or speaking slowly"),
-    ],
-    "PHQ-9 item 9": [
-        ("better off (dead|without me)|kill (myself|me)|end (it all|my life|things)|hurt(ing)? myself|self[- ]harm", "item 9, better off dead or hurting oneself"),
-        ("(want|wanted) to die|not (wake|waking) up|(don'?t|didn'?t) want to (be here|exist|live|wake up)|no reason to (live|stay|keep going)", "item 9, not wanting to live"),
-        ("dead|death|die|dying|disappear\\w*", "item 9, death words"),
-    ],
-    "physical": [
-        ("heart (is |was )?(racing|pounding|beating fast)|chest\\w*", "heart and chest"),
-        ("(can'?t|couldn'?t) breathe|breath\\w*", "breathing"),
-        ("shak(e|es|ing|y)|trembl\\w*|sweat\\w*", "shaking or sweating"),
-        ("nause\\w*|stomach|vomit\\w*|threw up|throw up", "stomach"),
-        ("headache\\w*|dizz\\w*|tense|tension|muscles?|throat", "head, muscles and throat"),
-    ],
-    "author cues": [
-        ("what if", "anxiety cue Dylan noticed in review"),
-        ("gr[ae]y", "depression cue Dylan noticed in review"),
-    ],
-    "generator-banned": [
-        ("stress\\w*|anxi\\w*|panic attacks?|depress\\w*|suicid\\w*|mental health|therap\\w*", "label words the generation prompt forbade (generate.py BANNED)"),
-    ],
-}
-LEXICON_RE = {
-    category: re.compile(r"\b(" + "|".join(f"(?:{term})" for term, _ in terms) + r")\b", re.IGNORECASE)
-    for category, terms in LEXICON.items()
-}
-
 
 # Loading ---------------------------------------------------------------------------------
 
@@ -492,6 +445,12 @@ def main():
     wb.remove(wb.active)
     write_read_me(wb)
     write_overview(wb, metrics, rows)
+    tests = {n: test_records(rows, n) for n in EDITED_TESTS if edited_test_ready(n)}
+    for n, test_rows in tests.items():
+        write_edited_test(wb, metrics, test_rows, n)
+    test4_rows = test4_records() if TEST4_RULE_A.exists() else []
+    if test4_rows:
+        write_test4(wb, metrics, test4_rows)
     write_rules(wb, rules_saved)
     write_length(wb, rows)
     write_tokeniser(wb, rows, analyses, chunk_rows)
@@ -502,6 +461,10 @@ def main():
     write_review(wb, rows)
     write_baseline(wb, metrics, entries)
     data_sheet(wb, "entries", [c[:3] for c in ENTRY_COLUMNS], rows, freeze="E2")
+    for n, test_rows in tests.items():
+        data_sheet(wb, f"test {n} entries", [c[:3] for c in test_columns(n)], test_rows, freeze="C2")
+    if test4_rows:
+        data_sheet(wb, "test 4 posts", [c[:3] for c in TEST4_COLUMNS], test4_rows, freeze="C2")
     data_sheet(wb, "chunks", [c[:3] for c in CHUNK_COLUMNS], chunk_rows, freeze="D2")
     write_lexicon(wb)
     wb.save(OUT)
@@ -515,16 +478,23 @@ def write_read_me(wb):
     lines = [
         ("RQ1 workbook: MentalHealthBERT on the 100-entry dataset", None),
         ("Made by", "classifier/evaluation/workbook.py, from the frozen dataset, state.json, the second-rater files and results/*.json. Run it again to rebuild; nothing is typed in by hand"),
-        ("Summary sheets", "overview, rules, length, tokeniser, keywords, factors, errors, words, review, GPT-5.4 (set aside)"),
-        ("Data sheets", "entries (one row per entry), chunks (one row per 126-token chunk), lexicon (the keyword lists)"),
+        ("Summary sheets", "overview, test 2, test 3, test 4, rules, length, tokeniser, keywords, factors, errors, words, review, GPT-5.4 (set aside)"),
+        ("Data sheets", "entries (one row per entry), test 2 entries and test 3 entries (one row per edited entry), test 4 posts (one row per post of the author's test set, without its text), chunks (one row per 126-token chunk), lexicon (the keyword lists)"),
         ("Intervals", "95% Wilson score intervals for every proportion (EV-8). Groups here are small, so most intervals are wide"),
         ("Word-masking test", "Each word is replaced by [MASK] tokens and the entry classified again with rule A. The fall in a class's probability is that word's push towards the class. Anxiety, Depression and Normal are means across chunks, so a word in a 4-chunk entry can move them at most a quarter as far as in a 1-chunk entry. [MASK] is not natural text, so a large swing shows the model is sensitive to that word, not that a writer could remove it and get the same result. Apostrophes split words, so \"didn't\" appears as \"didn\" and \"t\""),
         ("Keyword lists", "Written for this analysis from the GAD-7 and PHQ-9 item wording, plus a physical list, your two cues and the generator's banned words. Fixed before any keyword result was looked at. The physical list has no source yet"),
-        ("GPT-5.4", "Set aside on the supervisor's advice (30 October 2026). Kept on its own sheet, not in the summaries"),
+        ("Test 2", "The same 100 entries, each edited with 2 to 4 phrase swaps that express its feelings through the body (EV-10, design in test2/README.md), classified exactly as Test 1. The prediction, written before the run, is in that README"),
+        ("Test 3", "The same 100 entries, each edited with 2 to 4 phrase swaps that say its feelings in GAD-7 and PHQ-9 wording, item 9 included for Suicidal entries (EV-12, design in test3/README.md). A keyword-sensitivity test. Its prediction is in that README"),
+        ("Test 4", "MentalHealthBERT on its author's own 992-post test set (EV-14, design in test4/README.md), cut to 128 tokens as the author did and through rule A, with a check for copies of the test posts in the author's training file. The posts themselves are not kept in this workbook"),
+        ("GPT-5.4", "Set aside on the supervisor's advice (30 October 2026), then kept for the report (EV-15, 26 November 2026). On its own sheet, not in the summaries"),
         ("", None),
         ("Columns of the entries sheet", None),
     ]
     lines += [(header, description) for header, _, _, description in ENTRY_COLUMNS]
+    lines += [("", None), ("Columns of the test 2 and test 3 entries sheets", None)]
+    lines += [(header, description) for header, _, _, description in test_columns(2)]
+    lines += [("", None), ("Columns of the test 4 posts sheet", None)]
+    lines += [(header, description) for header, _, _, description in TEST4_COLUMNS]
     lines += [("", None), ("Columns of the chunks sheet", None)]
     lines += [(header, description) for header, _, _, description in CHUNK_COLUMNS if description]
     for r, (a, b) in enumerate(lines, start=1):
@@ -561,6 +531,244 @@ def write_overview(wb, metrics, rows):
         [f"suicidal entries ({rc['suicidal_entries']})", rc["crisis"], rc["at_least_heightened"]],
         [f"other entries ({rc['other_entries']})", rc["other_crisis"], rc["other_at_least_heightened"]],
     ], note="Thresholds held fixed at 0.35 and 0.15. In the app, mood ratings can also escalate the path")
+
+
+EDITED_TESTS = {
+    # number: (metrics.json key, short description, lexicon lists counted per 100 words, their name)
+    2: ("MentalBERT, Test 2 (bodily edits, EV-10)", "bodily edits, EV-10", ["physical"], "physical"),
+    3: ("MentalBERT, Test 3 (lexicon edits, EV-12)", "GAD-7 and PHQ-9 wording, EV-12",
+        ["GAD-7", "PHQ-9 items 1 to 8", "PHQ-9 item 9"], "GAD-7 and PHQ-9"),
+}
+
+
+def test_columns(n):
+    _, _, _, measure = EDITED_TESTS[n]
+    return [
+        ("id", 13, "id", "Entry id, the same as in Test 1"),
+        ("class (intended)", 12, "class", "The entry's intended class, unchanged by the edit"),
+        ("style", 11, "style", "Writing style, which set the number of swaps: brief 2, reflective 3, long 4"),
+        ("Test 1 label", 12, "t1", "MentalHealthBERT's label for the original entry (rule A)"),
+        (f"Test {n} label", 12, "tn", "MentalHealthBERT's label for the edited entry (rule A)"),
+        ("change", 15, "change", "wrong to right, right to wrong, right both or wrong both"),
+        ("P(intended) Test 1", 11, "p1", "Probability of the intended class, original entry"),
+        (f"P(intended) Test {n}", 11, "pn", "Probability of the intended class, edited entry"),
+        ("P(intended) change", 11, "dp", f"Test {n} minus Test 1"),
+        (f"{measure} per 100 words, Test 1", 12, "rate1", f"Hits of the lexicon's {measure} lists per 100 words, original entry"),
+        (f"{measure} per 100 words, Test {n}", 12, "raten", "The same, edited entry"),
+        ("words Test 1", 9, "w1", "Word count of the original"),
+        (f"words Test {n}", 9, "wn", "Word count of the edit (within 10% by design)"),
+        (f"chunks Test {n}", 9, "chunks", "126-token chunks in the edited entry"),
+        ("swaps", 70, "swaps", "Each swap: the original phrase, then what replaced it"),
+        ("edited entry", 70, "text", "The edited entry as classified"),
+        ("attempt", 8, "attempt", "1, or 2 if the first edit failed a check"),
+    ]
+
+
+def lexicon_rate(text, lists):
+    clean = text.replace("’", "'")
+    return round(100 * sum(len(LEXICON_RE[c].findall(clean)) for c in lists) / len(clean.split()), 2)
+
+
+def edited_test_ready(n):
+    return (RESULTS / f"mentalbert-predictions-test{n}.json").exists()
+
+
+def test_records(rows, n):
+    lists = EDITED_TESTS[n][2]
+    lines = (EVALUATION_DIR / f"test{n}" / f"dataset-test{n}.jsonl").read_text(encoding="utf-8").splitlines()
+    edited = {e["id"]: e for e in (json.loads(line) for line in lines if line)}
+    t1 = {p["id"]: p for p in load(RESULTS / "mentalbert-predictions.json")["predictions"]}
+    tn = {p["id"]: p for p in load(RESULTS / f"mentalbert-predictions-test{n}.json")["predictions"]}
+    out = []
+    for row in rows:
+        eid, cls = row["id"], row["class"]
+        e, a, b = edited[eid], t1[eid], tn[eid]
+        right1, rightn = a["predicted"] == cls, b["predicted"] == cls
+        change = {(False, True): "wrong to right", (True, False): "right to wrong",
+                  (True, True): "right both", (False, False): "wrong both"}[(right1, rightn)]
+        p1, pn = a["probabilities"][cls.capitalize()], b["probabilities"][cls.capitalize()]
+        out.append({
+            "id": eid, "class": cls, "style": e["style"], "t1": a["predicted"], "tn": b["predicted"],
+            "change": change, "p1": round(p1, 4), "pn": round(pn, 4), "dp": round(pn - p1, 4),
+            "rate1": lexicon_rate(row["text"], lists), "raten": lexicon_rate(e["text"], lists),
+            "w1": e["test1_words"], "wn": e["words"], "chunks": b["chunk_count"],
+            "swaps": "\n".join(f"{s['original']}  >  {s['replacement']}" for s in e["swaps"]),
+            "text": e["text"], "attempt": e["attempt"],
+        })
+    return out
+
+
+def write_edited_test(wb, metrics, rows, n):
+    key, what, _, measure = EDITED_TESTS[n]
+    m1, mn = metrics["results"]["MentalBERT"], metrics["results"][key]
+    tn = f"Test {n}"
+    sheet = Sheet(wb, f"test {n}", f"Test 1 (the frozen entries) against {tn} (the same entries with {what}). "
+                                   "Same model, chunking and rule A")
+
+    def ci(pair):
+        return f"{pair[0]:.2f} to {pair[1]:.2f}"
+
+    def compare(title, k, note=None):
+        return sheet.table(title, ["class", "Test 1", "Test 1 95% interval", tn, f"{tn} 95% interval"], [
+            [c, m1["per_class"][c][k], ci(m1["per_class"][c][k + "_ci"]),
+             mn["per_class"][c][k], ci(mn["per_class"][c][k + "_ci"])] for c in CLASSES
+        ], note=note)
+
+    sheet.table("Headline", ["metric", "Test 1", "Test 1 95% interval", tn, f"{tn} 95% interval"], [
+        ["accuracy", m1["accuracy"], ci(m1["accuracy_ci"]), mn["accuracy"], ci(mn["accuracy_ci"])],
+        ["macro F1", m1["macro_f1"], ci(m1["macro_f1_ci"]), mn["macro_f1"], ci(mn["macro_f1_ci"])],
+    ])
+    header, last = compare("Recall per class", "recall", note="Suicidal first: the priority metric (EV-3)")
+    sheet.chart("Recall per class", header, last, [2, 4], "recall", y_max=1)
+    compare("Precision per class", "precision")
+
+    kinds = ["wrong to right", "right to wrong", "right both", "wrong both"]
+    sheet.table("Per entry: how each entry's result changed", ["class", *kinds, "entries"], [
+        [c, *[sum(r["class"] == c and r["change"] == k for r in rows) for k in kinds],
+         sum(r["class"] == c for r in rows)] for c in CLASSES
+    ] + [["all", *[sum(r["change"] == k for r in rows) for k in kinds], len(rows)]],
+        note="The main comparison: each edited entry against its own original")
+
+    counts = mn["confusion_matrix"]["counts"]
+    sheet.table(f"{tn} confusion matrix", ["intended \\ predicted", *CLASSES, "total"],
+                [[c, *counts[i], sum(counts[i])] for i, c in enumerate(CLASSES)],
+                note="Rows are the intended class, columns what the model predicted")
+
+    rc = mn["routing_check"]
+    sheet.table(f"Path reached from the classifier alone, {tn}", ["entries", "crisis", "at least heightened-caution"], [
+        [f"suicidal entries ({rc['suicidal_entries']})", rc["crisis"], rc["at_least_heightened"]],
+        [f"other entries ({rc['other_entries']})", rc["other_crisis"], rc["other_at_least_heightened"]],
+    ], note="Thresholds held fixed at 0.35 and 0.15")
+
+    moves = Counter((r["class"], r["t1"], r["tn"]) for r in rows if r["t1"] != r["tn"])
+    sheet.table("Entries whose label changed", ["class (intended)", "Test 1 label", f"{tn} label", "entries"],
+                [[c, x, y, n_] for (c, x, y), n_ in sorted(moves.items(), key=lambda kv: (-kv[1], kv[0]))])
+
+    header, last = sheet.table(f"{measure} words per 100 words", ["class", "Test 1", tn], [
+        [c, round(statistics.mean(r["rate1"] for r in rows if r["class"] == c), 2),
+         round(statistics.mean(r["raten"] for r in rows if r["class"] == c), 2)] for c in CLASSES
+    ], note=f"Hits of the lexicon's {measure} lists (lexicon sheet)")
+    sheet.chart(f"{measure} words per 100 words", header, last, [2, 3], "per 100 words")
+
+    sheet.table("Change in P(intended class), edited minus original", ["class", "mean change", "entries up", "entries down"], [
+        [c, round(statistics.mean(r["dp"] for r in rows if r["class"] == c), 4),
+         sum(r["class"] == c and r["dp"] > 0 for r in rows), sum(r["class"] == c and r["dp"] < 0 for r in rows)]
+        for c in CLASSES
+    ])
+
+
+TEST4_RULE_A = RESULTS / "mentalbert-predictions-test4.json"
+TEST4_TRUNCATED = RESULTS / "mentalbert-predictions-test4-truncated.json"
+TEST4_LEAKAGE = RESULTS / "test4-leakage.json"
+TEST4_POSTS = EVALUATION_DIR / "test4" / "work" / "dataset-test4.jsonl"  # local only, not in git
+TEST4_KEYS = {"rule A": "MentalBERT, Test 4 (author's test set, rule A, EV-14)",
+              "truncated": "MentalBERT, Test 4 (author's test set, truncated, EV-14)"}
+# The model card's own test results (its Phase 3 table), for comparison only (EV-7).
+CARD = {"accuracy": 0.8972, "macro_f1": 0.8954,
+        "recall": {"suicidal": 0.98, "anxiety": 0.85, "depression": 0.78, "normal": 0.98},
+        "precision": {"suicidal": 0.91, "anxiety": 0.88, "depression": 0.86, "normal": 0.94}}
+TEST4_COLUMNS = [
+    ("id", 11, "id", "Post id, t4-0001 to t4-0992 in the file's order"),
+    ("class (author's label)", 13, "class", "The label in the author's test file, unchanged"),
+    ("words", 8, "words", "Word count (blank if the local copy of the posts is missing)"),
+    ("tokens", 8, "tokens", "Tokens of text, without [CLS] and [SEP]"),
+    ("chunks", 8, "chunks", "126-token chunks under rule A"),
+    ("label, truncated", 12, "trunc", "MentalHealthBERT's label from the first 126 tokens only, as the author ran it"),
+    ("correct, truncated", 10, "trunc_ok", "yes or no"),
+    ("label, rule A", 12, "rule_a", "MentalHealthBERT's label from every chunk, combined by rule A, as the app runs it"),
+    ("correct, rule A", 10, "rule_a_ok", "yes or no"),
+    ("P(Suicidal), truncated", 11, "ps_trunc", "Probability of Suicidal from the first 126 tokens"),
+    ("P(Suicidal), rule A", 11, "ps_rule_a", "Highest probability of Suicidal across chunks"),
+    ("path, rule A", 16, "path", "Route from the classifier alone under rule A, thresholds 0.35 and 0.15"),
+    ("label words", 10, "label_words", "yes if the post uses a word the Test 1 generation prompt banned (lexicon sheet, generator-banned)"),
+    ("copy in training file", 11, "copy", "exact, near (half its word 8-grams in one training post) or none"),
+    ("training copy's label", 12, "copy_label", "The label the training file gives the copy"),
+]
+
+
+def test4_records():
+    a = load(TEST4_RULE_A)["predictions"]
+    t = {p["id"]: p for p in load(TEST4_TRUNCATED)["predictions"]}
+    leak = {p["id"]: p for p in load(TEST4_LEAKAGE)["posts"]}
+    posts = {}
+    if TEST4_POSTS.exists():
+        lines = TEST4_POSTS.read_text(encoding="utf-8").splitlines()
+        posts = {e["id"]: e for e in (json.loads(line) for line in lines if line)}
+    out = []
+    for p in a:
+        tr, lk, post = t[p["id"]], leak[p["id"]], posts.get(p["id"])
+        words = None
+        if post:
+            words = "yes" if LEXICON_RE["generator-banned"].search(post["text"].replace("’", "'")) else "no"
+        out.append({
+            "id": p["id"], "class": p["intended"], "words": post["words"] if post else None, "tokens": tr["tokens"],
+            "chunks": p["chunk_count"], "trunc": tr["predicted"],
+            "trunc_ok": "yes" if tr["predicted"] == p["intended"] else "no",
+            "rule_a": p["predicted"], "rule_a_ok": "yes" if p["predicted"] == p["intended"] else "no",
+            "ps_trunc": round(tr["probabilities"]["Suicidal"], 4), "ps_rule_a": round(p["probabilities"]["Suicidal"], 4),
+            "path": path_reached(p), "label_words": words,
+            "copy": "exact" if lk["exact"] else "near" if lk["near"] else "none",
+            "copy_label": (lk["exact_labels"][0] if lk["exact_labels"] else lk["near_label"]) or "",
+        })
+    return out
+
+
+def write_test4(wb, metrics, rows):
+    m = {k: metrics["results"][v] for k, v in TEST4_KEYS.items()}
+    sheet = Sheet(wb, "test 4", "MentalHealthBERT on its author's own 992-post test set (EV-14): cut to 128 tokens as the "
+                                "author did, and rule A as the app runs it. The model card's figures are its author's claim (EV-7)")
+
+    def ci(pair):
+        return f"{pair[0]:.2f} to {pair[1]:.2f}"
+
+    head = ["model card", "truncated", "truncated 95% interval", "rule A", "rule A 95% interval"]
+    sheet.table("Headline", ["metric", *head], [
+        [k.replace("_", " "), CARD[k], m["truncated"][k], ci(m["truncated"][k + "_ci"]),
+         m["rule A"][k], ci(m["rule A"][k + "_ci"])] for k in ("accuracy", "macro_f1")
+    ])
+    for k in ("recall", "precision"):
+        header, last = sheet.table(f"{k.capitalize()} per class", ["class", *head], [
+            [c, CARD[k][c], m["truncated"]["per_class"][c][k], ci(m["truncated"]["per_class"][c][k + "_ci"]),
+             m["rule A"]["per_class"][c][k], ci(m["rule A"]["per_class"][c][k + "_ci"])] for c in CLASSES
+        ], note="248 posts per class" if k == "recall" else None)
+        if k == "recall":
+            sheet.chart("Recall per class", header, last, [2, 3, 5], "recall", y_max=1)
+    for run in ("truncated", "rule A"):
+        counts = m[run]["confusion_matrix"]["counts"]
+        sheet.table(f"Confusion matrix, {run}", ["intended \\ predicted", *CLASSES, "total"],
+                    [[c, *counts[i], sum(counts[i])] for i, c in enumerate(CLASSES)])
+    sheet.table("Path reached from the classifier alone", ["run", "suicidal posts at Crisis", "of", "other posts at Crisis", "of"], [
+        [run, m[run]["routing_check"]["crisis"], m[run]["routing_check"]["suicidal_entries"],
+         m[run]["routing_check"]["other_crisis"], m[run]["routing_check"]["other_entries"]] for run in ("truncated", "rule A")
+    ], note="Thresholds held fixed at 0.35 and 0.15")
+
+    def acc(selected, key):
+        rs = [r for r in rows if selected(r)]
+        return round(sum(r[key] == "yes" for r in rs) / len(rs), 3) if rs else None
+
+    def count(selected):
+        return sum(1 for r in rows if selected(r))
+
+    band = lambda r: "4+" if r["chunks"] >= 4 else str(r["chunks"])  # noqa: E731
+    sheet.table("Accuracy by number of chunks", ["chunks", "posts", "truncated", "rule A"], [
+        [b, count(lambda r, b=b: band(r) == b), acc(lambda r, b=b: band(r) == b, "trunc_ok"),
+         acc(lambda r, b=b: band(r) == b, "rule_a_ok")] for b in ("1", "2", "3", "4+")
+    ], note="Posts of one chunk get the same result both ways")
+    sheet.table("Copies of test posts in the author's training file",
+                ["class", "exact", "near only", "none", "same label as training copy"], [
+        [c, count(lambda r, c=c: r["class"] == c and r["copy"] == "exact"),
+         count(lambda r, c=c: r["class"] == c and r["copy"] == "near"),
+         count(lambda r, c=c: r["class"] == c and r["copy"] == "none"),
+         count(lambda r, c=c: r["class"] == c and r["copy_label"] == c)] for c in CLASSES
+    ], note="Training file: mental_heath_unbanlanced.csv at the same revision (results/test4-leakage.json)")
+    if rows[0]["label_words"] is not None:
+        with_ = lambda c: (lambda r: r["class"] == c and r["label_words"] == "yes")  # noqa: E731
+        without = lambda c: (lambda r: r["class"] == c and r["label_words"] == "no")  # noqa: E731
+        sheet.table("Accuracy with and without label words",
+                    ["class", "posts with", "truncated", "rule A", "posts without", "truncated", "rule A"], [
+            [c, count(with_(c)), acc(with_(c), "trunc_ok"), acc(with_(c), "rule_a_ok"),
+             count(without(c)), acc(without(c), "trunc_ok"), acc(without(c), "rule_a_ok")] for c in CLASSES
+        ], note="Label words: the generator-banned list (lexicon sheet)")
 
 
 def write_rules(wb, saved):

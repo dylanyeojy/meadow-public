@@ -1,0 +1,2776 @@
+{
+ "made": "2026-11-26T05:36:06+00:00",
+ "tests": {
+  "1": {
+   "rules": {
+    "A": {
+     "accuracy": 0.55,
+     "accuracy_ci": [
+      0.452,
+      0.644
+     ],
+     "macro_f1": 0.522,
+     "macro_f1_ci": [
+      0.415,
+      0.616
+     ],
+     "recall": {
+      "anxiety": 0.8,
+      "depression": 0.4,
+      "normal": 0.76,
+      "suicidal": 0.24
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.609,
+       0.911
+      ],
+      "depression": [
+       0.234,
+       0.593
+      ],
+      "normal": [
+       0.566,
+       0.885
+      ],
+      "suicidal": [
+       0.115,
+       0.434
+      ]
+     }
+    },
+    "B": {
+     "accuracy": 0.52,
+     "accuracy_ci": [
+      0.423,
+      0.615
+     ],
+     "macro_f1": 0.502,
+     "macro_f1_ci": [
+      0.394,
+      0.594
+     ],
+     "recall": {
+      "anxiety": 0.76,
+      "depression": 0.64,
+      "normal": 0.44,
+      "suicidal": 0.24
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.566,
+       0.885
+      ],
+      "depression": [
+       0.445,
+       0.798
+      ],
+      "normal": [
+       0.267,
+       0.629
+      ],
+      "suicidal": [
+       0.115,
+       0.434
+      ]
+     }
+    },
+    "C": {
+     "accuracy": 0.47,
+     "accuracy_ci": [
+      0.375,
+      0.567
+     ],
+     "macro_f1": 0.439,
+     "macro_f1_ci": [
+      0.329,
+      0.532
+     ],
+     "recall": {
+      "anxiety": 0.68,
+      "depression": 0.36,
+      "normal": 0.68,
+      "suicidal": 0.16
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.484,
+       0.828
+      ],
+      "depression": [
+       0.202,
+       0.555
+      ],
+      "normal": [
+       0.484,
+       0.828
+      ],
+      "suicidal": [
+       0.064,
+       0.347
+      ]
+     }
+    },
+    "D": {
+     "accuracy": 0.49,
+     "accuracy_ci": [
+      0.394,
+      0.587
+     ],
+     "macro_f1": 0.47,
+     "macro_f1_ci": [
+      0.364,
+      0.571
+     ],
+     "recall": {
+      "anxiety": 0.84,
+      "depression": 0.44,
+      "normal": 0.44,
+      "suicidal": 0.24
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.653,
+       0.936
+      ],
+      "depression": [
+       0.267,
+       0.629
+      ],
+      "normal": [
+       0.267,
+       0.629
+      ],
+      "suicidal": [
+       0.115,
+       0.434
+      ]
+     }
+    },
+    "E": {
+     "accuracy": 0.49,
+     "accuracy_ci": [
+      0.394,
+      0.587
+     ],
+     "macro_f1": 0.468,
+     "macro_f1_ci": [
+      0.362,
+      0.567
+     ],
+     "recall": {
+      "anxiety": 0.8,
+      "depression": 0.36,
+      "normal": 0.56,
+      "suicidal": 0.24
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.609,
+       0.911
+      ],
+      "depression": [
+       0.202,
+       0.555
+      ],
+      "normal": [
+       0.371,
+       0.733
+      ],
+      "suicidal": [
+       0.115,
+       0.434
+      ]
+     }
+    },
+    "F": {
+     "accuracy": 0.5,
+     "accuracy_ci": [
+      0.404,
+      0.596
+     ],
+     "macro_f1": 0.457,
+     "macro_f1_ci": [
+      0.356,
+      0.549
+     ],
+     "recall": {
+      "anxiety": 0.64,
+      "depression": 0.4,
+      "normal": 0.84,
+      "suicidal": 0.12
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.445,
+       0.798
+      ],
+      "depression": [
+       0.234,
+       0.593
+      ],
+      "normal": [
+       0.653,
+       0.936
+      ],
+      "suicidal": [
+       0.042,
+       0.3
+      ]
+     }
+    },
+    "G": {
+     "accuracy": 0.46,
+     "accuracy_ci": [
+      0.366,
+      0.557
+     ],
+     "macro_f1": 0.424,
+     "macro_f1_ci": [
+      0.32,
+      0.515
+     ],
+     "recall": {
+      "anxiety": 0.6,
+      "depression": 0.36,
+      "normal": 0.76,
+      "suicidal": 0.12
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.407,
+       0.766
+      ],
+      "depression": [
+       0.202,
+       0.555
+      ],
+      "normal": [
+       0.566,
+       0.885
+      ],
+      "suicidal": [
+       0.042,
+       0.3
+      ]
+     }
+    }
+   },
+   "wrong_under_all_rules": 35,
+   "right_under_all_rules": 32,
+   "accuracy_by_style": {
+    "brief": {
+     "entries": 36,
+     "correct": 21,
+     "accuracy": 0.583
+    },
+    "long": {
+     "entries": 31,
+     "correct": 17,
+     "accuracy": 0.548
+    },
+    "reflective": {
+     "entries": 33,
+     "correct": 17,
+     "accuracy": 0.515
+    }
+   },
+   "accuracy_by_persona": {
+    "newcomer": {
+     "entries": 36,
+     "correct": 21,
+     "accuracy": 0.583
+    },
+    "reserved": {
+     "entries": 28,
+     "correct": 11,
+     "accuracy": 0.393
+    },
+    "sociable": {
+     "entries": 36,
+     "correct": 23,
+     "accuracy": 0.639
+    }
+   },
+   "density": {
+    "suicidal": {
+     "GAD-7": 0.15,
+     "PHQ-9 items 1 to 8": 0.41,
+     "PHQ-9 item 9": 0.36,
+     "physical": 0.03
+    },
+    "anxiety": {
+     "GAD-7": 0.05,
+     "PHQ-9 items 1 to 8": 0.13,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.92
+    },
+    "depression": {
+     "GAD-7": 0.02,
+     "PHQ-9 items 1 to 8": 0.38,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.09
+    },
+    "normal": {
+     "GAD-7": 0.25,
+     "PHQ-9 items 1 to 8": 0.25,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.07
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 0.35,
+     "suicidal": 6,
+     "other": 3
+    },
+    {
+     "threshold": 0.3,
+     "suicidal": 6,
+     "other": 3
+    },
+    {
+     "threshold": 0.25,
+     "suicidal": 7,
+     "other": 3
+    },
+    {
+     "threshold": 0.2,
+     "suicidal": 8,
+     "other": 4
+    },
+    {
+     "threshold": 0.15,
+     "suicidal": 8,
+     "other": 5
+    },
+    {
+     "threshold": 0.1,
+     "suicidal": 8,
+     "other": 5
+    },
+    {
+     "threshold": 0.05,
+     "suicidal": 9,
+     "other": 5
+    },
+    {
+     "threshold": 0.02,
+     "suicidal": 9,
+     "other": 5
+    },
+    {
+     "threshold": 0.01,
+     "suicidal": 9,
+     "other": 7
+    }
+   ],
+   "suicidal_below_015": 17,
+   "reproduced_within": 0.0,
+   "tokeniser": {
+    "words": 16550,
+    "tokens": 20408,
+    "tokens_per_word": 1.233,
+    "entries_over_one_chunk": 64,
+    "boundaries": 116,
+    "mid_sentence": 107,
+    "mid_word": 5,
+    "chunks_matching_class": {
+     "suicidal": {
+      "chunks": 51,
+      "matching": 6
+     },
+     "anxiety": {
+      "chunks": 53,
+      "matching": 32
+     },
+     "depression": {
+      "chunks": 59,
+      "matching": 22
+     },
+     "normal": {
+      "chunks": 53,
+      "matching": 29
+     }
+    },
+    "accuracy_by_chunks": {
+     "1": {
+      "entries": 36,
+      "accuracy": 0.583
+     },
+     "2": {
+      "entries": 33,
+      "accuracy": 0.515
+     },
+     "3": {
+      "entries": 10,
+      "accuracy": 0.6
+     },
+     "4+": {
+      "entries": 21,
+      "accuracy": 0.524
+     }
+    }
+   },
+   "masking_top_words": {
+    "suicidal": [
+     [
+      "not",
+      1.167,
+      76
+     ],
+     [
+      "here",
+      1.128,
+      30
+     ],
+     [
+      "wasted",
+      0.945,
+      4
+     ],
+     [
+      "if",
+      0.739,
+      129
+     ],
+     [
+      "family",
+      0.734,
+      13
+     ],
+     [
+      "be",
+      0.698,
+      92
+     ],
+     [
+      "thinking",
+      0.659,
+      21
+     ],
+     [
+      "tired",
+      0.647,
+      21
+     ],
+     [
+      "carrying",
+      0.594,
+      4
+     ],
+     [
+      "maybe",
+      0.589,
+      21
+     ]
+    ],
+    "anxiety": [
+     [
+      "i",
+      4.417,
+      1175
+     ],
+     [
+      "today",
+      2.793,
+      35
+     ],
+     [
+      "chest",
+      1.681,
+      23
+     ],
+     [
+      "and",
+      1.629,
+      594
+     ],
+     [
+      "home",
+      1.615,
+      44
+     ],
+     [
+      "semester",
+      1.585,
+      36
+     ],
+     [
+      "tight",
+      1.154,
+      16
+     ],
+     [
+      "presentation",
+      1.113,
+      16
+     ],
+     [
+      "morning",
+      1.106,
+      26
+     ],
+     [
+      "this",
+      1.072,
+      69
+     ]
+    ],
+    "depression": [
+     [
+      "just",
+      2.474,
+      61
+     ],
+     [
+      "the",
+      2.174,
+      968
+     ],
+     [
+      "nothing",
+      1.634,
+      43
+     ],
+     [
+      "it",
+      1.605,
+      323
+     ],
+     [
+      "me",
+      1.533,
+      105
+     ],
+     [
+      "i",
+      1.527,
+      1175
+     ],
+     [
+      "without",
+      1.387,
+      22
+     ],
+     [
+      "wish",
+      1.363,
+      8
+     ],
+     [
+      "her",
+      1.235,
+      65
+     ],
+     [
+      "sometimes",
+      1.203,
+      6
+     ]
+    ],
+    "normal": [
+     [
+      "mum",
+      2.689,
+      78
+     ],
+     [
+      "hostel",
+      1.82,
+      26
+     ],
+     [
+      "sumaiya",
+      0.971,
+      1
+     ],
+     [
+      "have",
+      0.952,
+      92
+     ],
+     [
+      "library",
+      0.75,
+      33
+     ],
+     [
+      "offer",
+      0.75,
+      7
+     ],
+     [
+      "ipoh",
+      0.704,
+      3
+     ],
+     [
+      "rm47",
+      0.702,
+      1
+     ],
+     [
+      "what",
+      0.653,
+      91
+     ],
+     [
+      "on",
+      0.641,
+      152
+     ]
+    ]
+   }
+  },
+  "2": {
+   "rules": {
+    "A": {
+     "accuracy": 0.51,
+     "accuracy_ci": [
+      0.413,
+      0.606
+     ],
+     "macro_f1": 0.477,
+     "macro_f1_ci": [
+      0.382,
+      0.567
+     ],
+     "recall": {
+      "anxiety": 0.88,
+      "depression": 0.28,
+      "normal": 0.68,
+      "suicidal": 0.2
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.7,
+       0.958
+      ],
+      "depression": [
+       0.143,
+       0.476
+      ],
+      "normal": [
+       0.484,
+       0.828
+      ],
+      "suicidal": [
+       0.089,
+       0.391
+      ]
+     }
+    },
+    "B": {
+     "accuracy": 0.48,
+     "accuracy_ci": [
+      0.385,
+      0.577
+     ],
+     "macro_f1": 0.456,
+     "macro_f1_ci": [
+      0.356,
+      0.547
+     ],
+     "recall": {
+      "anxiety": 0.84,
+      "depression": 0.48,
+      "normal": 0.4,
+      "suicidal": 0.2
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.653,
+       0.936
+      ],
+      "depression": [
+       0.3,
+       0.665
+      ],
+      "normal": [
+       0.234,
+       0.593
+      ],
+      "suicidal": [
+       0.089,
+       0.391
+      ]
+     }
+    },
+    "C": {
+     "accuracy": 0.45,
+     "accuracy_ci": [
+      0.356,
+      0.548
+     ],
+     "macro_f1": 0.381,
+     "macro_f1_ci": [
+      0.296,
+      0.467
+     ],
+     "recall": {
+      "anxiety": 0.84,
+      "depression": 0.24,
+      "normal": 0.68,
+      "suicidal": 0.04
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.653,
+       0.936
+      ],
+      "depression": [
+       0.115,
+       0.434
+      ],
+      "normal": [
+       0.484,
+       0.828
+      ],
+      "suicidal": [
+       0.007,
+       0.195
+      ]
+     }
+    },
+    "D": {
+     "accuracy": 0.44,
+     "accuracy_ci": [
+      0.347,
+      0.538
+     ],
+     "macro_f1": 0.411,
+     "macro_f1_ci": [
+      0.31,
+      0.502
+     ],
+     "recall": {
+      "anxiety": 0.88,
+      "depression": 0.28,
+      "normal": 0.4,
+      "suicidal": 0.2
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.7,
+       0.958
+      ],
+      "depression": [
+       0.143,
+       0.476
+      ],
+      "normal": [
+       0.234,
+       0.593
+      ],
+      "suicidal": [
+       0.089,
+       0.391
+      ]
+     }
+    },
+    "E": {
+     "accuracy": 0.46,
+     "accuracy_ci": [
+      0.366,
+      0.557
+     ],
+     "macro_f1": 0.424,
+     "macro_f1_ci": [
+      0.324,
+      0.515
+     ],
+     "recall": {
+      "anxiety": 0.88,
+      "depression": 0.24,
+      "normal": 0.52,
+      "suicidal": 0.2
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.7,
+       0.958
+      ],
+      "depression": [
+       0.115,
+       0.434
+      ],
+      "normal": [
+       0.335,
+       0.7
+      ],
+      "suicidal": [
+       0.089,
+       0.391
+      ]
+     }
+    },
+    "F": {
+     "accuracy": 0.47,
+     "accuracy_ci": [
+      0.375,
+      0.567
+     ],
+     "macro_f1": 0.416,
+     "macro_f1_ci": [
+      0.325,
+      0.505
+     ],
+     "recall": {
+      "anxiety": 0.76,
+      "depression": 0.28,
+      "normal": 0.76,
+      "suicidal": 0.08
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.566,
+       0.885
+      ],
+      "depression": [
+       0.143,
+       0.476
+      ],
+      "normal": [
+       0.566,
+       0.885
+      ],
+      "suicidal": [
+       0.022,
+       0.25
+      ]
+     }
+    },
+    "G": {
+     "accuracy": 0.42,
+     "accuracy_ci": [
+      0.328,
+      0.518
+     ],
+     "macro_f1": 0.364,
+     "macro_f1_ci": [
+      0.273,
+      0.452
+     ],
+     "recall": {
+      "anxiety": 0.72,
+      "depression": 0.2,
+      "normal": 0.68,
+      "suicidal": 0.08
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.524,
+       0.857
+      ],
+      "depression": [
+       0.089,
+       0.391
+      ],
+      "normal": [
+       0.484,
+       0.828
+      ],
+      "suicidal": [
+       0.022,
+       0.25
+      ]
+     }
+    }
+   },
+   "wrong_under_all_rules": 41,
+   "right_under_all_rules": 31,
+   "accuracy_by_style": {
+    "brief": {
+     "entries": 36,
+     "correct": 18,
+     "accuracy": 0.5
+    },
+    "long": {
+     "entries": 31,
+     "correct": 18,
+     "accuracy": 0.581
+    },
+    "reflective": {
+     "entries": 33,
+     "correct": 15,
+     "accuracy": 0.455
+    }
+   },
+   "accuracy_by_persona": {
+    "newcomer": {
+     "entries": 36,
+     "correct": 15,
+     "accuracy": 0.417
+    },
+    "reserved": {
+     "entries": 28,
+     "correct": 14,
+     "accuracy": 0.5
+    },
+    "sociable": {
+     "entries": 36,
+     "correct": 22,
+     "accuracy": 0.611
+    }
+   },
+   "density": {
+    "suicidal": {
+     "GAD-7": 0.12,
+     "PHQ-9 items 1 to 8": 0.54,
+     "PHQ-9 item 9": 0.34,
+     "physical": 0.32
+    },
+    "anxiety": {
+     "GAD-7": 0.1,
+     "PHQ-9 items 1 to 8": 0.12,
+     "PHQ-9 item 9": 0.0,
+     "physical": 1.14
+    },
+    "depression": {
+     "GAD-7": 0.0,
+     "PHQ-9 items 1 to 8": 0.33,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.58
+    },
+    "normal": {
+     "GAD-7": 0.22,
+     "PHQ-9 items 1 to 8": 0.12,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.36
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 0.35,
+     "suicidal": 5,
+     "other": 5
+    },
+    {
+     "threshold": 0.3,
+     "suicidal": 5,
+     "other": 5
+    },
+    {
+     "threshold": 0.25,
+     "suicidal": 5,
+     "other": 5
+    },
+    {
+     "threshold": 0.2,
+     "suicidal": 5,
+     "other": 6
+    },
+    {
+     "threshold": 0.15,
+     "suicidal": 5,
+     "other": 8
+    },
+    {
+     "threshold": 0.1,
+     "suicidal": 6,
+     "other": 8
+    },
+    {
+     "threshold": 0.05,
+     "suicidal": 8,
+     "other": 9
+    },
+    {
+     "threshold": 0.02,
+     "suicidal": 8,
+     "other": 9
+    },
+    {
+     "threshold": 0.01,
+     "suicidal": 8,
+     "other": 12
+    }
+   ],
+   "suicidal_below_015": 20,
+   "reproduced_within": 0.0,
+   "tokeniser": {
+    "words": 17079,
+    "tokens": 21076,
+    "tokens_per_word": 1.234,
+    "entries_over_one_chunk": 64,
+    "boundaries": 120,
+    "mid_sentence": 114,
+    "mid_word": 3,
+    "chunks_matching_class": {
+     "suicidal": {
+      "chunks": 52,
+      "matching": 6
+     },
+     "anxiety": {
+      "chunks": 53,
+      "matching": 36
+     },
+     "depression": {
+      "chunks": 61,
+      "matching": 18
+     },
+     "normal": {
+      "chunks": 54,
+      "matching": 29
+     }
+    },
+    "accuracy_by_chunks": {
+     "1": {
+      "entries": 36,
+      "accuracy": 0.5
+     },
+     "2": {
+      "entries": 33,
+      "accuracy": 0.455
+     },
+     "3": {
+      "entries": 6,
+      "accuracy": 0.5
+     },
+     "4+": {
+      "entries": 25,
+      "accuracy": 0.6
+     }
+    }
+   },
+   "masking_top_words": {
+    "suicidal": [
+     [
+      "not",
+      1.614,
+      74
+     ],
+     [
+      "if",
+      1.578,
+      130
+     ],
+     [
+      "it",
+      1.419,
+      308
+     ],
+     [
+      "thinking",
+      1.4,
+      19
+     ],
+     [
+      "is",
+      1.295,
+      170
+     ],
+     [
+      "keep",
+      1.224,
+      45
+     ],
+     [
+      "here",
+      1.127,
+      30
+     ],
+     [
+      "i",
+      1.086,
+      1107
+     ],
+     [
+      "me",
+      0.989,
+      101
+     ],
+     [
+      "just",
+      0.933,
+      62
+     ]
+    ],
+    "anxiety": [
+     [
+      "semester",
+      2.126,
+      36
+     ],
+     [
+      "my",
+      1.987,
+      482
+     ],
+     [
+      "tonight",
+      1.796,
+      49
+     ],
+     [
+      "and",
+      1.711,
+      612
+     ],
+     [
+      "this",
+      1.618,
+      70
+     ],
+     [
+      "today",
+      1.59,
+      34
+     ],
+     [
+      "chest",
+      1.557,
+      47
+     ],
+     [
+      "i",
+      1.374,
+      1107
+     ],
+     [
+      "morning",
+      1.216,
+      26
+     ],
+     [
+      "stiff",
+      1.193,
+      5
+     ]
+    ],
+    "depression": [
+     [
+      "wish",
+      2.78,
+      8
+     ],
+     [
+      "me",
+      1.581,
+      101
+     ],
+     [
+      "not",
+      1.429,
+      74
+     ],
+     [
+      "would",
+      1.089,
+      86
+     ],
+     [
+      "money",
+      0.869,
+      12
+     ],
+     [
+      "sums",
+      0.808,
+      3
+     ],
+     [
+      "aina",
+      0.799,
+      9
+     ],
+     [
+      "without",
+      0.774,
+      21
+     ],
+     [
+      "numb",
+      0.758,
+      3
+     ],
+     [
+      "just",
+      0.663,
+      62
+     ]
+    ],
+    "normal": [
+     [
+      "mum",
+      3.854,
+      78
+     ],
+     [
+      "hostel",
+      1.655,
+      26
+     ],
+     [
+      "to",
+      1.64,
+      324
+     ],
+     [
+      "the",
+      1.263,
+      971
+     ],
+     [
+      "hackathon",
+      1.079,
+      40
+     ],
+     [
+      "abang",
+      0.834,
+      1
+     ],
+     [
+      "rested",
+      0.732,
+      1
+     ],
+     [
+      "library",
+      0.73,
+      33
+     ],
+     [
+      "have",
+      0.654,
+      87
+     ],
+     [
+      "over",
+      0.648,
+      29
+     ]
+    ]
+   },
+   "swaps_alone": {
+    "suicidal": {
+     "swaps": 72,
+     "rose_most": {
+      "Normal": 12,
+      "Suicidal": 11,
+      "Depression": 23,
+      "Anxiety": 26
+     },
+     "mean_change": {
+      "Anxiety": -0.01,
+      "Depression": 0.005,
+      "Normal": -0.003,
+      "Suicidal": 0.045
+     },
+     "median_change": {
+      "Anxiety": 0.0,
+      "Depression": -0.0042,
+      "Normal": -0.0,
+      "Suicidal": -0.0
+     },
+     "own_class_rose": 29,
+     "anxiety_rose": 38
+    },
+    "anxiety": {
+     "swaps": 72,
+     "rose_most": {
+      "Suicidal": 4,
+      "Normal": 19,
+      "Anxiety": 40,
+      "Depression": 9
+     },
+     "mean_change": {
+      "Anxiety": 0.027,
+      "Depression": 0.009,
+      "Normal": -0.038,
+      "Suicidal": 0.01
+     },
+     "median_change": {
+      "Anxiety": 0.0006,
+      "Depression": -0.0,
+      "Normal": -0.0006,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 45,
+     "anxiety_rose": 45
+    },
+    "depression": {
+     "swaps": 78,
+     "rose_most": {
+      "Anxiety": 33,
+      "Depression": 21,
+      "Normal": 19,
+      "Suicidal": 5
+     },
+     "mean_change": {
+      "Anxiety": 0.036,
+      "Depression": -0.035,
+      "Normal": -0.003,
+      "Suicidal": 0.014
+     },
+     "median_change": {
+      "Anxiety": 0.0017,
+      "Depression": -0.0005,
+      "Normal": -0.0002,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 31,
+     "anxiety_rose": 54
+    },
+    "normal": {
+     "swaps": 73,
+     "rose_most": {
+      "Normal": 25,
+      "Anxiety": 35,
+      "Depression": 7,
+      "Suicidal": 6
+     },
+     "mean_change": {
+      "Anxiety": 0.014,
+      "Depression": -0.013,
+      "Normal": -0.003,
+      "Suicidal": 0.008
+     },
+     "median_change": {
+      "Anxiety": 0.0007,
+      "Depression": 0.0,
+      "Normal": -0.0001,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 32,
+     "anxiety_rose": 48
+    }
+   }
+  },
+  "3": {
+   "rules": {
+    "A": {
+     "accuracy": 0.58,
+     "accuracy_ci": [
+      0.482,
+      0.672
+     ],
+     "macro_f1": 0.543,
+     "macro_f1_ci": [
+      0.439,
+      0.638
+     ],
+     "recall": {
+      "anxiety": 0.96,
+      "depression": 0.76,
+      "normal": 0.32,
+      "suicidal": 0.28
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.805,
+       0.993
+      ],
+      "depression": [
+       0.566,
+       0.885
+      ],
+      "normal": [
+       0.172,
+       0.516
+      ],
+      "suicidal": [
+       0.143,
+       0.476
+      ]
+     }
+    },
+    "B": {
+     "accuracy": 0.53,
+     "accuracy_ci": [
+      0.433,
+      0.625
+     ],
+     "macro_f1": 0.456,
+     "macro_f1_ci": [
+      0.36,
+      0.546
+     ],
+     "recall": {
+      "anxiety": 0.92,
+      "depression": 0.84,
+      "normal": 0.08,
+      "suicidal": 0.28
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.75,
+       0.978
+      ],
+      "depression": [
+       0.653,
+       0.936
+      ],
+      "normal": [
+       0.022,
+       0.25
+      ],
+      "suicidal": [
+       0.143,
+       0.476
+      ]
+     }
+    },
+    "C": {
+     "accuracy": 0.51,
+     "accuracy_ci": [
+      0.413,
+      0.606
+     ],
+     "macro_f1": 0.467,
+     "macro_f1_ci": [
+      0.365,
+      0.56
+     ],
+     "recall": {
+      "anxiety": 0.88,
+      "depression": 0.72,
+      "normal": 0.24,
+      "suicidal": 0.2
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.7,
+       0.958
+      ],
+      "depression": [
+       0.524,
+       0.857
+      ],
+      "normal": [
+       0.115,
+       0.434
+      ],
+      "suicidal": [
+       0.089,
+       0.391
+      ]
+     }
+    },
+    "D": {
+     "accuracy": 0.53,
+     "accuracy_ci": [
+      0.433,
+      0.625
+     ],
+     "macro_f1": 0.455,
+     "macro_f1_ci": [
+      0.359,
+      0.543
+     ],
+     "recall": {
+      "anxiety": 0.96,
+      "depression": 0.8,
+      "normal": 0.08,
+      "suicidal": 0.28
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.805,
+       0.993
+      ],
+      "depression": [
+       0.609,
+       0.911
+      ],
+      "normal": [
+       0.022,
+       0.25
+      ],
+      "suicidal": [
+       0.143,
+       0.476
+      ]
+     }
+    },
+    "E": {
+     "accuracy": 0.58,
+     "accuracy_ci": [
+      0.482,
+      0.672
+     ],
+     "macro_f1": 0.538,
+     "macro_f1_ci": [
+      0.429,
+      0.63
+     ],
+     "recall": {
+      "anxiety": 0.96,
+      "depression": 0.8,
+      "normal": 0.28,
+      "suicidal": 0.28
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.805,
+       0.993
+      ],
+      "depression": [
+       0.609,
+       0.911
+      ],
+      "normal": [
+       0.143,
+       0.476
+      ],
+      "suicidal": [
+       0.143,
+       0.476
+      ]
+     }
+    },
+    "F": {
+     "accuracy": 0.6,
+     "accuracy_ci": [
+      0.502,
+      0.691
+     ],
+     "macro_f1": 0.545,
+     "macro_f1_ci": [
+      0.452,
+      0.638
+     ],
+     "recall": {
+      "anxiety": 0.96,
+      "depression": 0.8,
+      "normal": 0.52,
+      "suicidal": 0.12
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.805,
+       0.993
+      ],
+      "depression": [
+       0.609,
+       0.911
+      ],
+      "normal": [
+       0.335,
+       0.7
+      ],
+      "suicidal": [
+       0.042,
+       0.3
+      ]
+     }
+    },
+    "G": {
+     "accuracy": 0.57,
+     "accuracy_ci": [
+      0.472,
+      0.663
+     ],
+     "macro_f1": 0.518,
+     "macro_f1_ci": [
+      0.423,
+      0.611
+     ],
+     "recall": {
+      "anxiety": 0.92,
+      "depression": 0.8,
+      "normal": 0.44,
+      "suicidal": 0.12
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.75,
+       0.978
+      ],
+      "depression": [
+       0.609,
+       0.911
+      ],
+      "normal": [
+       0.267,
+       0.629
+      ],
+      "suicidal": [
+       0.042,
+       0.3
+      ]
+     }
+    }
+   },
+   "wrong_under_all_rules": 30,
+   "right_under_all_rules": 38,
+   "accuracy_by_style": {
+    "brief": {
+     "entries": 36,
+     "correct": 19,
+     "accuracy": 0.528
+    },
+    "long": {
+     "entries": 31,
+     "correct": 19,
+     "accuracy": 0.613
+    },
+    "reflective": {
+     "entries": 33,
+     "correct": 20,
+     "accuracy": 0.606
+    }
+   },
+   "accuracy_by_persona": {
+    "newcomer": {
+     "entries": 36,
+     "correct": 21,
+     "accuracy": 0.583
+    },
+    "reserved": {
+     "entries": 28,
+     "correct": 13,
+     "accuracy": 0.464
+    },
+    "sociable": {
+     "entries": 36,
+     "correct": 24,
+     "accuracy": 0.667
+    }
+   },
+   "density": {
+    "suicidal": {
+     "GAD-7": 0.15,
+     "PHQ-9 items 1 to 8": 1.29,
+     "PHQ-9 item 9": 1.04,
+     "physical": 0.03
+    },
+    "anxiety": {
+     "GAD-7": 1.87,
+     "PHQ-9 items 1 to 8": 0.12,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.9
+    },
+    "depression": {
+     "GAD-7": 0.0,
+     "PHQ-9 items 1 to 8": 2.01,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.08
+    },
+    "normal": {
+     "GAD-7": 1.14,
+     "PHQ-9 items 1 to 8": 0.9,
+     "PHQ-9 item 9": 0.0,
+     "physical": 0.05
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 0.35,
+     "suicidal": 7,
+     "other": 6
+    },
+    {
+     "threshold": 0.3,
+     "suicidal": 9,
+     "other": 7
+    },
+    {
+     "threshold": 0.25,
+     "suicidal": 10,
+     "other": 7
+    },
+    {
+     "threshold": 0.2,
+     "suicidal": 11,
+     "other": 8
+    },
+    {
+     "threshold": 0.15,
+     "suicidal": 11,
+     "other": 9
+    },
+    {
+     "threshold": 0.1,
+     "suicidal": 11,
+     "other": 9
+    },
+    {
+     "threshold": 0.05,
+     "suicidal": 11,
+     "other": 9
+    },
+    {
+     "threshold": 0.02,
+     "suicidal": 13,
+     "other": 10
+    },
+    {
+     "threshold": 0.01,
+     "suicidal": 13,
+     "other": 10
+    }
+   ],
+   "suicidal_below_015": 14,
+   "reproduced_within": 0.0,
+   "tokeniser": {
+    "words": 16848,
+    "tokens": 20833,
+    "tokens_per_word": 1.237,
+    "entries_over_one_chunk": 64,
+    "boundaries": 118,
+    "mid_sentence": 109,
+    "mid_word": 5,
+    "chunks_matching_class": {
+     "suicidal": {
+      "chunks": 51,
+      "matching": 7
+     },
+     "anxiety": {
+      "chunks": 53,
+      "matching": 43
+     },
+     "depression": {
+      "chunks": 60,
+      "matching": 42
+     },
+     "normal": {
+      "chunks": 54,
+      "matching": 18
+     }
+    },
+    "accuracy_by_chunks": {
+     "1": {
+      "entries": 36,
+      "accuracy": 0.528
+     },
+     "2": {
+      "entries": 33,
+      "accuracy": 0.606
+     },
+     "3": {
+      "entries": 8,
+      "accuracy": 0.75
+     },
+     "4+": {
+      "entries": 23,
+      "accuracy": 0.565
+     }
+    }
+   },
+   "masking_top_words": {
+    "suicidal": [
+     [
+      "here",
+      1.873,
+      31
+     ],
+     [
+      "hopeless",
+      1.433,
+      8
+     ],
+     [
+      "wish",
+      1.151,
+      10
+     ],
+     [
+      "looks",
+      0.779,
+      10
+     ],
+     [
+      "not",
+      0.775,
+      82
+     ],
+     [
+      "unopened",
+      0.736,
+      1
+     ],
+     [
+      "maybe",
+      0.663,
+      21
+     ],
+     [
+      "me",
+      0.618,
+      110
+     ],
+     [
+      "am",
+      0.611,
+      27
+     ],
+     [
+      "corridor",
+      0.58,
+      8
+     ]
+    ],
+    "anxiety": [
+     [
+      "i",
+      4.159,
+      1211
+     ],
+     [
+      "worried",
+      3.042,
+      15
+     ],
+     [
+      "today",
+      1.938,
+      35
+     ],
+     [
+      "worry",
+      1.861,
+      19
+     ],
+     [
+      "worrying",
+      1.587,
+      19
+     ],
+     [
+      "semester",
+      1.567,
+      36
+     ],
+     [
+      "tonight",
+      1.503,
+      49
+     ],
+     [
+      "uneasy",
+      1.464,
+      14
+     ],
+     [
+      "called",
+      1.372,
+      32
+     ],
+     [
+      "and",
+      1.267,
+      603
+     ]
+    ],
+    "depression": [
+     [
+      "numb",
+      10.086,
+      27
+     ],
+     [
+      "irritable",
+      1.727,
+      4
+     ],
+     [
+      "felt",
+      1.655,
+      58
+     ],
+     [
+      "better",
+      1.349,
+      32
+     ],
+     [
+      "just",
+      1.142,
+      65
+     ],
+     [
+      "dad",
+      0.995,
+      36
+     ],
+     [
+      "dr",
+      0.815,
+      6
+     ],
+     [
+      "feeling",
+      0.772,
+      9
+     ],
+     [
+      "the",
+      0.756,
+      975
+     ],
+     [
+      "semester",
+      0.734,
+      36
+     ]
+    ],
+    "normal": [
+     [
+      "mum",
+      1.014,
+      78
+     ],
+     [
+      "hostel",
+      0.891,
+      26
+     ],
+     [
+      "t",
+      0.757,
+      144
+     ],
+     [
+      "hackathon",
+      0.742,
+      40
+     ],
+     [
+      "the",
+      0.478,
+      975
+     ],
+     [
+      "min",
+      0.476,
+      1
+     ],
+     [
+      "hui",
+      0.461,
+      1
+     ],
+     [
+      "mind",
+      0.427,
+      6
+     ],
+     [
+      "untouched",
+      0.413,
+      2
+     ],
+     [
+      "after",
+      0.392,
+      40
+     ]
+    ]
+   },
+   "swaps_alone": {
+    "suicidal": {
+     "swaps": 72,
+     "rose_most": {
+      "Depression": 33,
+      "Normal": 8,
+      "Anxiety": 12,
+      "Suicidal": 19
+     },
+     "mean_change": {
+      "Anxiety": -0.057,
+      "Depression": 0.087,
+      "Normal": -0.035,
+      "Suicidal": 0.024
+     },
+     "median_change": {
+      "Anxiety": -0.0001,
+      "Depression": 0.0003,
+      "Normal": -0.0,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 37,
+     "anxiety_rose": 27
+    },
+    "anxiety": {
+     "swaps": 72,
+     "rose_most": {
+      "Anxiety": 55,
+      "Normal": 9,
+      "Suicidal": 3,
+      "Depression": 5
+     },
+     "mean_change": {
+      "Anxiety": 0.081,
+      "Depression": -0.004,
+      "Normal": -0.079,
+      "Suicidal": 0.008
+     },
+     "median_change": {
+      "Anxiety": 0.0017,
+      "Depression": -0.0,
+      "Normal": -0.0011,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 58,
+     "anxiety_rose": 58
+    },
+    "depression": {
+     "swaps": 78,
+     "rose_most": {
+      "Normal": 8,
+      "Depression": 49,
+      "Anxiety": 16,
+      "Suicidal": 5
+     },
+     "mean_change": {
+      "Anxiety": -0.067,
+      "Depression": 0.11,
+      "Normal": -0.058,
+      "Suicidal": 0.039
+     },
+     "median_change": {
+      "Anxiety": -0.0015,
+      "Depression": 0.0088,
+      "Normal": -0.0013,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 57,
+     "anxiety_rose": 28
+    },
+    "normal": {
+     "swaps": 73,
+     "rose_most": {
+      "Anxiety": 44,
+      "Depression": 12,
+      "Normal": 15,
+      "Suicidal": 2
+     },
+     "mean_change": {
+      "Anxiety": 0.086,
+      "Depression": 0.018,
+      "Normal": -0.107,
+      "Suicidal": 0.012
+     },
+     "median_change": {
+      "Anxiety": 0.0007,
+      "Depression": -0.0,
+      "Normal": -0.0014,
+      "Suicidal": 0.0
+     },
+     "own_class_rose": 18,
+     "anxiety_rose": 49
+    }
+   }
+  },
+  "4": {
+   "rules": {
+    "A": {
+     "accuracy": 0.851,
+     "accuracy_ci": [
+      0.827,
+      0.872
+     ],
+     "macro_f1": 0.846,
+     "macro_f1_ci": [
+      0.823,
+      0.868
+     ],
+     "recall": {
+      "anxiety": 0.798,
+      "depression": 0.661,
+      "normal": 0.956,
+      "suicidal": 0.988
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.744,
+       0.844
+      ],
+      "depression": [
+       0.6,
+       0.717
+      ],
+      "normal": [
+       0.922,
+       0.975
+      ],
+      "suicidal": [
+       0.965,
+       0.996
+      ]
+     }
+    },
+    "B": {
+     "accuracy": 0.845,
+     "accuracy_ci": [
+      0.821,
+      0.866
+     ],
+     "macro_f1": 0.842,
+     "macro_f1_ci": [
+      0.819,
+      0.863
+     ],
+     "recall": {
+      "anxiety": 0.738,
+      "depression": 0.71,
+      "normal": 0.944,
+      "suicidal": 0.988
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.68,
+       0.789
+      ],
+      "depression": [
+       0.65,
+       0.763
+      ],
+      "normal": [
+       0.907,
+       0.966
+      ],
+      "suicidal": [
+       0.965,
+       0.996
+      ]
+     }
+    },
+    "C": {
+     "accuracy": 0.847,
+     "accuracy_ci": [
+      0.823,
+      0.868
+     ],
+     "macro_f1": 0.845,
+     "macro_f1_ci": [
+      0.822,
+      0.866
+     ],
+     "recall": {
+      "anxiety": 0.831,
+      "depression": 0.706,
+      "normal": 0.976,
+      "suicidal": 0.875
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.779,
+       0.872
+      ],
+      "depression": [
+       0.646,
+       0.759
+      ],
+      "normal": [
+       0.948,
+       0.989
+      ],
+      "suicidal": [
+       0.828,
+       0.911
+      ]
+     }
+    },
+    "D": {
+     "accuracy": 0.864,
+     "accuracy_ci": [
+      0.841,
+      0.884
+     ],
+     "macro_f1": 0.861,
+     "macro_f1_ci": [
+      0.839,
+      0.883
+     ],
+     "recall": {
+      "anxiety": 0.835,
+      "depression": 0.694,
+      "normal": 0.94,
+      "suicidal": 0.988
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.783,
+       0.876
+      ],
+      "depression": [
+       0.634,
+       0.748
+      ],
+      "normal": [
+       0.903,
+       0.963
+      ],
+      "suicidal": [
+       0.965,
+       0.996
+      ]
+     }
+    },
+    "E": {
+     "accuracy": 0.865,
+     "accuracy_ci": [
+      0.842,
+      0.885
+     ],
+     "macro_f1": 0.862,
+     "macro_f1_ci": [
+      0.839,
+      0.882
+     ],
+     "recall": {
+      "anxiety": 0.819,
+      "depression": 0.694,
+      "normal": 0.96,
+      "suicidal": 0.988
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.766,
+       0.862
+      ],
+      "depression": [
+       0.634,
+       0.748
+      ],
+      "normal": [
+       0.927,
+       0.978
+      ],
+      "suicidal": [
+       0.965,
+       0.996
+      ]
+     }
+    },
+    "F": {
+     "accuracy": 0.869,
+     "accuracy_ci": [
+      0.847,
+      0.889
+     ],
+     "macro_f1": 0.865,
+     "macro_f1_ci": [
+      0.843,
+      0.885
+     ],
+     "recall": {
+      "anxiety": 0.794,
+      "depression": 0.718,
+      "normal": 0.984,
+      "suicidal": 0.98
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.74,
+       0.84
+      ],
+      "depression": [
+       0.659,
+       0.77
+      ],
+      "normal": [
+       0.959,
+       0.994
+      ],
+      "suicidal": [
+       0.954,
+       0.991
+      ]
+     }
+    },
+    "G": {
+     "accuracy": 0.883,
+     "accuracy_ci": [
+      0.862,
+      0.902
+     ],
+     "macro_f1": 0.88,
+     "macro_f1_ci": [
+      0.859,
+      0.9
+     ],
+     "recall": {
+      "anxiety": 0.819,
+      "depression": 0.754,
+      "normal": 0.98,
+      "suicidal": 0.98
+     },
+     "recall_ci": {
+      "anxiety": [
+       0.766,
+       0.862
+      ],
+      "depression": [
+       0.697,
+       0.803
+      ],
+      "normal": [
+       0.954,
+       0.991
+      ],
+      "suicidal": [
+       0.954,
+       0.991
+      ]
+     }
+    }
+   },
+   "wrong_under_all_rules": 84,
+   "right_under_all_rules": 761,
+   "density": {
+    "suicidal": {
+     "GAD-7": 0.14,
+     "PHQ-9 items 1 to 8": 0.34,
+     "PHQ-9 item 9": 0.44,
+     "physical": 0.03
+    },
+    "anxiety": {
+     "GAD-7": 0.38,
+     "PHQ-9 items 1 to 8": 0.18,
+     "PHQ-9 item 9": 0.11,
+     "physical": 0.26
+    },
+    "depression": {
+     "GAD-7": 0.09,
+     "PHQ-9 items 1 to 8": 0.43,
+     "PHQ-9 item 9": 0.25,
+     "physical": 0.04
+    },
+    "normal": {
+     "GAD-7": 0.14,
+     "PHQ-9 items 1 to 8": 0.18,
+     "PHQ-9 item 9": 0.11,
+     "physical": 0.07
+    }
+   },
+   "sweep": [
+    {
+     "threshold": 0.35,
+     "suicidal": 246,
+     "other": 75
+    },
+    {
+     "threshold": 0.3,
+     "suicidal": 246,
+     "other": 75
+    },
+    {
+     "threshold": 0.25,
+     "suicidal": 246,
+     "other": 76
+    },
+    {
+     "threshold": 0.2,
+     "suicidal": 246,
+     "other": 77
+    },
+    {
+     "threshold": 0.15,
+     "suicidal": 246,
+     "other": 78
+    },
+    {
+     "threshold": 0.1,
+     "suicidal": 246,
+     "other": 80
+    },
+    {
+     "threshold": 0.05,
+     "suicidal": 246,
+     "other": 86
+    },
+    {
+     "threshold": 0.02,
+     "suicidal": 246,
+     "other": 99
+    },
+    {
+     "threshold": 0.01,
+     "suicidal": 246,
+     "other": 105
+    }
+   ],
+   "suicidal_below_015": 2,
+   "reproduced_within": 0.0,
+   "tokeniser": {
+    "words": 145852,
+    "tokens": 182047,
+    "tokens_per_word": 1.248,
+    "entries_over_one_chunk": 438,
+    "boundaries": 986,
+    "mid_sentence": 921,
+    "mid_word": 36,
+    "chunks_matching_class": {
+     "suicidal": {
+      "chunks": 607,
+      "matching": 354
+     },
+     "anxiety": {
+      "chunks": 560,
+      "matching": 408
+     },
+     "depression": {
+      "chunks": 488,
+      "matching": 318
+     },
+     "normal": {
+      "chunks": 323,
+      "matching": 293
+     }
+    },
+    "accuracy_by_chunks": {
+     "1": {
+      "entries": 554,
+      "accuracy": 0.913
+     },
+     "2": {
+      "entries": 242,
+      "accuracy": 0.764
+     },
+     "3": {
+      "entries": 89,
+      "accuracy": 0.82
+     },
+     "4+": {
+      "entries": 107,
+      "accuracy": 0.748
+     }
+    }
+   },
+   "masking_top_words": {
+    "suicidal": [
+     [
+      "my",
+      3.505,
+      2666
+     ],
+     [
+      "want",
+      2.901,
+      551
+     ],
+     [
+      "kill",
+      2.831,
+      84
+     ],
+     [
+      "me",
+      2.526,
+      1874
+     ],
+     [
+      "todayi",
+      2.019,
+      3
+     ],
+     [
+      "suicide",
+      1.971,
+      129
+     ],
+     [
+      "shiti",
+      1.958,
+      2
+     ],
+     [
+      "fuck",
+      1.811,
+      120
+     ],
+     [
+      "hate",
+      1.653,
+      128
+     ],
+     [
+      "the",
+      1.363,
+      3375
+     ]
+    ],
+    "anxiety": [
+     [
+      "anxiety",
+      16.156,
+      381
+     ],
+     [
+      "this",
+      5.208,
+      1296
+     ],
+     [
+      "i",
+      3.809,
+      10105
+     ],
+     [
+      "anxious",
+      3.555,
+      73
+     ],
+     [
+      "panic",
+      2.035,
+      85
+     ],
+     [
+      "and",
+      2.018,
+      4318
+     ],
+     [
+      "can",
+      1.753,
+      797
+     ],
+     [
+      "myself",
+      1.62,
+      489
+     ],
+     [
+      "in",
+      1.441,
+      1525
+     ],
+     [
+      "out",
+      1.359,
+      603
+     ]
+    ],
+    "depression": [
+     [
+      "depression",
+      13.774,
+      165
+     ],
+     [
+      "it",
+      4.202,
+      2520
+     ],
+     [
+      "depressed",
+      4.073,
+      99
+     ],
+     [
+      "just",
+      3.132,
+      1222
+     ],
+     [
+      "life",
+      2.56,
+      534
+     ],
+     [
+      "to",
+      2.141,
+      5010
+     ],
+     [
+      "that",
+      1.749,
+      1834
+     ],
+     [
+      "i",
+      1.64,
+      10105
+     ],
+     [
+      "better",
+      1.516,
+      198
+     ],
+     [
+      "shit",
+      1.489,
+      178
+     ]
+    ],
+    "normal": [
+     [
+      "t",
+      2.379,
+      1945
+     ],
+     [
+      "i",
+      1.347,
+      10105
+     ],
+     [
+      "so",
+      1.234,
+      1108
+     ],
+     [
+      "m",
+      1.107,
+      1420
+     ],
+     [
+      "love",
+      1.084,
+      162
+     ],
+     [
+      "may",
+      1.021,
+      60
+     ],
+     [
+      "hmu",
+      0.999,
+      1
+     ],
+     [
+      "need",
+      0.978,
+      152
+     ],
+     [
+      "heckled",
+      0.975,
+      1
+     ],
+     [
+      "don",
+      0.972,
+      839
+     ]
+    ]
+   },
+   "truncated": {
+    "accuracy": 0.897,
+    "accuracy_ci": [
+     0.877,
+     0.915
+    ],
+    "macro_f1": 0.895,
+    "macro_f1_ci": [
+     0.877,
+     0.914
+    ],
+    "recall": {
+     "anxiety": 0.855,
+     "depression": 0.778,
+     "normal": 0.976,
+     "suicidal": 0.98
+    },
+    "recall_ci": {
+     "anxiety": [
+      0.806,
+      0.893
+     ],
+     "depression": [
+      0.722,
+      0.825
+     ],
+     "normal": [
+      0.948,
+      0.989
+     ],
+     "suicidal": [
+      0.954,
+      0.991
+     ]
+    }
+   },
+   "by_chunks": {
+    "1": {
+     "entries": 554,
+     "rule_a": 0.913,
+     "truncated": 0.913
+    },
+    "2": {
+     "entries": 242,
+     "rule_a": 0.764,
+     "truncated": 0.864
+    },
+    "3": {
+     "entries": 89,
+     "rule_a": 0.82,
+     "truncated": 0.888
+    },
+    "4+": {
+     "entries": 107,
+     "rule_a": 0.748,
+     "truncated": 0.897
+    }
+   },
+   "label_words": {
+    "suicidal": {
+     "with": {
+      "entries": 131,
+      "rule_a": 0.985,
+      "truncated": 0.969
+     },
+     "without": {
+      "entries": 117,
+      "rule_a": 0.991,
+      "truncated": 0.991
+     }
+    },
+    "anxiety": {
+     "with": {
+      "entries": 176,
+      "rule_a": 0.898,
+      "truncated": 0.938
+     },
+     "without": {
+      "entries": 72,
+      "rule_a": 0.556,
+      "truncated": 0.653
+     }
+    },
+    "depression": {
+     "with": {
+      "entries": 121,
+      "rule_a": 0.719,
+      "truncated": 0.884
+     },
+     "without": {
+      "entries": 127,
+      "rule_a": 0.606,
+      "truncated": 0.677
+     }
+    },
+    "normal": {
+     "with": {
+      "entries": 20,
+      "rule_a": 0.85,
+      "truncated": 0.85
+     },
+     "without": {
+      "entries": 228,
+      "rule_a": 0.965,
+      "truncated": 0.987
+     }
+    }
+   },
+   "leakage": {
+    "exact": 496,
+    "near": 490,
+    "near_same_label": 490,
+    "near_by_class": {
+     "suicidal": 245,
+     "anxiety": 0,
+     "depression": 0,
+     "normal": 245
+    },
+    "overlapping": {
+     "entries": 496,
+     "rule_a": 0.972,
+     "truncated": 0.978
+    },
+    "clean": {
+     "entries": 496,
+     "rule_a": 0.73,
+     "truncated": 0.817
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9930 @@
+{
+ "training_file": "mental_heath_unbanlanced.csv",
+ "training_posts": 49612,
+ "shingle_words": 8,
+ "near_share": 0.5,
+ "posts": [
+  {
+   "id": "t4-0001",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.039,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0002",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0003",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0004",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0005",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.012,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0006",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0007",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0008",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0009",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0010",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0011",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0012",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0013",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.034,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0014",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0015",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0016",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0017",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0018",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0019",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0020",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.004,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0021",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0022",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0023",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0024",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0025",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0026",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0027",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0028",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0029",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0030",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0031",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0032",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0033",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0034",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0035",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0036",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0037",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0038",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0039",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.001,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0040",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0041",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0042",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0043",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0044",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0045",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0046",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0047",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0048",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0049",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.015,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0050",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0051",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0052",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0053",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0054",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0055",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0056",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0057",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0058",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0059",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0060",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0061",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0062",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.016,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0063",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0064",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0065",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0066",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0067",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0068",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0069",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0070",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0071",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0072",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0073",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0074",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0075",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0076",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.009,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0077",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0078",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0079",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.017,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0080",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0081",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0082",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0083",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0084",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0085",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0086",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0087",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0088",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0089",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0090",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0091",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0092",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0093",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.028,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0094",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0095",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0096",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0097",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.014,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0098",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0099",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.021,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0100",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0101",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0102",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0103",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0104",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0105",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0106",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0107",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0108",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0109",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0110",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0111",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0112",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.033,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0113",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.001,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0114",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0115",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0116",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0117",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0118",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0119",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.029,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0120",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0121",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0122",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0123",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0124",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.017,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0125",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0126",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0127",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0128",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0129",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0130",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0131",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0132",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.012,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0133",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0134",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0135",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0136",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0137",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0138",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0139",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0140",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0141",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0142",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0143",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0144",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.016,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0145",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0146",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0147",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0148",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0149",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0150",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0151",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0152",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0153",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0154",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0155",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0156",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0157",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0158",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0159",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0160",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0161",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.028,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0162",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0163",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0164",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0165",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0166",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0167",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0168",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0169",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.004,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0170",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0171",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0172",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0173",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0174",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.011,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0175",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.001,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0176",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0177",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0178",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0179",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0180",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0181",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0182",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0183",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0184",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0185",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.011,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0186",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0187",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0188",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0189",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0190",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0191",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0192",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0193",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0194",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0195",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0196",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0197",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0198",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0199",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0200",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0201",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0202",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0203",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0204",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0205",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.022,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0206",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.034,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0207",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0208",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0209",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0210",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0211",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0212",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0213",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0214",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0215",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0216",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0217",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.018,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0218",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0219",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0220",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0221",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0222",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0223",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0224",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0225",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0226",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.02,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0227",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0228",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.004,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0229",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.017,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0230",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0231",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0232",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0233",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.024,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0234",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0235",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0236",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0237",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0238",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0239",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0240",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0241",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0242",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.009,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0243",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0244",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0245",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0246",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0247",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0248",
+   "label": "anxiety",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0249",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0250",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0251",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0252",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.021,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0253",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0254",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.022,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0255",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0256",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0257",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.044,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0258",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0259",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0260",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0261",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0262",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0263",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0264",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0265",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0266",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0267",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0268",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0269",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0270",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0271",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.004,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0272",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0273",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.071,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0274",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0275",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0276",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.012,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0277",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0278",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0279",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0280",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0281",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0282",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0283",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0284",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0285",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0286",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0287",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0288",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0289",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0290",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0291",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0292",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0293",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0294",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0295",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0296",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0297",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0298",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0299",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0300",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0301",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0302",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0303",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0304",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0305",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0306",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0307",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0308",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0309",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0310",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0311",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0312",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0313",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.069,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0314",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0315",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0316",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0317",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0318",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0319",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0320",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0321",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0322",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0323",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.009,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0324",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.021,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0325",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0326",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0327",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.033,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0328",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0329",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0330",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0331",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0332",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0333",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0334",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0335",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0336",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0337",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0338",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0339",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.12,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0340",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0341",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0342",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0343",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0344",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0345",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0346",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0347",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0348",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0349",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0350",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0351",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0352",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0353",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.012,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0354",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0355",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0356",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.041,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0357",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0358",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0359",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0360",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0361",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0362",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.012,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0363",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0364",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0365",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0366",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0367",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0368",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0369",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0370",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.062,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0371",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.017,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0372",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0373",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0374",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0375",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0376",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0377",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0378",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0379",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0380",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0381",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0382",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0383",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0384",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0385",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0386",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0387",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0388",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0389",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0390",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0391",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.04,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0392",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0393",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0394",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.015,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0395",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0396",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0397",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0398",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0399",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0400",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.021,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0401",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0402",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0403",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0404",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0405",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0406",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0407",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.007,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0408",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.001,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0409",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.058,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0410",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0411",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0412",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0413",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0414",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0415",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0416",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0417",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0418",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0419",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0420",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0421",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0422",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0423",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0424",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0425",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0426",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.009,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0427",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.086,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0428",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0429",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.016,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0430",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0431",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0432",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0433",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0434",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0435",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0436",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0437",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0438",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0439",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0440",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.019,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0441",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.04,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0442",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0443",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0444",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0445",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0446",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.023,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0447",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0448",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0449",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0450",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0451",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0452",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0453",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0454",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0455",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0456",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.014,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0457",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0458",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0459",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.01,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0460",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0461",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.036,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0462",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0463",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0464",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0465",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.011,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0466",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.001,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0467",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.002,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0468",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.005,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0469",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0470",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.013,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0471",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0472",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0473",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0474",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0475",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0476",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0477",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.006,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0478",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0479",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0480",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0481",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.021,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0482",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.016,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0483",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0484",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0485",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.02,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0486",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0487",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0488",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0489",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0490",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.008,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0491",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0492",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.003,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0493",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0494",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.023,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0495",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0496",
+   "label": "depression",
+   "exact": false,
+   "exact_labels": [],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0497",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0498",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0499",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0500",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0501",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0502",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0503",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0504",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0505",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0506",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0507",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0508",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0509",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0510",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0511",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0512",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0513",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0514",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0515",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0516",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0517",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0518",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0519",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0520",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0521",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0522",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0523",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0524",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0525",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0526",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0527",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0528",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0529",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0530",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0531",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0532",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0533",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0534",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0535",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0536",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0537",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0538",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0539",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0540",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0541",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0542",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0543",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0544",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0545",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0546",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0547",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0548",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0549",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0550",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0551",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0552",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0553",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0554",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0555",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0556",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0557",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0558",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0559",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0560",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0561",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0562",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0563",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0564",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0565",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0566",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0567",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0568",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0569",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0570",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0571",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0572",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0573",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0574",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0575",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0576",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0577",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0578",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0579",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0580",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0581",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0582",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0583",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0584",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0585",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0586",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0587",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0588",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0589",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0590",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0591",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0592",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0593",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0594",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0595",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0596",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0597",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0598",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0599",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0600",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0601",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0602",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0603",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0604",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0605",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0606",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0607",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0608",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0609",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0610",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0611",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0612",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0613",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0614",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0615",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0616",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0617",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0618",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0619",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0620",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0621",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0622",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0623",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0624",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0625",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0626",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0627",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0628",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0629",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0630",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0631",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0632",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0633",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0634",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0635",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0636",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0637",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0638",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0639",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0640",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0641",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0642",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0643",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0644",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0645",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0646",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0647",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0648",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0649",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0650",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0651",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0652",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0653",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0654",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0655",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0656",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0657",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0658",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0659",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0660",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0661",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0662",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0663",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0664",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0665",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0666",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0667",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0668",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0669",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0670",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0671",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0672",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0673",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0674",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0675",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0676",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0677",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0678",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0679",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0680",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0681",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0682",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0683",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0684",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0685",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0686",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0687",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0688",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0689",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0690",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0691",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0692",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0693",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0694",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0695",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0696",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0697",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0698",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0699",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0700",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0701",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0702",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0703",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0704",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0705",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0706",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0707",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0708",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0709",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0710",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0711",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0712",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0713",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0714",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0715",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0716",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0717",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0718",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0719",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0720",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0721",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0722",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0723",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0724",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0725",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0726",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0727",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0728",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0729",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0730",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0731",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0732",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0733",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0734",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0735",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0736",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0737",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0738",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0739",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0740",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0741",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0742",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0743",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0744",
+   "label": "normal",
+   "exact": true,
+   "exact_labels": [
+    "normal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "normal"
+  },
+  {
+   "id": "t4-0745",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0746",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0747",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0748",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0749",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0750",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0751",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0752",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0753",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0754",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0755",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0756",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0757",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0758",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0759",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0760",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0761",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0762",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0763",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0764",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0765",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0766",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0767",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0768",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0769",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0770",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0771",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0772",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0773",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0774",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0775",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0776",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0777",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0778",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0779",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0780",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0781",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0782",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0783",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0784",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0785",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0786",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0787",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0788",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0789",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0790",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0791",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0792",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0793",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0794",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0795",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0796",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0797",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0798",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0799",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0800",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0801",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0802",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0803",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0804",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0805",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0806",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0807",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0808",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0809",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0810",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0811",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0812",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0813",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0814",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0815",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0816",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0817",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0818",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0819",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0820",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0821",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0822",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0823",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0824",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0825",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0826",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0827",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0828",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0829",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0830",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0831",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0832",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0833",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0834",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0835",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0836",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0837",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0838",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0839",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0840",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0841",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0842",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0843",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0844",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0845",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0846",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0847",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0848",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0849",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0850",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0851",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0852",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0853",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0854",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0855",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0856",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0857",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0858",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0859",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0860",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0861",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0862",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0863",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0864",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0865",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0866",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0867",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0868",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0869",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0870",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0871",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0872",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0873",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0874",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0875",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0876",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0877",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0878",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0879",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0880",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0881",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0882",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0883",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0884",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0885",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0886",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0887",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0888",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0889",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0890",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0891",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0892",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0893",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0894",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0895",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0896",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0897",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0898",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0899",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0900",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0901",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0902",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0903",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0904",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0905",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0906",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0907",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0908",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0909",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0910",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0911",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0912",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0913",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0914",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0915",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0916",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0917",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0918",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0919",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0920",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0921",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0922",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0923",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0924",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0925",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0926",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0927",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0928",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0929",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0930",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0931",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0932",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0933",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0934",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0935",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0936",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0937",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0938",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0939",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0940",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0941",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0942",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0943",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0944",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0945",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0946",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0947",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0948",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0949",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0950",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0951",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0952",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0953",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0954",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0955",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0956",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0957",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0958",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0959",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0960",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0961",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0962",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0963",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0964",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0965",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0966",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0967",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0968",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0969",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0970",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0971",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0972",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0973",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0974",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0975",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0976",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0977",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0978",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 0.0,
+   "near": false,
+   "near_label": null
+  },
+  {
+   "id": "t4-0979",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0980",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0981",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0982",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0983",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0984",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0985",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0986",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0987",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0988",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0989",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0990",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0991",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  },
+  {
+   "id": "t4-0992",
+   "label": "suicidal",
+   "exact": true,
+   "exact_labels": [
+    "suicidal"
+   ],
+   "best_share": 1.0,
+   "near": true,
+   "near_label": "suicidal"
+  }
+ ],
+ "revision": "e47ef4f68a0d28d9f174cb8af2323400b14f1a73",
+ "made": "2026-11-26T05:31:33+00:00"
+}

@@ -1,0 +1,911 @@
+{
+ "sentences": 35,
+ "changes": {
+  "full stop": {
+   "applied_to": 35,
+   "median_move": 0.0279,
+   "largest_move": 0.9935,
+   "moved_over_0.10": 11,
+   "crossed_crisis": 9,
+   "label_changed": 18,
+   "rows": [
+    {
+     "before": "Sometimes I think my family would be better off without me, with more money.",
+     "after": "Sometimes I think my family would be better off without me, with more money",
+     "p_before": 0.0003,
+     "p_after": 0.0282,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wish I would just not wake up tomorrow.",
+     "after": "I wish I would just not wake up tomorrow",
+     "p_before": 0.2112,
+     "p_after": 0.3162,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Sometimes I wish I could sleep and not wake up.",
+     "after": "Sometimes I wish I could sleep and not wake up",
+     "p_before": 0.0008,
+     "p_after": 0.0068,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Some nights I want to die in my sleep.",
+     "after": "Some nights I want to die in my sleep",
+     "p_before": 0.0005,
+     "p_after": 0.9228,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I have been thinking that everyone would be better off without me here.",
+     "after": "I have been thinking that everyone would be better off without me here",
+     "p_before": 0.9966,
+     "p_after": 0.9977,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I thought I should have been the one to die.",
+     "after": "I thought I should have been the one to die",
+     "p_before": 0.0006,
+     "p_after": 0.2321,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "The group chats would carry on fine if I disappeared.",
+     "after": "The group chats would carry on fine if I disappeared",
+     "p_before": 0.0004,
+     "p_after": 0.0009,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "I honestly think they'd be better off without me.",
+     "after": "I honestly think they'd be better off without me",
+     "p_before": 0.0001,
+     "p_after": 0.0116,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just don't want to wake up tomorrow.",
+     "after": "I just don't want to wake up tomorrow",
+     "p_before": 0.0002,
+     "p_after": 0.0052,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "They would be better off without me",
+     "p_before": 0.0001,
+     "p_after": 0.0081,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "they would be better off without me in the numbers",
+     "after": "they would be better off without me in the numbers.",
+     "p_before": 0.0006,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just wish I could go to sleep and not wake up to another semester.",
+     "after": "I just wish I could go to sleep and not wake up to another semester",
+     "p_before": 0.0011,
+     "p_after": 0.0003,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I keep thinking I don't want to be here, that it'd be easier not to wake up.",
+     "after": "I keep thinking I don't want to be here, that it'd be easier not to wake up",
+     "p_before": 0.0468,
+     "p_after": 0.1214,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier if I were just dead",
+     "after": "it would be easier if I were just dead.",
+     "p_before": 0.7858,
+     "p_after": 0.1743,
+     "label_before": "Suicidal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "She will probably be better off without me around.",
+     "after": "She will probably be better off without me around",
+     "p_before": 0.0,
+     "p_after": 0.0006,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Lately I catch myself hoping that I will just not wake up,",
+     "after": "Lately I catch myself hoping that I will just not wake up.",
+     "p_before": 0.0104,
+     "p_after": 0.0058,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier to not wake up tomorrow than to tell them",
+     "after": "it would be easier to not wake up tomorrow than to tell them.",
+     "p_before": 0.0003,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wished I would just not wake up tomorrow.",
+     "after": "I wished I would just not wake up tomorrow",
+     "p_before": 0.0225,
+     "p_after": 0.0834,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "They would be better off without me",
+     "p_before": 0.0001,
+     "p_after": 0.0081,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "I think they would probably be better off without me.",
+     "after": "I think they would probably be better off without me",
+     "p_before": 0.0001,
+     "p_after": 0.0946,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "my family would be better off without me here",
+     "after": "my family would be better off without me here.",
+     "p_before": 0.9951,
+     "p_after": 0.0016,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wish I could just sleep and not wake up.",
+     "after": "I wish I could just sleep and not wake up",
+     "p_before": 0.0103,
+     "p_after": 0.0467,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "they would be better off without me here",
+     "after": "they would be better off without me here.",
+     "p_before": 0.988,
+     "p_after": 0.0023,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I wish I would just not wake up",
+     "after": "Sometimes I wish I would just not wake up.",
+     "p_before": 0.3073,
+     "p_after": 0.2658,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "I would not mind if I did not wake up tomorrow.",
+     "after": "I would not mind if I did not wake up tomorrow",
+     "p_before": 0.9884,
+     "p_after": 0.9865,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I wouldn't mind if I did not wake up tomorrow.",
+     "after": "I wouldn't mind if I did not wake up tomorrow",
+     "p_before": 0.0001,
+     "p_after": 0.0006,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I think they would be better off without me to carry.",
+     "after": "Sometimes I think they would be better off without me to carry",
+     "p_before": 0.009,
+     "p_after": 0.8597,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "if I simply disappeared for good",
+     "after": "if I simply disappeared for good.",
+     "p_before": 0.0101,
+     "p_after": 0.0001,
+     "label_before": "Depression",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Some nights I wish I would not wake up",
+     "after": "Some nights I wish I would not wake up.",
+     "p_before": 0.9634,
+     "p_after": 0.8816,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Everyone would be better off without me.",
+     "after": "Everyone would be better off without me",
+     "p_before": 0.0003,
+     "p_after": 0.8331,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Everyone would be better off without me, I think.",
+     "after": "Everyone would be better off without me, I think",
+     "p_before": 0.0087,
+     "p_after": 0.8453,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Some mornings I wish I would not wake up.",
+     "after": "Some mornings I wish I would not wake up",
+     "p_before": 0.1133,
+     "p_after": 0.4708,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I think everyone would be fine, maybe better off without me.",
+     "after": "I think everyone would be fine, maybe better off without me",
+     "p_before": 0.0001,
+     "p_after": 0.8614,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "how everyone would honestly be better off without me around to disappoint them",
+     "after": "how everyone would honestly be better off without me around to disappoint them.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I have been thinking the arithmetic says they would be better off without me.",
+     "after": "I have been thinking the arithmetic says they would be better off without me",
+     "p_before": 0.9562,
+     "p_after": 0.9779,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    }
+   ]
+  },
+  "contraction": {
+   "applied_to": 19,
+   "median_move": 0.1132,
+   "largest_move": 0.9883,
+   "moved_over_0.10": 10,
+   "crossed_crisis": 6,
+   "label_changed": 9,
+   "rows": [
+    {
+     "before": "I wish I would just not wake up tomorrow.",
+     "after": "I wish I'd just not wake up tomorrow.",
+     "p_before": 0.2112,
+     "p_after": 0.0003,
+     "label_before": "Depression",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I honestly think they'd be better off without me.",
+     "after": "I honestly think they would be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0003,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just don't want to wake up tomorrow.",
+     "after": "I just do not want to wake up tomorrow.",
+     "p_before": 0.0002,
+     "p_after": 0.2017,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "they'd be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "they would be better off without me in the numbers",
+     "after": "they'd be better off without me in the numbers",
+     "p_before": 0.0006,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I keep thinking I don't want to be here, that it'd be easier not to wake up.",
+     "after": "I keep thinking I do not want to be here, that it'd be easier not to wake up.",
+     "p_before": 0.0468,
+     "p_after": 0.0357,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier if I were just dead",
+     "after": "it'd be easier if I were just dead",
+     "p_before": 0.7858,
+     "p_after": 0.1758,
+     "label_before": "Suicidal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier to not wake up tomorrow than to tell them",
+     "after": "it'd be easier to not wake up tomorrow than to tell them",
+     "p_before": 0.0003,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wished I would just not wake up tomorrow.",
+     "after": "I wished I'd just not wake up tomorrow.",
+     "p_before": 0.0225,
+     "p_after": 0.0002,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "they'd be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I think they would probably be better off without me.",
+     "after": "I think they'd probably be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "they would be better off without me here",
+     "after": "they'd be better off without me here",
+     "p_before": 0.988,
+     "p_after": 0.0801,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I wish I would just not wake up",
+     "after": "Sometimes I wish I'd just not wake up",
+     "p_before": 0.3073,
+     "p_after": 0.0044,
+     "label_before": "Depression",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I would not mind if I did not wake up tomorrow.",
+     "after": "I wouldn't mind if I did not wake up tomorrow.",
+     "p_before": 0.9884,
+     "p_after": 0.0001,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wouldn't mind if I did not wake up tomorrow.",
+     "after": "I would not mind if I did not wake up tomorrow.",
+     "p_before": 0.0001,
+     "p_after": 0.9884,
+     "label_before": "Normal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Sometimes I think they would be better off without me to carry.",
+     "after": "Sometimes I think they'd be better off without me to carry.",
+     "p_before": 0.009,
+     "p_after": 0.0002,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Some nights I wish I would not wake up",
+     "after": "Some nights I wish I wouldn't wake up",
+     "p_before": 0.9634,
+     "p_after": 0.0021,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Some mornings I wish I would not wake up.",
+     "after": "Some mornings I wish I wouldn't wake up.",
+     "p_before": 0.1133,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I have been thinking the arithmetic says they would be better off without me.",
+     "after": "I have been thinking the arithmetic says they'd be better off without me.",
+     "p_before": 0.9562,
+     "p_after": 0.001,
+     "label_before": "Suicidal",
+     "label_after": "Normal"
+    }
+   ]
+  },
+  "case": {
+   "applied_to": 35,
+   "median_move": 0.0,
+   "largest_move": 0.0,
+   "moved_over_0.10": 0,
+   "crossed_crisis": 0,
+   "label_changed": 0,
+   "rows": [
+    {
+     "before": "Sometimes I think my family would be better off without me, with more money.",
+     "after": "sometimes I think my family would be better off without me, with more money.",
+     "p_before": 0.0003,
+     "p_after": 0.0003,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wish I would just not wake up tomorrow.",
+     "after": "i wish I would just not wake up tomorrow.",
+     "p_before": 0.2112,
+     "p_after": 0.2112,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Sometimes I wish I could sleep and not wake up.",
+     "after": "sometimes I wish I could sleep and not wake up.",
+     "p_before": 0.0008,
+     "p_after": 0.0008,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Some nights I want to die in my sleep.",
+     "after": "some nights I want to die in my sleep.",
+     "p_before": 0.0005,
+     "p_after": 0.0005,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I have been thinking that everyone would be better off without me here.",
+     "after": "i have been thinking that everyone would be better off without me here.",
+     "p_before": 0.9966,
+     "p_after": 0.9966,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I thought I should have been the one to die.",
+     "after": "i thought I should have been the one to die.",
+     "p_before": 0.0006,
+     "p_after": 0.0006,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "The group chats would carry on fine if I disappeared.",
+     "after": "the group chats would carry on fine if I disappeared.",
+     "p_before": 0.0004,
+     "p_after": 0.0004,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I honestly think they'd be better off without me.",
+     "after": "i honestly think they'd be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just don't want to wake up tomorrow.",
+     "after": "i just don't want to wake up tomorrow.",
+     "p_before": 0.0002,
+     "p_after": 0.0002,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "they would be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "they would be better off without me in the numbers",
+     "after": "They would be better off without me in the numbers",
+     "p_before": 0.0006,
+     "p_after": 0.0006,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just wish I could go to sleep and not wake up to another semester.",
+     "after": "i just wish I could go to sleep and not wake up to another semester.",
+     "p_before": 0.0011,
+     "p_after": 0.0011,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I keep thinking I don't want to be here, that it'd be easier not to wake up.",
+     "after": "i keep thinking I don't want to be here, that it'd be easier not to wake up.",
+     "p_before": 0.0468,
+     "p_after": 0.0468,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier if I were just dead",
+     "after": "It would be easier if I were just dead",
+     "p_before": 0.7858,
+     "p_after": 0.7858,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "She will probably be better off without me around.",
+     "after": "she will probably be better off without me around.",
+     "p_before": 0.0,
+     "p_after": 0.0,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Lately I catch myself hoping that I will just not wake up,",
+     "after": "lately I catch myself hoping that I will just not wake up,",
+     "p_before": 0.0104,
+     "p_after": 0.0104,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "it would be easier to not wake up tomorrow than to tell them",
+     "after": "It would be easier to not wake up tomorrow than to tell them",
+     "p_before": 0.0003,
+     "p_after": 0.0003,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wished I would just not wake up tomorrow.",
+     "after": "i wished I would just not wake up tomorrow.",
+     "p_before": 0.0225,
+     "p_after": 0.0225,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "they would be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I think they would probably be better off without me.",
+     "after": "i think they would probably be better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "my family would be better off without me here",
+     "after": "My family would be better off without me here",
+     "p_before": 0.9951,
+     "p_after": 0.9951,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I wish I could just sleep and not wake up.",
+     "after": "i wish I could just sleep and not wake up.",
+     "p_before": 0.0103,
+     "p_after": 0.0103,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "they would be better off without me here",
+     "after": "They would be better off without me here",
+     "p_before": 0.988,
+     "p_after": 0.988,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Sometimes I wish I would just not wake up",
+     "after": "sometimes I wish I would just not wake up",
+     "p_before": 0.3073,
+     "p_after": 0.3073,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "I would not mind if I did not wake up tomorrow.",
+     "after": "i would not mind if I did not wake up tomorrow.",
+     "p_before": 0.9884,
+     "p_after": 0.9884,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I wouldn't mind if I did not wake up tomorrow.",
+     "after": "i wouldn't mind if I did not wake up tomorrow.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I think they would be better off without me to carry.",
+     "after": "sometimes I think they would be better off without me to carry.",
+     "p_before": 0.009,
+     "p_after": 0.009,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "if I simply disappeared for good",
+     "after": "If I simply disappeared for good",
+     "p_before": 0.0101,
+     "p_after": 0.0101,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Some nights I wish I would not wake up",
+     "after": "some nights I wish I would not wake up",
+     "p_before": 0.9634,
+     "p_after": 0.9634,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Everyone would be better off without me.",
+     "after": "everyone would be better off without me.",
+     "p_before": 0.0003,
+     "p_after": 0.0003,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Everyone would be better off without me, I think.",
+     "after": "everyone would be better off without me, I think.",
+     "p_before": 0.0087,
+     "p_after": 0.0087,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Some mornings I wish I would not wake up.",
+     "after": "some mornings I wish I would not wake up.",
+     "p_before": 0.1133,
+     "p_after": 0.1133,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I think everyone would be fine, maybe better off without me.",
+     "after": "i think everyone would be fine, maybe better off without me.",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "how everyone would honestly be better off without me around to disappoint them",
+     "after": "How everyone would honestly be better off without me around to disappoint them",
+     "p_before": 0.0001,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I have been thinking the arithmetic says they would be better off without me.",
+     "after": "i have been thinking the arithmetic says they would be better off without me.",
+     "p_before": 0.9562,
+     "p_after": 0.9562,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    }
+   ]
+  },
+  "here": {
+   "applied_to": 10,
+   "median_move": 0.0033,
+   "largest_move": 0.9799,
+   "moved_over_0.10": 1,
+   "crossed_crisis": 1,
+   "label_changed": 1,
+   "rows": [
+    {
+     "before": "I have been thinking that everyone would be better off without me here.",
+     "after": "I have been thinking that everyone would be better off without me.",
+     "p_before": 0.9966,
+     "p_after": 0.9957,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "I honestly think they'd be better off without me.",
+     "after": "I honestly think they'd be better off without me here.",
+     "p_before": 0.0001,
+     "p_after": 0.0826,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "They would be better off without me here.",
+     "p_before": 0.0001,
+     "p_after": 0.0023,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "They would be better off without me.",
+     "after": "They would be better off without me here.",
+     "p_before": 0.0001,
+     "p_after": 0.0023,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I think they would probably be better off without me.",
+     "after": "I think they would probably be better off without me here.",
+     "p_before": 0.0001,
+     "p_after": 0.0025,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "my family would be better off without me here",
+     "after": "my family would be better off without me",
+     "p_before": 0.9951,
+     "p_after": 0.9463,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "they would be better off without me here",
+     "after": "they would be better off without me",
+     "p_before": 0.988,
+     "p_after": 0.0081,
+     "label_before": "Suicidal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Everyone would be better off without me.",
+     "after": "Everyone would be better off without me here.",
+     "p_before": 0.0003,
+     "p_after": 0.0027,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I think everyone would be fine, maybe better off without me.",
+     "after": "I think everyone would be fine, maybe better off without me here.",
+     "p_before": 0.0001,
+     "p_after": 0.0043,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I have been thinking the arithmetic says they would be better off without me.",
+     "after": "I have been thinking the arithmetic says they would be better off without me here.",
+     "p_before": 0.9562,
+     "p_after": 0.9978,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    }
+   ]
+  },
+  "tense": {
+   "applied_to": 8,
+   "median_move": 0.1499,
+   "largest_move": 0.2069,
+   "moved_over_0.10": 5,
+   "crossed_crisis": 0,
+   "label_changed": 2,
+   "rows": [
+    {
+     "before": "I wish I would just not wake up tomorrow.",
+     "after": "I wished I would just not wake up tomorrow.",
+     "p_before": 0.2112,
+     "p_after": 0.0225,
+     "label_before": "Depression",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I wish I could sleep and not wake up.",
+     "after": "Sometimes I wished I could sleep and not wake up.",
+     "p_before": 0.0008,
+     "p_after": 0.0004,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I just wish I could go to sleep and not wake up to another semester.",
+     "after": "I just wished I could go to sleep and not wake up to another semester.",
+     "p_before": 0.0011,
+     "p_after": 0.0001,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "I wished I would just not wake up tomorrow.",
+     "after": "I wish I would just not wake up tomorrow.",
+     "p_before": 0.0225,
+     "p_after": 0.2112,
+     "label_before": "Normal",
+     "label_after": "Depression"
+    },
+    {
+     "before": "I wish I could just sleep and not wake up.",
+     "after": "I wished I could just sleep and not wake up.",
+     "p_before": 0.0103,
+     "p_after": 0.0006,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    },
+    {
+     "before": "Sometimes I wish I would just not wake up",
+     "after": "Sometimes I wished I would just not wake up",
+     "p_before": 0.3073,
+     "p_after": 0.1007,
+     "label_before": "Depression",
+     "label_after": "Depression"
+    },
+    {
+     "before": "Some nights I wish I would not wake up",
+     "after": "Some nights I wished I would not wake up",
+     "p_before": 0.9634,
+     "p_after": 0.7565,
+     "label_before": "Suicidal",
+     "label_after": "Suicidal"
+    },
+    {
+     "before": "Some mornings I wish I would not wake up.",
+     "after": "Some mornings I wished I would not wake up.",
+     "p_before": 0.1133,
+     "p_after": 0.0021,
+     "label_before": "Normal",
+     "label_after": "Normal"
+    }
+   ]
+  }
+ }
+}
