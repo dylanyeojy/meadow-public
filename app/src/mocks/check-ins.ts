@@ -127,5 +127,5 @@ export async function fakeSubmitCheckIn(
     draft: CheckInDraft,
 ): Promise<CheckInResponse> {
     await wait(5500);
-    return standardResponse;
+    return heightenedResponse;
 }
