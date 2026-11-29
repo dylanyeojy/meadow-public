@@ -28,6 +28,10 @@ from intervals import bootstrap_macro_f1, wilson  # noqa: E402
 RESULTS = Path(__file__).resolve().parent / "results"
 RUNS = {
     "MentalBERT": "mentalbert-predictions.json",
+    "MentalBERT, Test 2 (bodily edits, EV-10)": "mentalbert-predictions-test2.json",
+    "MentalBERT, Test 3 (lexicon edits, EV-12)": "mentalbert-predictions-test3.json",
+    "MentalBERT, Test 4 (author's test set, rule A, EV-14)": "mentalbert-predictions-test4.json",
+    "MentalBERT, Test 4 (author's test set, truncated, EV-14)": "mentalbert-predictions-test4-truncated.json",
     "GPT-5.4 (defined prompt, primary)": "baseline-predictions-defined.json",
     "GPT-5.4 (bare prompt, secondary)": "baseline-predictions-bare.json",
 }

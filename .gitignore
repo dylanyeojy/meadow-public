@@ -30,6 +30,10 @@ node_modules/
 # classifier/README.md.
 classifier/models/
 
+# Test 4's working copy of the model author's test posts, downloaded by
+# classifier/evaluation/test4/run.py and not redistributed here.
+classifier/evaluation/test4/work/
+
 # AI assistant tooling and local instructions.
 # .claude/ itself is TRACKED: it holds the CP1 specification library,
 # the decision log, and the design bundle.

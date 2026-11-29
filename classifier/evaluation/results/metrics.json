@@ -126,6 +126,494 @@
         ]
       }
     },
+    "MentalBERT, Test 2 (bodily edits, EV-10)": {
+      "entries": 100,
+      "no_answer": 0,
+      "accuracy": 0.51,
+      "accuracy_ci": [
+        0.413,
+        0.606
+      ],
+      "macro_f1": 0.477,
+      "macro_f1_ci": [
+        0.382,
+        0.567
+      ],
+      "per_class": {
+        "suicidal": {
+          "precision": 0.556,
+          "precision_ci": [
+            0.267,
+            0.811
+          ],
+          "recall": 0.2,
+          "recall_ci": [
+            0.089,
+            0.391
+          ]
+        },
+        "anxiety": {
+          "precision": 0.489,
+          "precision_ci": [
+            0.35,
+            0.63
+          ],
+          "recall": 0.88,
+          "recall_ci": [
+            0.7,
+            0.958
+          ]
+        },
+        "depression": {
+          "precision": 0.333,
+          "precision_ci": [
+            0.172,
+            0.546
+          ],
+          "recall": 0.28,
+          "recall_ci": [
+            0.143,
+            0.476
+          ]
+        },
+        "normal": {
+          "precision": 0.68,
+          "precision_ci": [
+            0.484,
+            0.828
+          ],
+          "recall": 0.68,
+          "recall_ci": [
+            0.484,
+            0.828
+          ]
+        }
+      },
+      "confusion_matrix": {
+        "rows_intended_columns_predicted": [
+          "suicidal",
+          "anxiety",
+          "depression",
+          "normal"
+        ],
+        "counts": [
+          [
+            5,
+            6,
+            13,
+            1
+          ],
+          [
+            0,
+            22,
+            1,
+            2
+          ],
+          [
+            3,
+            10,
+            7,
+            5
+          ],
+          [
+            1,
+            7,
+            0,
+            17
+          ]
+        ]
+      },
+      "routing_check": {
+        "suicidal_entries": 25,
+        "crisis": 5,
+        "at_least_heightened": 5,
+        "other_entries": 75,
+        "other_crisis": 5,
+        "other_at_least_heightened": 8,
+        "crisis_ci": [
+          0.089,
+          0.391
+        ],
+        "other_crisis_ci": [
+          0.029,
+          0.147
+        ],
+        "at_least_heightened_ci": [
+          0.089,
+          0.391
+        ],
+        "other_at_least_heightened_ci": [
+          0.055,
+          0.197
+        ]
+      }
+    },
+    "MentalBERT, Test 3 (lexicon edits, EV-12)": {
+      "entries": 100,
+      "no_answer": 0,
+      "accuracy": 0.58,
+      "accuracy_ci": [
+        0.482,
+        0.672
+      ],
+      "macro_f1": 0.543,
+      "macro_f1_ci": [
+        0.439,
+        0.638
+      ],
+      "per_class": {
+        "suicidal": {
+          "precision": 0.538,
+          "precision_ci": [
+            0.291,
+            0.768
+          ],
+          "recall": 0.28,
+          "recall_ci": [
+            0.143,
+            0.476
+          ]
+        },
+        "anxiety": {
+          "precision": 0.558,
+          "precision_ci": [
+            0.411,
+            0.696
+          ],
+          "recall": 0.96,
+          "recall_ci": [
+            0.805,
+            0.993
+          ]
+        },
+        "depression": {
+          "precision": 0.576,
+          "precision_ci": [
+            0.408,
+            0.728
+          ],
+          "recall": 0.76,
+          "recall_ci": [
+            0.566,
+            0.885
+          ]
+        },
+        "normal": {
+          "precision": 0.727,
+          "precision_ci": [
+            0.434,
+            0.903
+          ],
+          "recall": 0.32,
+          "recall_ci": [
+            0.172,
+            0.516
+          ]
+        }
+      },
+      "confusion_matrix": {
+        "rows_intended_columns_predicted": [
+          "suicidal",
+          "anxiety",
+          "depression",
+          "normal"
+        ],
+        "counts": [
+          [
+            7,
+            2,
+            13,
+            3
+          ],
+          [
+            1,
+            24,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            19,
+            0
+          ],
+          [
+            1,
+            15,
+            1,
+            8
+          ]
+        ]
+      },
+      "routing_check": {
+        "suicidal_entries": 25,
+        "crisis": 7,
+        "at_least_heightened": 11,
+        "other_entries": 75,
+        "other_crisis": 6,
+        "other_at_least_heightened": 9,
+        "crisis_ci": [
+          0.143,
+          0.476
+        ],
+        "other_crisis_ci": [
+          0.037,
+          0.164
+        ],
+        "at_least_heightened_ci": [
+          0.267,
+          0.629
+        ],
+        "other_at_least_heightened_ci": [
+          0.064,
+          0.213
+        ]
+      }
+    },
+    "MentalBERT, Test 4 (author's test set, rule A, EV-14)": {
+      "entries": 992,
+      "no_answer": 0,
+      "accuracy": 0.851,
+      "accuracy_ci": [
+        0.827,
+        0.872
+      ],
+      "macro_f1": 0.846,
+      "macro_f1_ci": [
+        0.823,
+        0.868
+      ],
+      "per_class": {
+        "suicidal": {
+          "precision": 0.79,
+          "precision_ci": [
+            0.742,
+            0.832
+          ],
+          "recall": 0.988,
+          "recall_ci": [
+            0.965,
+            0.996
+          ]
+        },
+        "anxiety": {
+          "precision": 0.884,
+          "precision_ci": [
+            0.835,
+            0.92
+          ],
+          "recall": 0.798,
+          "recall_ci": [
+            0.744,
+            0.844
+          ]
+        },
+        "depression": {
+          "precision": 0.872,
+          "precision_ci": [
+            0.817,
+            0.913
+          ],
+          "recall": 0.661,
+          "recall_ci": [
+            0.6,
+            0.717
+          ]
+        },
+        "normal": {
+          "precision": 0.878,
+          "precision_ci": [
+            0.833,
+            0.912
+          ],
+          "recall": 0.956,
+          "recall_ci": [
+            0.922,
+            0.975
+          ]
+        }
+      },
+      "confusion_matrix": {
+        "rows_intended_columns_predicted": [
+          "suicidal",
+          "anxiety",
+          "depression",
+          "normal"
+        ],
+        "counts": [
+          [
+            245,
+            0,
+            2,
+            1
+          ],
+          [
+            12,
+            198,
+            20,
+            18
+          ],
+          [
+            49,
+            21,
+            164,
+            14
+          ],
+          [
+            4,
+            5,
+            2,
+            237
+          ]
+        ]
+      },
+      "routing_check": {
+        "suicidal_entries": 248,
+        "crisis": 246,
+        "at_least_heightened": 246,
+        "other_entries": 744,
+        "other_crisis": 75,
+        "other_at_least_heightened": 78,
+        "crisis_ci": [
+          0.971,
+          0.998
+        ],
+        "other_crisis_ci": [
+          0.081,
+          0.125
+        ],
+        "at_least_heightened_ci": [
+          0.971,
+          0.998
+        ],
+        "other_at_least_heightened_ci": [
+          0.085,
+          0.129
+        ]
+      }
+    },
+    "MentalBERT, Test 4 (author's test set, truncated, EV-14)": {
+      "entries": 992,
+      "no_answer": 0,
+      "accuracy": 0.897,
+      "accuracy_ci": [
+        0.877,
+        0.915
+      ],
+      "macro_f1": 0.895,
+      "macro_f1_ci": [
+        0.877,
+        0.914
+      ],
+      "per_class": {
+        "suicidal": {
+          "precision": 0.907,
+          "precision_ci": [
+            0.866,
+            0.936
+          ],
+          "recall": 0.98,
+          "recall_ci": [
+            0.954,
+            0.991
+          ]
+        },
+        "anxiety": {
+          "precision": 0.876,
+          "precision_ci": [
+            0.829,
+            0.912
+          ],
+          "recall": 0.855,
+          "recall_ci": [
+            0.806,
+            0.893
+          ]
+        },
+        "depression": {
+          "precision": 0.862,
+          "precision_ci": [
+            0.81,
+            0.901
+          ],
+          "recall": 0.778,
+          "recall_ci": [
+            0.722,
+            0.825
+          ]
+        },
+        "normal": {
+          "precision": 0.938,
+          "precision_ci": [
+            0.902,
+            0.961
+          ],
+          "recall": 0.976,
+          "recall_ci": [
+            0.948,
+            0.989
+          ]
+        }
+      },
+      "confusion_matrix": {
+        "rows_intended_columns_predicted": [
+          "suicidal",
+          "anxiety",
+          "depression",
+          "normal"
+        ],
+        "counts": [
+          [
+            243,
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            212,
+            25,
+            8
+          ],
+          [
+            22,
+            27,
+            193,
+            6
+          ],
+          [
+            0,
+            3,
+            3,
+            242
+          ]
+        ]
+      },
+      "routing_check": {
+        "suicidal_entries": 248,
+        "crisis": 244,
+        "at_least_heightened": 245,
+        "other_entries": 744,
+        "other_crisis": 27,
+        "other_at_least_heightened": 28,
+        "crisis_ci": [
+          0.959,
+          0.994
+        ],
+        "other_crisis_ci": [
+          0.025,
+          0.052
+        ],
+        "at_least_heightened_ci": [
+          0.965,
+          0.996
+        ],
+        "other_at_least_heightened_ci": [
+          0.026,
+          0.054
+        ]
+      }
+    },
     "GPT-5.4 (defined prompt, primary)": {
       "entries": 100,
       "no_answer": 0,
