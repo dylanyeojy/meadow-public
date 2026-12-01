@@ -1,0 +1,141 @@
+// Every call to the Meadow backend goes through this file. The app reads and
+// writes data only through the backend (CP-10), so this is the one place that
+// knows the backend's address and how to sign a request.
+//
+// The access token is read from the Supabase session on every request, never
+// kept in a variable: supabase-js refreshes it before its hourly expiry, so a
+// stored copy would start failing after an hour.
+import { supabase } from "@/lib/supabase";
+import type { CheckInDraft } from "@/contexts/check-in";
+import type {
+    CheckInDetail,
+    CheckInResponse,
+    CheckInSummary,
+} from "@/types/api";
+
+const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+
+if (!apiUrl) {
+    throw new Error("EXPO_PUBLIC_API_URL must be set in app/.env");
+}
+
+// A check-in waits on the classifier and the AI service, so it gets longer
+// than the quick reads.
+const READ_TIMEOUT_MS = 20_000;
+const PIPELINE_TIMEOUT_MS = 60_000;
+
+// A failed request. `status` is the HTTP status, or 0 when the backend could
+// not be reached at all (no connection, wrong address, or timed out), which is
+// when a screen shows the offline state.
+export class ApiError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.status = status;
+    }
+}
+
+export function isOffline(error: unknown): boolean {
+    return error instanceof ApiError && error.status === 0;
+}
+
+async function request<T>(
+    method: "GET" | "POST" | "PATCH" | "DELETE",
+    path: string,
+    body?: unknown,
+    timeoutMs = READ_TIMEOUT_MS,
+): Promise<T> {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) {
+        throw new ApiError(401, "Not signed in");
+    }
+
+    const headers: Record<string, string> = {
+        Authorization: `Bearer ${token}`,
+    };
+    if (body !== undefined) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    // fetch has no timeout of its own, so abort it after timeoutMs
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    let response: Response;
+    try {
+        response = await fetch(`${apiUrl}${path}`, {
+            method,
+            headers,
+            body: body === undefined ? undefined : JSON.stringify(body),
+            signal: controller.signal,
+        });
+    } catch {
+        throw new ApiError(0, `${method} ${path}: backend not reachable`);
+    } finally {
+        clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+        throw new ApiError(
+            response.status,
+            `${method} ${path} failed with ${response.status}`,
+        );
+    }
+    return (await response.json()) as T;
+}
+
+// POST /check-ins: save the entry and run the pipeline (REQ_F202 to REQ_F206).
+// The ratings are all set by the time the journal's Done is enabled.
+export function submitCheckIn(draft: CheckInDraft): Promise<CheckInResponse> {
+    return request<CheckInResponse>(
+        "POST",
+        "/check-ins",
+        {
+            mood: draft.mood,
+            sleep_quality: draft.sleep_quality,
+            anxiety: draft.anxiety,
+            social_connectedness: draft.social_connectedness,
+            journal_text: draft.journal_text,
+            template_used: draft.template_used,
+        },
+        PIPELINE_TIMEOUT_MS,
+    );
+}
+
+// POST /check-ins/{id}/retry: run the whole pipeline again for an entry with
+// no AI response (REQ_F312). 409 if it already has one.
+export function retryCheckIn(id: string): Promise<CheckInResponse> {
+    return request<CheckInResponse>(
+        "POST",
+        `/check-ins/${id}/retry`,
+        undefined,
+        PIPELINE_TIMEOUT_MS,
+    );
+}
+
+// GET /check-ins: the history, newest first. `from` and `to` are calendar
+// days as YYYY-MM-DD, both included; leave them out for everything.
+export function listCheckIns(
+    from?: string,
+    to?: string,
+): Promise<CheckInSummary[]> {
+    const params = new URLSearchParams();
+    if (from) {
+        params.set("from", from);
+    }
+    if (to) {
+        params.set("to", to);
+    }
+    const query = params.toString();
+    return request<CheckInSummary[]>(
+        "GET",
+        query ? `/check-ins?${query}` : "/check-ins",
+    );
+}
+
+// GET /check-ins/{id}: one past entry for day detail
+export function getCheckIn(id: string): Promise<CheckInDetail> {
+    return request<CheckInDetail>("GET", `/check-ins/${id}`);
+}
