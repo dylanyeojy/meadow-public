@@ -52,6 +52,12 @@ class ReminderConfig(BaseModel):
     days: list[int]  # seven entries, Sunday first; 1 means remind that day
 
 
+# What a profile row holds until the user sets reminders: the column's
+# default is an empty object, saved when onboarding's reminder step is skipped
+# (REQ_F107).
+REMINDERS_OFF = ReminderConfig(enabled=False, times=[], days=[0] * 7)
+
+
 class Profile(BaseModel):
     name: str
     university: str | None
@@ -205,7 +211,7 @@ def get_profile(user: CurrentUser = Depends(get_current_user)) -> Profile:
         university=row["university"],
         course=row["course"],
         year_of_study=row["year_of_study"],
-        reminder_config=row["reminder_config"],
+        reminder_config=row["reminder_config"] or REMINDERS_OFF,
         has_api_key=row["encrypted_api_key"] is not None,
     )
 
@@ -214,11 +220,27 @@ def get_profile(user: CurrentUser = Depends(get_current_user)) -> Profile:
 def patch_profile(
     body: ProfileUpdate, user: CurrentUser = Depends(get_current_user)
 ) -> Profile:
-    """Save onboarding step 2 and later edits (REQ_F106). Creates the row on the first save."""
+    """Save onboarding step 2 and later edits (REQ_F106, REQ_F107). Creates the row on the first save.
+
+    An update first, and an insert only if there was no row to update. An
+    upsert cannot do this: Postgres checks the NOT NULL columns of the row it
+    would insert before it finds the existing one, so a save of only the
+    reminders fails on the missing name. The first save must include a name
+    (422 otherwise), which onboarding's profile step always sends.
+    """
     changes = body.model_dump(exclude_unset=True)
 
     with user_db(user.token) as db:
-        db.table("profiles").upsert({**changes, "user_id": user.id}).execute()
+        if changes:
+            updated = (
+                db.table("profiles").update(changes).eq("user_id", user.id).execute()
+            )
+            if not updated.data:
+                if not changes.get("name"):
+                    raise HTTPException(
+                        status_code=422, detail="A new profile needs a name."
+                    )
+                db.table("profiles").insert({**changes, "user_id": user.id}).execute()
 
     return get_profile(user)
 
