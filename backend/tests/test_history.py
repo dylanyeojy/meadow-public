@@ -1,4 +1,4 @@
-"""Tests for GET /check-ins and GET /check-ins/{id} (F006, REQ_F002, REQ_F312, REQ_F403, REQ_F405).
+"""Tests for GET /check-ins, GET /check-ins/{id} and DELETE /check-ins/{id} (F006, REQ_F002, REQ_F312, REQ_F403, REQ_F405).
 
 The database is a fake that records the query and returns fixed rows, so these
 tests run without Supabase.
@@ -224,3 +224,29 @@ def test_req_f403_a_crisis_entry_always_carries_the_hotlines():
 def test_req_f405_a_crisis_entry_with_no_reply_is_the_static_layout_and_retryable():
     no_reply = stored_display("crisis", None).model_dump()
     assert no_reply == {"kind": "crisis", "body": None, "hotlines": HOTLINES, "retryable": True}
+
+
+# DELETE /check-ins/{id}
+
+
+def test_delete_removes_the_users_own_entry(monkeypatch, client):
+    fake = use_rows(monkeypatch, [ROW])  # the deleted row comes back
+
+    response = client.delete(f"/check-ins/{ENTRY_ID}")
+
+    assert response.status_code == 204
+    assert response.content == b""
+    assert fake.tokens == [USER.token]
+    assert ("delete", ()) in fake.calls
+    assert ("eq", ("id", ENTRY_ID)) in fake.calls
+    assert ("eq", ("user_id", USER.id)) in fake.calls
+
+
+def test_req_f002_deleting_a_missing_or_someone_elses_entry_is_404(monkeypatch, client):
+    use_rows(monkeypatch, [])  # RLS deletes nothing of another user's
+    assert client.delete(f"/check-ins/{ENTRY_ID}").status_code == 404
+
+
+def test_delete_id_must_be_a_uuid(monkeypatch, client):
+    use_rows(monkeypatch, [ROW])
+    assert client.delete("/check-ins/not-an-id").status_code == 422
