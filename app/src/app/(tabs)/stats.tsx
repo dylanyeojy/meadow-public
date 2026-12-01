@@ -9,7 +9,9 @@ import { InfoCard, InfoEyebrow, InfoText } from "@/components/info-card";
 import { MONTH_NAMES } from "@/lib/dates";
 import { isRaised } from "@/lib/dass21";
 import { meanPoint, Range, TrendPoint, trendFor } from "@/lib/history";
-import { checkInHistory } from "@/mocks/history";
+import { LoadingCards } from "@/components/loading-blocks";
+import { OfflineMessage } from "@/components/offline-message";
+import { useCheckInHistory } from "@/lib/use-check-in-history";
 import { dassHistory } from "@/mocks/dass21";
 import type { DassSubscale, DassSummary } from "@/types/api";
 import { colors, type } from "@/theme";
@@ -91,7 +93,8 @@ export default function StatsScreen() {
     const [showAllDass, setShowAllDass] = useState(false);
     const [showInfo, setShowInfo] = useState(false);
 
-    const { daily, points } = trendFor(checkInHistory, range);
+    const { entries, failed, reload } = useCheckInHistory();
+    const { daily, points } = trendFor(entries ?? [], range);
     const averages = daily.length > 0 ? meanPoint(daily) : null;
     const dassRows = showAllDass
         ? dassHistory
@@ -140,7 +143,15 @@ export default function StatsScreen() {
                     })}
                 </View>
 
-                {daily.length < 2 || averages === null ? (
+                {/* Loading and offline from decision 29, in place of the
+                    chart and averages; the DASS-21 history below is separate */}
+                {entries === null && !failed ? (
+                    <View style={styles.loading}>
+                        <LoadingCards count={2} tall />
+                    </View>
+                ) : entries === null ? (
+                    <OfflineMessage onRetry={reload} />
+                ) : daily.length < 2 || averages === null ? (
                     // Empty state from 10: averages are hidden, never zeroed
                     <View style={styles.card}>
                         <Text style={styles.cardTitle}>
@@ -353,6 +364,9 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         borderRadius: 20,
         padding: 18,
+        marginTop: 16,
+    },
+    loading: {
         marginTop: 16,
     },
     cardTitle: {

@@ -7,7 +7,8 @@ import { PressableScale } from "@/components/pressable-scale";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 import { colors, moodScale, type } from "@/theme";
 import { MONTH_NAMES } from "@/lib/dates";
-import { checkInHistory } from "@/mocks/history";
+import { OfflineMessage } from "@/components/offline-message";
+import { useCheckInHistory } from "@/lib/use-check-in-history";
 import type { CheckInSummary } from "@/types/api";
 
 // The check-in that stands for each day of one month. Where a day has more
@@ -35,6 +36,7 @@ function latestByDay(
 // Screen 18
 export default function CalendarScreen() {
     const now = new Date();
+    const { entries, failed, reload } = useCheckInHistory();
     const [shown, setShown] = useState({
         year: now.getFullYear(),
         month: now.getMonth(),
@@ -48,7 +50,9 @@ export default function CalendarScreen() {
         });
     }
 
-    const latest = latestByDay(checkInHistory, shown.year, shown.month);
+    // While the history loads, the grid shows with no colours and the
+    // empty-month line stays hidden, so it never says "no check-ins" early
+    const latest = latestByDay(entries ?? [], shown.year, shown.month);
 
     // Each day's mood rating, from the user's own ratings only, never the
     // classifier
@@ -56,7 +60,7 @@ export default function CalendarScreen() {
     for (const day in latest) {
         moods[day] = latest[day].mood;
     }
-    const hasEntries = Object.keys(moods).length > 0;
+    const isEmptyMonth = entries !== null && Object.keys(moods).length === 0;
     const monthName = MONTH_NAMES[shown.month];
 
     return (
@@ -64,79 +68,95 @@ export default function CalendarScreen() {
             <ScrollView contentContainerStyle={styles.content}>
                 <Text style={styles.title}>Calendar</Text>
 
-                <View style={styles.monthRow}>
-                    <PressableScale
-                        style={styles.arrow}
-                        onPress={() => changeMonth(-1)}
-                        accessibilityRole="button"
-                        accessibilityLabel="Previous month"
-                    >
-                        <View style={styles.arrowCircle}>
-                            <ChevronLeftIcon color={colors.sageDeep} />
+                {/* Offline from decision 29, in place of the month */}
+                {entries === null && failed ? (
+                    <View style={styles.offline}>
+                        <OfflineMessage onRetry={reload} />
+                    </View>
+                ) : (
+                    <>
+                        <View style={styles.monthRow}>
+                            <PressableScale
+                                style={styles.arrow}
+                                onPress={() => changeMonth(-1)}
+                                accessibilityRole="button"
+                                accessibilityLabel="Previous month"
+                            >
+                                <View style={styles.arrowCircle}>
+                                    <ChevronLeftIcon color={colors.sageDeep} />
+                                </View>
+                            </PressableScale>
+                            <Text style={styles.monthLabel}>
+                                {monthName} {shown.year}
+                            </Text>
+                            <PressableScale
+                                style={styles.arrow}
+                                onPress={() => changeMonth(1)}
+                                accessibilityRole="button"
+                                accessibilityLabel="Next month"
+                            >
+                                <View style={styles.arrowCircle}>
+                                    <ChevronRightIcon color={colors.sageDeep} />
+                                </View>
+                            </PressableScale>
                         </View>
-                    </PressableScale>
-                    <Text style={styles.monthLabel}>
-                        {monthName} {shown.year}
-                    </Text>
-                    <PressableScale
-                        style={styles.arrow}
-                        onPress={() => changeMonth(1)}
-                        accessibilityRole="button"
-                        accessibilityLabel="Next month"
-                    >
-                        <View style={styles.arrowCircle}>
-                            <ChevronRightIcon color={colors.sageDeep} />
+
+                        <View style={styles.grid}>
+                            <MonthGrid
+                                year={shown.year}
+                                month={shown.month}
+                                moods={moods}
+                                onDayPress={(day) =>
+                                    router.push({
+                                        pathname: "/day/[id]",
+                                        params: { id: latest[day].id },
+                                    })
+                                }
+                            />
                         </View>
-                    </PressableScale>
-                </View>
 
-                <View style={styles.grid}>
-                    <MonthGrid
-                        year={shown.year}
-                        month={shown.month}
-                        moods={moods}
-                        onDayPress={(day) =>
-                            router.push({
-                                pathname: "/day/[id]",
-                                params: { id: latest[day].id },
-                            })
-                        }
-                    />
-                </View>
-
-                {/* Empty state from 10: the grid already shows every past
+                        {/* Empty state from 10: the grid already shows every past
                     day as no entry, so one line is all it needs. */}
-                {!hasEntries && (
-                    <Text style={styles.empty}>
-                        No check-ins in {monthName} yet.
-                    </Text>
-                )}
+                        {isEmptyMonth && (
+                            <Text style={styles.empty}>
+                                No check-ins in {monthName} yet.
+                            </Text>
+                        )}
 
-                <View style={styles.legend}>
-                    <Text style={styles.legendTitle}>
-                        Coloured by your mood that day
-                    </Text>
-                    <View style={styles.legendRow}>
-                        <View style={styles.swatches}>
-                            {moodScale.map((fill) => (
+                        <View style={styles.legend}>
+                            <Text style={styles.legendTitle}>
+                                Coloured by your mood that day
+                            </Text>
+                            <View style={styles.legendRow}>
+                                <View style={styles.swatches}>
+                                    {moodScale.map((fill) => (
+                                        <View
+                                            key={fill}
+                                            style={[
+                                                styles.swatch,
+                                                { backgroundColor: fill },
+                                            ]}
+                                        />
+                                    ))}
+                                </View>
+                                <Text style={styles.legendLabel}>
+                                    low → bright
+                                </Text>
+                            </View>
+                            <View style={[styles.legendRow, styles.noEntryRow]}>
                                 <View
-                                    key={fill}
                                     style={[
                                         styles.swatch,
-                                        { backgroundColor: fill },
+                                        styles.noEntrySwatch,
                                     ]}
                                 />
-                            ))}
+                                <Text style={styles.legendLabel}>
+                                    no entry, that's okay
+                                </Text>
+                            </View>
                         </View>
-                        <Text style={styles.legendLabel}>low → bright</Text>
-                    </View>
-                    <View style={[styles.legendRow, styles.noEntryRow]}>
-                        <View style={[styles.swatch, styles.noEntrySwatch]} />
-                        <Text style={styles.legendLabel}>
-                            no entry, that's okay
-                        </Text>
-                    </View>
-                </View>
+                    </>
+                )}
             </ScrollView>
         </SafeAreaView>
     );
@@ -148,9 +168,13 @@ const styles = StyleSheet.create({
         backgroundColor: colors.sand,
     },
     content: {
+        flexGrow: 1,
         paddingHorizontal: 22,
         paddingTop: 8,
         paddingBottom: 20,
+    },
+    offline: {
+        flex: 1,
     },
     title: {
         ...type.title1,

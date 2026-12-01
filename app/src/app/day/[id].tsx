@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+    LayoutChangeEvent,
     NativeScrollEvent,
     NativeSyntheticEvent,
     ScrollView,
@@ -15,11 +16,10 @@ import { ConfirmCard } from "@/components/confirm-card";
 import { PulsingDots } from "@/components/breathing";
 import { InfoIcon, RefreshIcon, TrashIcon } from "@/components/icons";
 import { formatDayTitle, formatTime } from "@/lib/dates";
-import {
-    fakeDeleteCheckIn,
-    fakeGetCheckIn,
-    fakeRetryCheckIn,
-} from "@/mocks/history";
+import { LoadingCards } from "@/components/loading-blocks";
+import { OfflineMessage } from "@/components/offline-message";
+import { ApiError, deleteCheckIn, getCheckIn, retryCheckIn } from "@/lib/api";
+import { setPendingResponse } from "@/lib/pending-response";
 import type { CheckInDetail } from "@/types/api";
 import { colors, type } from "@/theme";
 
@@ -97,6 +97,18 @@ function JournalCard({
 function ResponsePager({ journal, body }: { journal: string; body: string }) {
     const [pageWidth, setPageWidth] = useState(0);
     const [page, setPage] = useState(0);
+    // Each card's own height. The swipe area takes the height of the card
+    // being shown, so the dots sit right under it, not under the taller card.
+    const [heights, setHeights] = useState([0, 0]);
+
+    function measure(index: number) {
+        return (event: LayoutChangeEvent) => {
+            const height = event.nativeEvent.layout.height;
+            setHeights((current) =>
+                index === 0 ? [height, current[1]] : [current[0], height],
+            );
+        };
+    }
 
     function onScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
         const x = event.nativeEvent.contentOffset.x;
@@ -116,12 +128,16 @@ function ResponsePager({ journal, body }: { journal: string; body: string }) {
                     decelerationRate="fast"
                     onScroll={onScroll}
                     scrollEventThrottle={16}
+                    style={heights[page] > 0 && { height: heights[page] }}
                     contentContainerStyle={styles.pages}
                 >
-                    <View style={{ width: pageWidth }}>
+                    <View style={{ width: pageWidth }} onLayout={measure(0)}>
                         <JournalCard text={journal} swipeHint />
                     </View>
-                    <View style={[styles.responseCard, { width: pageWidth }]}>
+                    <View
+                        style={[styles.responseCard, { width: pageWidth }]}
+                        onLayout={measure(1)}
+                    >
                         <Text style={styles.responseTitle}>
                             What Meadow said back
                         </Text>
@@ -154,9 +170,12 @@ function RetryCard({ id }: { id: string }) {
     async function generate() {
         setRetry("running");
         try {
-            await fakeRetryCheckIn(id);
-            // Week 8: the result opens on the response screens (10 to 16),
-            // exactly as a live check-in does.
+            // The result opens on the response screens (10 to 16), exactly as
+            // a live check-in does, crisis included
+            const result = await retryCheckIn(id);
+            setPendingResponse(result);
+            router.push("/check-in/response");
+            setRetry("idle");
         } catch {
             setRetry("failed");
         }
@@ -204,13 +223,36 @@ function RetryCard({ id }: { id: string }) {
 // editing is not.
 export default function DayDetailScreen() {
     const { id } = useLocalSearchParams<{ id: string }>();
-    const entry = fakeGetCheckIn(id);
+    const [entry, setEntry] = useState<CheckInDetail | null>(null);
+    const [failed, setFailed] = useState(false);
     const [confirmingDelete, setConfirmingDelete] = useState(false);
 
+    async function load() {
+        setFailed(false);
+        try {
+            setEntry(await getCheckIn(id));
+        } catch (error) {
+            // Deleted since the calendar loaded: nothing to show here
+            if (error instanceof ApiError && error.status === 404) {
+                router.back();
+                return;
+            }
+            setFailed(true);
+        }
+    }
+
+    useEffect(() => {
+        load();
+    }, [id]);
+
+    // If the delete fails, the confirm card stays open, so the user can try
+    // again or cancel; nothing pretends the entry is gone.
     async function deleteEntry() {
-        await fakeDeleteCheckIn(id);
-        setConfirmingDelete(false);
-        router.back();
+        try {
+            await deleteCheckIn(id);
+            setConfirmingDelete(false);
+            router.back();
+        } catch {}
     }
 
     const date = entry ? new Date(entry.created_at) : null;
@@ -237,6 +279,18 @@ export default function DayDetailScreen() {
                         </PressableScale>
                     )}
                 </View>
+
+                {/* Loading and offline from decision 29: the back link stays */}
+                {entry === null && !failed && (
+                    <View style={styles.loading}>
+                        <LoadingCards count={2} tall />
+                    </View>
+                )}
+                {entry === null && failed && (
+                    <View style={styles.offline}>
+                        <OfflineMessage onRetry={load} />
+                    </View>
+                )}
 
                 {entry && date && (
                     <>
@@ -289,9 +343,16 @@ const styles = StyleSheet.create({
         backgroundColor: colors.sand,
     },
     content: {
+        flexGrow: 1,
         paddingHorizontal: 22,
         paddingTop: 4,
         paddingBottom: 24,
+    },
+    loading: {
+        marginTop: 18,
+    },
+    offline: {
+        flex: 1,
     },
     header: {
         flexDirection: "row",
