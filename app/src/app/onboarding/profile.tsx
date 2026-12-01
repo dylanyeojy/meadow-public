@@ -5,7 +5,8 @@ import {
     ScrollView,
     KeyboardAvoidingView,
 } from "react-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { type, colors, screenBottomPadding } from "@/theme";
 import { router } from "expo-router";
@@ -21,6 +22,21 @@ export default function OnboardingProfileScreen() {
     const [university, setUniversity] = useState("");
     const [course, setCourse] = useState("");
     const [year, setYear] = useState<string | null>(null);
+
+    // Start with the name typed on register, which sign-up saved in the
+    // account, so it is not typed twice. Still editable here. Skipped if the
+    // user has already started typing, or there is no session.
+    useEffect(() => {
+        async function prefillName() {
+            const { data } = await supabase.auth.getSession();
+            const saved = data.session?.user.user_metadata?.name;
+            if (typeof saved === "string") {
+                setName((current) => (current === "" ? saved : current));
+            }
+        }
+
+        prefillName();
+    }, []);
 
     const canContinue =
         name.trim() !== "" &&
