@@ -187,7 +187,9 @@ def plan_memory_update(
         category = item.get("category")
         if not isinstance(text, str) or not text.strip() or category not in CATEGORIES:
             continue
-        expires_on = parse_date(item.get("expires_on")) if category == "temporary" else None
+        expires_on = (
+            parse_date(item.get("expires_on")) if category == "temporary" else None
+        )
         if expires_on is not None and expires_on < today:
             continue
         inserts.append(
@@ -255,7 +257,9 @@ def update_memory(
             return
 
         moment = clock.now()
-        plan = plan_memory_update(active_facts, result, clock.malaysia_date(moment), moment)
+        plan = plan_memory_update(
+            active_facts, result, clock.malaysia_date(moment), moment
+        )
 
         with user_db(user.token) as db:
             if plan.archive_ids:
