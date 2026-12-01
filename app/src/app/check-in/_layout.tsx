@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CheckInDraft, CheckInContext } from "@/contexts/check-in";
 import { Stack } from "expo-router";
 import { CheckInResponse } from "@/types/api";
+import { takePendingResponse } from "@/lib/pending-response";
 
 export default function CheckInLayout() {
     const [draft, setDraft] = useState<CheckInDraft>({
@@ -13,7 +14,10 @@ export default function CheckInLayout() {
         template_used: null,
     });
 
-    const [response, setResponse] = useState<CheckInResponse | null>(null);
+    // A retry from day detail arrives with its result already in hand
+    const [response, setResponse] = useState<CheckInResponse | null>(
+        takePendingResponse,
+    );
 
     function update(changes: Partial<CheckInDraft>) {
         setDraft({ ...draft, ...changes });

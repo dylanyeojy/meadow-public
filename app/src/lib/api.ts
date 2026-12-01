@@ -83,6 +83,10 @@ async function request<T>(
             `${method} ${path} failed with ${response.status}`,
         );
     }
+    // 204 No Content, as from a delete, has no body to read
+    if (response.status === 204) {
+        return undefined as T;
+    }
     return (await response.json()) as T;
 }
 
@@ -138,4 +142,9 @@ export function listCheckIns(
 // GET /check-ins/{id}: one past entry for day detail
 export function getCheckIn(id: string): Promise<CheckInDetail> {
     return request<CheckInDetail>("GET", `/check-ins/${id}`);
+}
+
+// DELETE /check-ins/{id}: remove one entry for good
+export function deleteCheckIn(id: string): Promise<void> {
+    return request<void>("DELETE", `/check-ins/${id}`);
 }

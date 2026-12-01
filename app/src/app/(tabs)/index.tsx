@@ -8,7 +8,7 @@ import { PressableScale } from "@/components/pressable-scale";
 import { ChevronRightIcon, PlusIcon } from "@/components/icons";
 import { formatDayTitle } from "@/lib/dates";
 import { dailyEntries } from "@/lib/history";
-import { checkInHistory } from "@/mocks/history";
+import { useCheckInHistory } from "@/lib/use-check-in-history";
 import { mockProfile, mockQuotes } from "@/mocks/profile";
 import { checkInPlusFill, colors, type } from "@/theme";
 
@@ -42,7 +42,8 @@ function quoteOfTheDay(date: Date, quotes: string[]): string {
 // Screen 17
 export default function HomeScreen() {
     const now = new Date();
-    const days = dailyEntries(checkInHistory, 14);
+    const { entries, failed } = useCheckInHistory();
+    const days = dailyEntries(entries ?? [], 14);
 
     return (
         <SafeAreaView edges={["top"]} style={styles.screen}>
@@ -119,13 +120,23 @@ export default function HomeScreen() {
                     </View>
                     {/* With no check-ins the chart stays, empty, rather
                             than a placeholder (Dylan, 12 November 2026) */}
-                    {days.length === 0 && (
+                    {/* Until the history arrives the chart stays empty and
+                        no caption claims there is nothing yet. If it cannot
+                        load, one line says so (decision 29); the rest of
+                        Home still works. */}
+                    {entries === null && failed && (
+                        <Text style={styles.caption}>
+                            Your trends can't load right now. Check your
+                            connection.
+                        </Text>
+                    )}
+                    {entries !== null && days.length === 0 && (
                         <Text style={styles.caption}>
                             Your trends start here. The lines appear once you
                             have two check-ins.
                         </Text>
                     )}
-                    {days.length === 1 && (
+                    {entries !== null && days.length === 1 && (
                         <Text style={styles.caption}>
                             One day in. The lines appear once you have two.
                         </Text>
