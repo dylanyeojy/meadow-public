@@ -141,6 +141,10 @@ export default function HomeScreen() {
                         <Link href="/onboarding/welcome">Welcome</Link>
                         <Link href="/onboarding/reminders">Reminders</Link>
                         <Link href="/dev-states">Loading and offline</Link>
+                        <Link href="/check-in/processing?preview=1">
+                            Processing
+                        </Link>
+
                         {/* Brings back a closed key prompt; reopen Home to see it */}
                         <Text
                             onPress={() =>
