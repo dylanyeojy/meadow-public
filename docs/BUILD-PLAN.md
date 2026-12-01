@@ -114,6 +114,7 @@ The classifier work from the RQ1 chat. Moved from 15 November to the break week 
 - ~~Reminder notifications~~ *Cut 26 November (CP-60). The settings still save; for the demo, label or hide them*
 - [ ] Hide the Google sign-in button on login and register (CP-60)
 - [ ] App tests with Jest; the README test map with every requirement id
+- [ ] Cloud server (CP-62): IP ServerOne C2 running the backend and the classifier, `https` on a fixed domain, classifier private. Before the APK, so it is built with the permanent URL
 - [ ] APK through EAS Build, installed and checked on the phone (the release checklist in `CLAUDE.md`)
 - [ ] Transparent Android autofill highlight (`autofilledHighlight` in the app theme, by a small config plugin). Only visible in the APK, not Expo Go (Dylan, 22 November)
 - [ ] Poster first: the diagram simplified to four boxes, the description (at most 200 words) and the 1.3 objectives (CP-56), sent to Dr Tan by about **Thu 3 December**
@@ -152,7 +153,8 @@ The report follows the SCAI template: [report-structure.md](report-structure.md)
 
 | Risk | Plan |
 | --- | --- |
-| The backend and classifier run on the laptop and the phone reaches them over the LAN. Jeffrey Cheah Hall Wi-Fi may block device-to-device traffic | Bring a fallback network: a phone or laptop hotspot, or an `https` tunnel. Test it in the dry run |
+| The phone cannot reach the backend. Jeffrey Cheah Hall Wi-Fi may block device-to-device traffic | The backend and classifier run on the cloud server (CP-62), so the APK needs only internet, on Wi-Fi or mobile data. Fallback: the laptop setup on a phone hotspot, with Expo Go. Test both in the dry run |
+| The cloud server is down or its credit runs out | Check it the day before. The RM600 credit covers C2 for its whole six-month validity, past 7 January |
 | Examiners cannot see the phone screen | Mirror the phone onto the laptop (scrcpy is installed) |
 | No API key or the LLM provider fails on the day | The static crisis layout and fallbacks are part of the demo anyway; keep a stored key with credit |
 
