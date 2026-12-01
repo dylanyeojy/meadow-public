@@ -237,6 +237,20 @@ def create_check_in(
         )
 
     row = response.data[0]
+    return run_pipeline(row, body, background_tasks, user)
+
+
+def run_pipeline(
+    row: dict,
+    body: CheckInCreate,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser,
+) -> CheckInResult:
+    """Classify, route, write the AI response and schedule the memory update, for an entry already saved.
+
+    Shared by POST /check-ins and the retry, so a retry is exactly a live check-in
+    from the top, never a patch on a partial result (REQ_F312).
+    """
     probabilities = classify(body.journal_text)
 
     if probabilities is None:
@@ -256,19 +270,14 @@ def create_check_in(
     )
 
     with user_db(user.token) as db:
-        response = (
-            db.table("check_ins")
-            .update(
-                {
-                    "classification_label": decision.top_label,
-                    "class_probabilities": probabilities,
-                    "distress_score": decision.distress_score,
-                    "route": decision.path,
-                }
-            )
-            .eq("id", row["id"])
-            .execute()
-        )
+        db.table("check_ins").update(
+            {
+                "classification_label": decision.top_label,
+                "class_probabilities": probabilities,
+                "distress_score": decision.distress_score,
+                "route": decision.path,
+            }
+        ).eq("id", row["id"]).execute()
 
     # The AI response, shaped by the route (REQ_F307). The model never chooses the path.
     api_key = get_api_key(user)
@@ -433,3 +442,47 @@ def get_check_in(
         journal_text=row["journal_text"],
         display=stored_display(row["route"], row["llm_response"]),
     )
+
+
+@app.post("/check-ins/{check_in_id}/retry")
+def retry_check_in(
+    check_in_id: UUID,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser = Depends(get_current_user),
+) -> CheckInResult:
+    """Run the full pipeline again for a saved entry with no AI response (REQ_F312).
+
+    The stored ratings and journal go through classify, route and generate exactly
+    as on the day, so the route is decided fresh and can come back as crisis. The
+    memory update is scheduled as on a live check-in. 404 if the entry is missing
+    or someone else's, 409 if it already has a response: responses are never
+    regenerated.
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("check_ins")
+            .select(
+                "id, created_at, mood, sleep_quality, anxiety, social_connectedness, "
+                "journal_text, template_used, llm_response"
+            )
+            .eq("id", str(check_in_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Check-in not found.")
+
+    row = response.data[0]
+    if row["llm_response"] is not None:
+        raise HTTPException(status_code=409, detail="This entry already has an AI response.")
+
+    entry = CheckInCreate(
+        mood=row["mood"],
+        sleep_quality=row["sleep_quality"],
+        anxiety=row["anxiety"],
+        social_connectedness=row["social_connectedness"],
+        journal_text=row["journal_text"],
+        template_used=row["template_used"],
+    )
+    return run_pipeline(row, entry, background_tasks, user)
