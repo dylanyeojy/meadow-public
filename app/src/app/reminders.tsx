@@ -13,29 +13,24 @@ import { BackLink } from "@/components/back-link";
 import { PressableScale } from "@/components/pressable-scale";
 import { PencilIcon, PlusIcon, TrashIcon } from "@/components/icons";
 import {
+    fromConfig,
     ReminderSettings,
     Reminders,
     rowExit,
     rowSlide,
+    toConfig,
 } from "@/components/reminder-settings";
+import { useProfile, useSession } from "@/contexts/session";
+import { updateProfile } from "@/lib/api";
 import { useBackToClose } from "@/lib/use-back-to-close";
 import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
-import { customQuotes, mockProfile } from "@/mocks/profile";
+import { customQuotes } from "@/mocks/profile";
 import { colors, type } from "@/theme";
 
 type Quote = { id: string; text: string };
 
 // The id a quote has while it is being added, before it is saved
 const NEW_QUOTE = "new";
-
-// reminder_config stores days as 1 and 0, Sunday first
-function fromConfig(config: typeof mockProfile.reminder_config): Reminders {
-    return {
-        remindersOn: config.enabled,
-        days: config.days.map((day) => day === 1),
-        times: config.times,
-    };
-}
 
 // One quote card. Editing is inline: the card takes an ochre border, the
 // text becomes an input, and Cancel and Save appear beneath.
@@ -135,12 +130,24 @@ function QuoteCard({
 }
 
 // Screen 23. Every change saves straight away, as on Profile: PATCH
-// /profile for the reminders and the /quotes endpoints for quotes, once the
-// backend exists.
+// /profile for the reminders (REQ_F107), and the /quotes endpoints for
+// quotes once they exist. No notification is sent (CP-60).
 export default function RemindersScreen() {
+    const { setProfile } = useSession();
+    const profile = useProfile();
     const [reminders, setReminders] = useState(
-        fromConfig(mockProfile.reminder_config),
+        fromConfig(profile.reminder_config),
     );
+
+    // Shown at once, then saved. If the save fails the change is undone, so
+    // the screen never shows a setting that is not stored.
+    function changeReminders(next: Reminders) {
+        const before = reminders;
+        setReminders(next);
+        updateProfile({ reminder_config: toConfig(next) })
+            .then(setProfile)
+            .catch(() => setReminders(before));
+    }
     const [quotes, setQuotes] = useState<Quote[]>(customQuotes);
     const [editingId, setEditingId] = useState<string | null>(null);
     const keyboard = useCentreOnKeyboard();
@@ -202,7 +209,7 @@ export default function RemindersScreen() {
                     <View style={styles.settings}>
                         <ReminderSettings
                             value={reminders}
-                            onChange={setReminders}
+                            onChange={changeReminders}
                         />
                     </View>
 

@@ -2,7 +2,8 @@ import { View, StyleSheet, Text, ScrollView } from "react-native";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { type, colors, screenBottomPadding } from "@/theme";
-import { leaveTo } from "@/lib/leave-to";
+import { updateProfile } from "@/lib/api";
+import { useSession } from "@/contexts/session";
 import { PrimaryButton } from "@/components/primary-button";
 import { ProgressBar } from "@/components/progress-bar";
 import { PressableScale } from "@/components/pressable-scale";
@@ -10,7 +11,9 @@ import {
     NONE,
     ReminderSettings,
     Reminders,
+    toConfig,
 } from "@/components/reminder-settings";
+import { OfflineMessage } from "@/components/offline-message";
 
 export default function OnboardingRemindersScreen() {
     const [reminders, setReminders] = useState<Reminders>({
@@ -19,7 +22,36 @@ export default function OnboardingRemindersScreen() {
         times: [],
     });
 
+    const { setProfile, finishOnboarding } = useSession();
+    const [saving, setSaving] = useState(false);
+    const [failed, setFailed] = useState(false);
+
     const canFinish = reminders.remindersOn && reminders.times.length > 0;
+
+    // Saves the reminder settings, then leaves setup (REQ_F107). The gate
+    // removes the onboarding screens, so back from Home cannot reopen them.
+    async function finish() {
+        setSaving(true);
+        try {
+            setProfile(
+                await updateProfile({ reminder_config: toConfig(reminders) }),
+            );
+            setFailed(false);
+            finishOnboarding();
+        } catch {
+            setFailed(true);
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    if (failed) {
+        return (
+            <SafeAreaView style={styles.screen}>
+                <OfflineMessage onRetry={finish} />
+            </SafeAreaView>
+        );
+    }
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -41,9 +73,9 @@ export default function OnboardingRemindersScreen() {
             </ScrollView>
             <PrimaryButton
                 label="Finish setup"
-                onPress={() => leaveTo("/")}
+                onPress={finish}
                 style={{ marginTop: 20 }}
-                disabled={!canFinish}
+                disabled={!canFinish || saving}
             />
             <PressableScale
                 hitSlop={{
@@ -53,7 +85,9 @@ export default function OnboardingRemindersScreen() {
                     right: 8,
                 }}
                 style={styles.skipButton}
-                onPress={() => leaveTo("/")}
+                // Skipping saves nothing: the profile already reads as
+                // reminders off (REQ_F107)
+                onPress={finishOnboarding}
             >
                 <Text style={styles.skipText}>Skip for now</Text>
             </PressableScale>

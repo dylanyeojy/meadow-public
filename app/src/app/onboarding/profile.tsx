@@ -14,6 +14,9 @@ import { PrimaryButton } from "@/components/primary-button";
 import { ProgressBar } from "@/components/progress-bar";
 import { PressableScale } from "@/components/pressable-scale";
 import { InputField } from "@/components/input-field";
+import { OfflineMessage } from "@/components/offline-message";
+import { useSession } from "@/contexts/session";
+import { updateProfile } from "@/lib/api";
 
 const years = ["1", "2", "3", "4+"];
 
@@ -38,11 +41,46 @@ export default function OnboardingProfileScreen() {
         prefillName();
     }, []);
 
+    const { setProfile } = useSession();
+    const [saving, setSaving] = useState(false);
+    const [failed, setFailed] = useState(false);
+
     const canContinue =
         name.trim() !== "" &&
         university.trim() !== "" &&
         course.trim() !== "" &&
         year !== null;
+
+    // The first save creates the profile row (REQ_F106). From here on the
+    // account counts as set up, so if the app is closed during the reminder
+    // step it opens on Home next time.
+    async function save() {
+        setSaving(true);
+        try {
+            const saved = await updateProfile({
+                name: name.trim(),
+                university: university.trim(),
+                course: course.trim(),
+                year_of_study: year,
+            });
+            setProfile(saved);
+            setFailed(false);
+            router.push("/onboarding/reminders");
+        } catch {
+            setFailed(true);
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    // What was typed is kept while this shows, and Try again sends it again
+    if (failed) {
+        return (
+            <SafeAreaView style={styles.screen}>
+                <OfflineMessage onRetry={save} />
+            </SafeAreaView>
+        );
+    }
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -110,9 +148,9 @@ export default function OnboardingProfileScreen() {
             </KeyboardAvoidingView>
             <PrimaryButton
                 label="Continue"
-                onPress={() => router.push("/onboarding/reminders")}
+                onPress={save}
                 style={{ marginTop: 20 }}
-                disabled={!canContinue}
+                disabled={!canContinue || saving}
             />
         </SafeAreaView>
     );
