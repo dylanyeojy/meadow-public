@@ -10,8 +10,15 @@ import { colors, type } from "@/theme";
 // above the button, and "Try again" at the bottom. The link goes to the
 // crisis directory, which is bundled in the app, so the hotlines stay
 // reachable without a connection. Shown in place of a screen's content
-// when a request to the backend fails.
-export function OfflineMessage({ onRetry }: { onRetry: () => void }) {
+// when a request to the backend fails. With `onHome`, a "Back to home" link
+// sits under the button, as on the response screens.
+export function OfflineMessage({
+    onRetry,
+    onHome,
+}: {
+    onRetry: () => void;
+    onHome?: () => void;
+}) {
     return (
         <View style={styles.container}>
             <View style={styles.middle}>
@@ -35,11 +42,18 @@ export function OfflineMessage({ onRetry }: { onRetry: () => void }) {
                     <ChevronRightIcon color={colors.sage} />
                 </PressableScale>
             </View>
-            <PrimaryButton
-                label="Try again"
-                onPress={onRetry}
-                style={styles.button}
-            />
+            <View style={styles.actions}>
+                <PrimaryButton label="Try again" onPress={onRetry} />
+                {onHome && (
+                    <PressableScale
+                        style={styles.secondary}
+                        onPress={onHome}
+                        accessibilityRole="button"
+                    >
+                        <Text style={styles.secondaryLabel}>Back to home</Text>
+                    </PressableScale>
+                )}
+            </View>
         </View>
     );
 }
@@ -97,7 +111,22 @@ const styles = StyleSheet.create({
         includeFontPadding: false,
         color: colors.sage,
     },
-    button: {
+    // The button column and secondary link, copied from the response screen
+    actions: {
+        gap: 10,
         marginTop: 16,
+    },
+    secondary: {
+        minHeight: 44,
+        borderRadius: 16,
+        padding: 14,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    secondaryLabel: {
+        ...type.headline,
+        fontSize: 16,
+        fontWeight: "600",
+        color: colors.muted,
     },
 });

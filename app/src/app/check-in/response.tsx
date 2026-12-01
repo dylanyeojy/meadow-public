@@ -159,6 +159,18 @@ export default function ResponseScreen() {
         router.dismissTo("/");
     }
 
+    // Screen 12's "Try again": the whole pipeline again for this saved entry
+    // (REQ_F312), with the breathing screen while it runs
+    function tryAgain() {
+        if (response === null) {
+            return;
+        }
+        router.replace({
+            pathname: "/check-in/processing",
+            params: { retry: response.check_in_id },
+        });
+    }
+
     useEffect(() => {
         const subscription = BackHandler.addEventListener(
             "hardwareBackPress",
@@ -283,7 +295,6 @@ export default function ResponseScreen() {
                 )}
             </ScrollView>
             <View style={styles.actions}>
-                {/* Try again is wired up when the retry call exists (week 8). */}
                 <PrimaryButton
                     label={look.primaryLabel}
                     style={{ backgroundColor: look.primaryColor }}
@@ -292,8 +303,8 @@ export default function ResponseScreen() {
                             ? () => router.push("/crisis-resources")
                             : variant === "no_key"
                               ? () => router.push("/profile")
-                              : look.hasBackToHome
-                                ? () => {}
+                              : variant === "unavailable"
+                                ? tryAgain
                                 : goHome
                     }
                 />
