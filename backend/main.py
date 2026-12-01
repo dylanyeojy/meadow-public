@@ -1,7 +1,8 @@
 import logging
 from typing import Literal
-from datetime import datetime
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
+from datetime import date, datetime, time, timedelta
+from uuid import UUID
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from auth import CurrentUser, get_current_user
@@ -13,7 +14,7 @@ from llm_client import generate
 from prompts import system_prompt, user_message
 from memory import load_memory_block
 from memory_update import update_memory
-from clock import malaysia_date
+from clock import MALAYSIA, malaysia_date
 
 MIN_JOURNAL_WORDS = 10
 app = FastAPI(title="Meadow backend")
@@ -106,6 +107,70 @@ class CheckInResult(BaseModel):
     created_at: datetime
     outcome: Literal["complete", "no_response"]
     display: Display
+
+
+class CheckInSummary(BaseModel):
+    """One entry in the history list. Raw ratings only, as the user entered them."""
+
+    id: str
+    created_at: datetime
+    mood: int
+    sleep_quality: int
+    anxiety: int
+    social_connectedness: int
+    has_response: bool
+
+
+class CheckInDetail(BaseModel):
+    """One past entry for day detail. No label, probabilities, score or route."""
+
+    id: str
+    created_at: datetime
+    mood: int
+    sleep_quality: int
+    anxiety: int
+    social_connectedness: int
+    journal_text: str
+    display: Display
+
+
+# What the history endpoints read. The route is read only to choose the
+# layout in stored_display, and is never sent to the app.
+SUMMARY_COLUMNS = "id, created_at, mood, sleep_quality, anxiety, social_connectedness, llm_response"
+DETAIL_COLUMNS = f"{SUMMARY_COLUMNS}, journal_text, route"
+
+
+def stored_display(route: str | None, llm_response: str | None) -> Display:
+    """The layout for a saved entry, so it reopens the way it looked on the day. Pure.
+
+    A crisis entry always carries the hotlines, with or without a reply (REQ_F403,
+    REQ_F405). With no reply, retryable is true, which puts "Generate AI response"
+    on day detail (REQ_F312). A missing key is not stored, so a keyless standard
+    entry reads as generation_failed; screen 19b's copy names no cause either way.
+    """
+    if route == "crisis":
+        return Display(
+            kind="crisis",
+            body=llm_response,
+            hotlines=CRISIS_HOTLINES,
+            retryable=llm_response is None,
+        )
+
+    heightened = route == "heightened"
+
+    if llm_response is not None:
+        return Display(
+            kind="response_gentle" if heightened else "response", body=llm_response
+        )
+
+    if route is None:
+        # The classifier failed, so the entry was never routed (REQ_F311).
+        return Display(kind="classification_unavailable", retryable=True)
+
+    return Display(
+        kind="supportive_fallback" if heightened else "generation_failed",
+        retryable=True,
+    )
 
 
 @app.get("/health")
@@ -294,4 +359,77 @@ def create_check_in(
         display=Display(
             kind="response_gentle" if heightened else "response", body=reply
         ),
+    )
+
+
+@app.get("/check-ins")
+def list_check_ins(
+    start: date | None = Query(default=None, alias="from"),
+    end: date | None = Query(default=None, alias="to"),
+    user: CurrentUser = Depends(get_current_user),
+) -> list[CheckInSummary]:
+    """The user's check-ins, newest first, for the calendar and Stats (F006, REQ_F002).
+
+    `from` and `to` are Malaysian calendar days, both included, so a month on the
+    calendar is ?from=2026-11-01&to=2026-11-30. Either can be left out.
+    """
+    with user_db(user.token) as db:
+        query = (
+            db.table("check_ins").select(SUMMARY_COLUMNS).eq("user_id", user.id)
+        )
+        if start is not None:
+            # Midnight in Malaysia, not UTC: 00:00 to 07:59 belongs to that day.
+            query = query.gte("created_at", datetime.combine(start, time(), MALAYSIA).isoformat())
+        if end is not None:
+            next_day = end + timedelta(days=1)
+            query = query.lt("created_at", datetime.combine(next_day, time(), MALAYSIA).isoformat())
+        response = query.order("created_at", desc=True).execute()
+
+    summaries = []
+    for row in response.data:
+        summaries.append(
+            CheckInSummary(
+                id=row["id"],
+                created_at=row["created_at"],
+                mood=row["mood"],
+                sleep_quality=row["sleep_quality"],
+                anxiety=row["anxiety"],
+                social_connectedness=row["social_connectedness"],
+                has_response=row["llm_response"] is not None,
+            )
+        )
+    return summaries
+
+
+@app.get("/check-ins/{check_in_id}")
+def get_check_in(
+    check_in_id: UUID, user: CurrentUser = Depends(get_current_user)
+) -> CheckInDetail:
+    """One past entry for day detail (F006). Read-only: past entries are never edited.
+
+    404 if it does not exist or belongs to someone else; row-level security
+    makes the two look the same (REQ_F002).
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("check_ins")
+            .select(DETAIL_COLUMNS)
+            .eq("id", str(check_in_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Check-in not found.")
+
+    row = response.data[0]
+    return CheckInDetail(
+        id=row["id"],
+        created_at=row["created_at"],
+        mood=row["mood"],
+        sleep_quality=row["sleep_quality"],
+        anxiety=row["anxiety"],
+        social_connectedness=row["social_connectedness"],
+        journal_text=row["journal_text"],
+        display=stored_display(row["route"], row["llm_response"]),
     )
