@@ -13,7 +13,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
 import { BackLink } from "@/components/back-link";
 import { ConfirmCard } from "@/components/confirm-card";
-import { PulsingDots } from "@/components/breathing";
+import { DriftingCaptions } from "@/components/drifting-captions";
 import { InfoIcon, RefreshIcon, TrashIcon } from "@/components/icons";
 import { formatDayTitle, formatTime } from "@/lib/dates";
 import { LoadingCards } from "@/components/loading-blocks";
@@ -203,7 +203,8 @@ function RetryCard({ id }: { id: string }) {
                     accessible
                     accessibilityLabel="Generating an AI response"
                 >
-                    <PulsingDots />
+                    {/* Screen 9's captions, as 19b asks for its indicator */}
+                    <DriftingCaptions />
                 </View>
             ) : (
                 <PressableScale
@@ -510,7 +511,7 @@ const styles = StyleSheet.create({
         color: colors.muted,
         marginTop: 3,
     },
-    // The button and the dots that replace it share one height, so the card
+    // The button and the captions that replace it share one height, so the card
     // does not jump while the retry runs
     retrySlot: {
         minHeight: 52,
