@@ -15,7 +15,10 @@ import { ConfirmCard } from "@/components/confirm-card";
 import { useBackToClose } from "@/lib/use-back-to-close";
 import { leaveTo } from "@/lib/leave-to";
 import { EyeOffIcon, EyeOnIcon, TrashIcon } from "@/components/icons";
-import { mockProfile } from "@/mocks/profile";
+import { useProfile, useSession } from "@/contexts/session";
+import { updateProfile } from "@/lib/api";
+import { supabase } from "@/lib/supabase";
+import type { ProfileUpdate } from "@/types/api";
 import { colors, inputFont, type } from "@/theme";
 
 // A fixed mask: the stored key is never sent back to the app (NF002)
@@ -23,7 +26,7 @@ const KEY_MASK = "••••••••••••••••••••";
 
 // The key field's three states, decision 15 in 10
 function ApiKeyField() {
-    const [hasKey, setHasKey] = useState(mockProfile.has_api_key);
+    const [hasKey, setHasKey] = useState(useProfile().has_api_key);
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
     const [visible, setVisible] = useState(false);
@@ -142,23 +145,34 @@ function ApiKeyField() {
     );
 }
 
-// One profile field that saves itself when it loses focus (decision 36).
-// Left empty, it goes back to what was saved, since form errors are not
+// One profile field that saves itself when it loses focus (decision 36),
+// with PATCH /profile sending only that field (REQ_F106). Left empty, or if
+// the save fails, it goes back to what was saved, since form errors are not
 // designed.
-function useAutosave(initial: string) {
+function useAutosave(
+    field: "name" | "university" | "course" | "year_of_study",
+) {
+    const { setProfile } = useSession();
+    const initial = useProfile()[field] ?? "";
     const [value, setValue] = useState(initial);
     const [saved, setSaved] = useState(initial);
 
-    function onBlur() {
+    async function onBlur() {
         const trimmed = value.trim();
         if (trimmed === "") {
             setValue(saved);
             return;
         }
-        if (trimmed !== saved) {
-            // PATCH /profile with this one field, once the backend exists
+        if (trimmed === saved) {
+            return;
+        }
+        setValue(trimmed);
+        const changes: ProfileUpdate = { [field]: trimmed };
+        try {
+            setProfile(await updateProfile(changes));
             setSaved(trimmed);
-            setValue(trimmed);
+        } catch {
+            setValue(saved);
         }
     }
 
@@ -167,15 +181,20 @@ function useAutosave(initial: string) {
 
 // Screen 25
 export default function ProfileScreen() {
-    const name = useAutosave(mockProfile.name);
-    const university = useAutosave(mockProfile.university);
-    const course = useAutosave(mockProfile.course);
-    const year = useAutosave(mockProfile.year_of_study);
+    const name = useAutosave("name");
+    const university = useAutosave("university");
+    const course = useAutosave("course");
+    const year = useAutosave("year_of_study");
     const [confirmingDelete, setConfirmingDelete] = useState(false);
 
-    // Sign out through supabase-js once sign-in exists (break week)
-    function logOut() {
-        leaveTo("/login");
+    // Ends the session on the server and on the phone. The gate then removes
+    // every app screen and opens login, so back cannot return. If the server
+    // cannot be reached, the session still ends on this phone.
+    async function logOut() {
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+            await supabase.auth.signOut({ scope: "local" });
+        }
     }
 
     // DELETE /account once the backend exists

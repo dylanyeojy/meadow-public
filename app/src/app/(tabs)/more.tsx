@@ -12,10 +12,9 @@ import {
 } from "@/components/icons";
 import { formatClock, formatShortDate } from "@/lib/dates";
 import { dassHistory } from "@/mocks/dass21";
-import { mockProfile } from "@/mocks/profile";
+import { useProfile } from "@/contexts/session";
 import { colors, type } from "@/theme";
-
-type ReminderConfig = typeof mockProfile.reminder_config;
+import type { ReminderConfig } from "@/types/api";
 
 // The preset is worked out from the days, never stored (08, reminder_config)
 function presetName(days: number[]): string {
@@ -83,7 +82,7 @@ function MenuRow({
 
 // Screen 21. The rows open their screens as each one is built (week 7).
 export default function MoreScreen() {
-    const profile = mockProfile;
+    const profile = useProfile();
     const details = [
         profile.university,
         profile.year_of_study && `Year ${profile.year_of_study}`,

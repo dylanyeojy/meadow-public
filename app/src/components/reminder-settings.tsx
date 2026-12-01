@@ -10,6 +10,7 @@ import Animated, {
     ReduceMotion,
 } from "react-native-reanimated";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
+import type { ReminderConfig } from "@/types/api";
 
 // The reminder controls shared by onboarding (screen 5) and Reminders
 // (screen 23): the toggle, the presets, the day toggles and the time list.
@@ -35,6 +36,23 @@ export type Reminders = {
     days: boolean[];
     times: string[];
 };
+
+// To and from reminder_config, which stores days as 1 and 0, Sunday first
+export function fromConfig(config: ReminderConfig): Reminders {
+    return {
+        remindersOn: config.enabled,
+        days: config.days.map((day) => day === 1),
+        times: config.times,
+    };
+}
+
+export function toConfig(reminders: Reminders): ReminderConfig {
+    return {
+        enabled: reminders.remindersOn,
+        times: reminders.times,
+        days: reminders.days.map((day) => (day ? 1 : 0)),
+    };
+}
 
 function sameArray(a: boolean[], b: boolean[]) {
     return a.every((value, i) => value === b[i]);

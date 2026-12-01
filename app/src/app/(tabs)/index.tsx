@@ -9,7 +9,8 @@ import { ChevronRightIcon, PlusIcon } from "@/components/icons";
 import { formatDayTitle } from "@/lib/dates";
 import { dailyEntries } from "@/lib/history";
 import { useCheckInHistory } from "@/lib/use-check-in-history";
-import { mockProfile, mockQuotes } from "@/mocks/profile";
+import { useProfile } from "@/contexts/session";
+import { mockQuotes } from "@/mocks/profile";
 import { checkInPlusFill, colors, type } from "@/theme";
 
 const LEGEND = [
@@ -42,6 +43,7 @@ function quoteOfTheDay(date: Date, quotes: string[]): string {
 // Screen 17
 export default function HomeScreen() {
     const now = new Date();
+    const profile = useProfile();
     const { entries, failed } = useCheckInHistory();
     const days = dailyEntries(entries ?? [], 14);
 
@@ -51,7 +53,7 @@ export default function HomeScreen() {
                 {/* No avatar: the profile lives under More (Dylan, 12 November 2026) */}
                 <Text style={styles.date}>{formatDayTitle(now)}</Text>
                 <Text style={styles.title}>
-                    {greeting(now.getHours())}, {mockProfile.name.split(" ")[0]}
+                    {greeting(now.getHours())}, {profile.name.split(" ")[0]}
                 </Text>
 
                 <View style={styles.quoteCard}>
@@ -61,7 +63,7 @@ export default function HomeScreen() {
                     </Text>
                 </View>
 
-                <KeyPrompt hasKey={mockProfile.has_api_key} />
+                <KeyPrompt hasKey={profile.has_api_key} />
 
                 <PressableScale
                     style={styles.checkInCard}
@@ -144,13 +146,10 @@ export default function HomeScreen() {
                 </View>
 
                 {/* Development shortcuts to screens with no way in yet.
-                    Removed once every screen is reachable (week 7). */}
+                    Login and onboarding are reached by signing out or
+                    registering, since the sign-in gate guards them. */}
                 {__DEV__ && (
                     <View style={styles.devLinks}>
-                        <Link href="/login">Login</Link>
-                        <Link href="/register">Register</Link>
-                        <Link href="/onboarding/welcome">Welcome</Link>
-                        <Link href="/onboarding/reminders">Reminders</Link>
                         <Link href="/dev-states">Loading and offline</Link>
                         <Link href="/check-in/processing?preview=1">
                             Processing

@@ -11,6 +11,8 @@ import type {
     CheckInDetail,
     CheckInResponse,
     CheckInSummary,
+    Profile,
+    ProfileUpdate,
 } from "@/types/api";
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -88,6 +90,18 @@ async function request<T>(
         return undefined as T;
     }
     return (await response.json()) as T;
+}
+
+// GET /profile (REQ_F106). A 404 means the account has no profile yet, so
+// the sign-in gate opens onboarding.
+export function getProfile(): Promise<Profile> {
+    return request<Profile>("GET", "/profile");
+}
+
+// PATCH /profile: onboarding's first save creates the row, later saves send
+// only what changed (REQ_F106, REQ_F107). Returns the whole profile.
+export function updateProfile(changes: ProfileUpdate): Promise<Profile> {
+    return request<Profile>("PATCH", "/profile", changes);
 }
 
 // POST /check-ins: save the entry and run the pipeline (REQ_F202 to REQ_F206).

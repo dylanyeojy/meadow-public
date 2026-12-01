@@ -1,3 +1,23 @@
+// GET /profile (REQ_F106). Reminder days are Sunday first, 1 to remind
+// that day. has_api_key says whether a key is stored, never the key (NF002).
+export type ReminderConfig = {
+    enabled: boolean;
+    times: string[];
+    days: number[];
+};
+
+export type Profile = {
+    name: string;
+    university: string | null;
+    course: string | null;
+    year_of_study: string | null;
+    reminder_config: ReminderConfig;
+    has_api_key: boolean;
+};
+
+// PATCH /profile: only the fields being changed
+export type ProfileUpdate = Partial<Omit<Profile, "has_api_key">>;
+
 export type DisplayKind =
     | "response"
     | "response_gentle"

@@ -16,6 +16,8 @@ import { InputField } from "@/components/input-field";
 import { PasswordField } from "@/components/password-field";
 import { supabase } from "@/lib/supabase";
 
+const GOOGLE_SIGN_IN = false;
+
 export default function RegisterScreen() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -57,8 +59,8 @@ export default function RegisterScreen() {
             );
             return;
         }
-
-        router.replace("/onboarding/welcome");
+        // No navigation here: the new session reaches the sign-in gate,
+        // which finds no profile and opens onboarding
     }
     return (
         <SafeAreaView style={styles.screen}>
@@ -111,26 +113,31 @@ export default function RegisterScreen() {
                             style={{ marginTop: 4 }}
                         />
 
-                        <View style={styles.dividerRow}>
-                            <View style={styles.dividerLine} />
-                            <Text style={styles.dividerText}>or</Text>
-                            <View style={styles.dividerLine} />
-                        </View>
+                        {/* Google sign-in is cut for CP2 (CP-60, REQ_F102), so
+                            the divider and button are hidden. Set
+                            GOOGLE_SIGN_IN to true if it returns. */}
+                        {GOOGLE_SIGN_IN && (
+                            <>
+                                <View style={styles.dividerRow}>
+                                    <View style={styles.dividerLine} />
+                                    <Text style={styles.dividerText}>or</Text>
+                                    <View style={styles.dividerLine} />
+                                </View>
 
-                        <PressableScale
-                            style={[styles.googleButton]}
-                            onPress={() =>
-                                router.replace("/onboarding/welcome")
-                            }
-                        >
-                            <Image
-                                source={require("@/assets/images/google-logo.png")}
-                                style={styles.googleLogo}
-                            />
-                            <Text style={[styles.googleText]}>
-                                Sign up with Google
-                            </Text>
-                        </PressableScale>
+                                <PressableScale
+                                    style={[styles.googleButton]}
+                                    onPress={() => {}}
+                                >
+                                    <Image
+                                        source={require("@/assets/images/google-logo.png")}
+                                        style={styles.googleLogo}
+                                    />
+                                    <Text style={[styles.googleText]}>
+                                        Sign up with Google
+                                    </Text>
+                                </PressableScale>
+                            </>
+                        )}
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
