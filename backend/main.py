@@ -2,7 +2,7 @@ import logging
 from typing import Literal
 from datetime import date, datetime, time, timedelta
 from uuid import UUID
-from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Response
 from pydantic import BaseModel, Field, field_validator
 
 from auth import CurrentUser, get_current_user
@@ -486,3 +486,28 @@ def retry_check_in(
         template_used=row["template_used"],
     )
     return run_pipeline(row, entry, background_tasks, user)
+
+
+@app.delete("/check-ins/{check_in_id}", status_code=204)
+def delete_check_in(
+    check_in_id: UUID, user: CurrentUser = Depends(get_current_user)
+) -> Response:
+    """Delete one entry for good: ratings, journal and AI response (§3.3.8, REQ_F002).
+
+    Facts the memory update already took from it stay in memory, where the user
+    can delete them separately. 404 if the entry is missing or someone else's.
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("check_ins")
+            .delete()
+            .eq("id", str(check_in_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    # The deleted rows come back, so none means there was nothing of theirs to delete.
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Check-in not found.")
+
+    return Response(status_code=204)
