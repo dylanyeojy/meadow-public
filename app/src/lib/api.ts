@@ -11,6 +11,8 @@ import type {
     CheckInDetail,
     CheckInResponse,
     CheckInSummary,
+    Memory,
+    MemoryCategory,
     Profile,
     ProfileUpdate,
 } from "@/types/api";
@@ -161,4 +163,35 @@ export function getCheckIn(id: string): Promise<CheckInDetail> {
 // DELETE /check-ins/{id}: remove one entry for good
 export function deleteCheckIn(id: string): Promise<void> {
     return request<void>("DELETE", `/check-ins/${id}`);
+}
+
+// GET /memories: every stored fact, active and historical, newest first
+// (REQ_F501). The screen splits the two tabs itself.
+export function listMemories(): Promise<Memory[]> {
+    return request<Memory[]>("GET", "/memories");
+}
+
+// PATCH /memories/{id}: the user's own edit of an active fact (REQ_F502).
+// Returns the fact as saved.
+export function editMemory(
+    id: string,
+    changes: { fact_text?: string; category?: MemoryCategory },
+): Promise<Memory> {
+    return request<Memory>("PATCH", `/memories/${id}`, changes);
+}
+
+// POST /memories/{id}/archive: active to historical (CP-53)
+export function archiveMemory(id: string): Promise<Memory> {
+    return request<Memory>("POST", `/memories/${id}/archive`);
+}
+
+// POST /memories/{id}/restore: historical back to active (REQ_F505)
+export function restoreMemory(id: string): Promise<Memory> {
+    return request<Memory>("POST", `/memories/${id}/restore`);
+}
+
+// DELETE /memories/{id}: a historical fact, for good. The screen asks first
+// (REQ_F503).
+export function deleteMemory(id: string): Promise<void> {
+    return request<void>("DELETE", `/memories/${id}`);
 }
