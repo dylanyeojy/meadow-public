@@ -7,6 +7,7 @@ import {
     TextInput,
     View,
 } from "react-native";
+import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BackLink } from "@/components/back-link";
 import { InputField } from "@/components/input-field";
@@ -14,48 +15,58 @@ import { PressableScale } from "@/components/pressable-scale";
 import { ConfirmCard } from "@/components/confirm-card";
 import { useBackToClose } from "@/lib/use-back-to-close";
 import { leaveTo } from "@/lib/leave-to";
-import { EyeOffIcon, EyeOnIcon, TrashIcon } from "@/components/icons";
+import {
+    EyeOffIcon,
+    EyeOnIcon,
+    PencilIcon,
+    TrashIcon,
+} from "@/components/icons";
 import { useProfile, useSession } from "@/contexts/session";
 import { updateProfile } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
-import type { ProfileUpdate } from "@/types/api";
+import type { Profile, ProfileUpdate } from "@/types/api";
 import { colors, inputFont, type } from "@/theme";
 
 // A fixed mask: the stored key is never sent back to the app (NF002)
 const KEY_MASK = "••••••••••••••••••••";
 
-// The key field's three states, decision 15 in 10
-function ApiKeyField() {
-    const [hasKey, setHasKey] = useState(useProfile().has_api_key);
-    const [editing, setEditing] = useState(false);
-    const [draft, setDraft] = useState("");
-    const [visible, setVisible] = useState(false);
+type Field = "name" | "university" | "course" | "year_of_study";
+const FIELDS: Field[] = ["name", "university", "course", "year_of_study"];
 
+// The four text fields as saved, with an empty string for one never filled in
+function savedValues(profile: Profile): Record<Field, string> {
+    return {
+        name: profile.name,
+        university: profile.university ?? "",
+        course: profile.course ?? "",
+        year_of_study: profile.year_of_study ?? "",
+    };
+}
+
+// The key field's states, decision 15 in 10. The screen holds the draft, so
+// the header's Save can send it with the other fields.
+function ApiKeyField({
+    hasKey,
+    editing,
+    draft,
+    visible,
+    onChangeDraft,
+    onToggleVisible,
+    onEdit,
+    onCancel,
+    onRemove,
+}: {
+    hasKey: boolean;
+    editing: boolean;
+    draft: string;
+    visible: boolean;
+    onChangeDraft: (text: string) => void;
+    onToggleVisible: () => void;
+    onEdit: () => void;
+    onCancel: () => void;
+    onRemove: () => void;
+}) {
     const typing = editing || !hasKey;
-
-    function close() {
-        setEditing(false);
-        setDraft("");
-        setVisible(false);
-    }
-
-    // The Android back button closes the key editor, like Cancel
-    useBackToClose(editing, close);
-
-    // PUT /profile/api-key once the backend exists
-    function save() {
-        if (draft.trim() === "") {
-            return;
-        }
-        setHasKey(true);
-        close();
-    }
-
-    // DELETE /profile/api-key once the backend exists
-    function remove() {
-        setHasKey(false);
-        close();
-    }
 
     return (
         <>
@@ -64,16 +75,16 @@ function ApiKeyField() {
                     <TextInput
                         style={styles.keyInput}
                         value={draft}
-                        onChangeText={setDraft}
+                        onChangeText={onChangeDraft}
                         // Editing a saved key shows the mask until you type; the
                         // stored key itself never comes back to the app (NF002)
-                        placeholder={hasKey ? KEY_MASK : "Paste your key"}
+                        placeholder={hasKey ? KEY_MASK : "Paste your OpenAI key"}
                         placeholderTextColor={colors.tertiary}
                         secureTextEntry={!visible}
                         autoCapitalize="none"
                         autoCorrect={false}
                         autoFocus={editing}
-                        accessibilityLabel="Your own AI key"
+                        accessibilityLabel="Your own OpenAI key"
                     />
                 ) : (
                     <Text
@@ -87,7 +98,7 @@ function ApiKeyField() {
                     // The eye shows only the key being typed, never a saved one
                     <PressableScale
                         style={styles.keyAction}
-                        onPress={() => setVisible(!visible)}
+                        onPress={onToggleVisible}
                         accessibilityRole="button"
                         accessibilityLabel={visible ? "Hide key" : "Show key"}
                     >
@@ -100,7 +111,7 @@ function ApiKeyField() {
                 ) : (
                     <PressableScale
                         style={styles.keyAction}
-                        onPress={() => setEditing(true)}
+                        onPress={onEdit}
                         accessibilityRole="button"
                         accessibilityLabel="Edit key"
                     >
@@ -109,34 +120,23 @@ function ApiKeyField() {
                 )}
             </View>
 
-            {typing && (
+            {/* Saving the typed key is the header's Save (decision 41) */}
+            {editing && (
                 <View style={styles.keyActions}>
-                    {editing && (
+                    <PressableScale
+                        style={styles.textButton}
+                        onPress={onRemove}
+                        accessibilityRole="button"
+                    >
+                        <Text style={styles.removeLabel}>Remove key</Text>
+                    </PressableScale>
+                    <View style={styles.keyActionsEnd}>
                         <PressableScale
                             style={styles.textButton}
-                            onPress={remove}
+                            onPress={onCancel}
                             accessibilityRole="button"
                         >
-                            <Text style={styles.removeLabel}>Remove key</Text>
-                        </PressableScale>
-                    )}
-                    <View style={styles.keyActionsEnd}>
-                        {editing && (
-                            <PressableScale
-                                style={styles.textButton}
-                                onPress={close}
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.cancelLabel}>Cancel</Text>
-                            </PressableScale>
-                        )}
-                        <PressableScale
-                            style={styles.saveKey}
-                            onPress={save}
-                            accessibilityRole="button"
-                            accessibilityLabel="Save key"
-                        >
-                            <Text style={styles.saveKeyLabel}>Save</Text>
+                            <Text style={styles.cancelLabel}>Cancel</Text>
                         </PressableScale>
                     </View>
                 </View>
@@ -145,47 +145,117 @@ function ApiKeyField() {
     );
 }
 
-// One profile field that saves itself when it loses focus (decision 36),
-// with PATCH /profile sending only that field (REQ_F106). Left empty, or if
-// the save fails, it goes back to what was saved, since form errors are not
-// designed.
-function useAutosave(
-    field: "name" | "university" | "course" | "year_of_study",
-) {
+// Screen 25. One Save at the top right sends every changed field (decision
+// 41, replacing decision 36): PATCH /profile with only the fields that
+// changed (REQ_F106), and the new key through PUT /profile/api-key.
+export default function ProfileScreen() {
     const { setProfile } = useSession();
-    const initial = useProfile()[field] ?? "";
-    const [value, setValue] = useState(initial);
-    const [saved, setSaved] = useState(initial);
+    const profile = useProfile();
+    const saved = savedValues(profile);
 
-    async function onBlur() {
-        const trimmed = value.trim();
-        if (trimmed === "") {
-            setValue(saved);
-            return;
+    const [values, setValues] = useState(saved);
+    const [hasKey, setHasKey] = useState(profile.has_api_key);
+    const [editingKey, setEditingKey] = useState(false);
+    const [keyDraft, setKeyDraft] = useState("");
+    const [keyVisible, setKeyVisible] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [confirming, setConfirming] = useState<"leave" | "delete" | null>(
+        null,
+    );
+
+    // What Save would send: each field that differs from what is saved. A
+    // field left empty keeps its saved value, since form errors are not
+    // designed.
+    const changes: ProfileUpdate = {};
+    for (const field of FIELDS) {
+        const value = values[field].trim();
+        if (value !== "" && value !== saved[field]) {
+            changes[field] = value;
         }
-        if (trimmed === saved) {
-            return;
+    }
+    const newKey = keyDraft.trim();
+    const dirty = Object.keys(changes).length > 0 || newKey !== "";
+
+    function setField(field: Field, text: string) {
+        setValues((current) => ({ ...current, [field]: text }));
+    }
+
+    function closeKeyEditor() {
+        setEditingKey(false);
+        setKeyDraft("");
+        setKeyVisible(false);
+    }
+
+    // True if everything saved. If anything fails, the edits stay on screen
+    // with Save still on, so the user can try again; nothing claims to have
+    // saved.
+    async function save(): Promise<boolean> {
+        if (!dirty || saving) {
+            return false;
         }
-        setValue(trimmed);
-        const changes: ProfileUpdate = { [field]: trimmed };
+        // The fields as they will read once saved: trimmed, and a blank one
+        // back to its saved value
+        const next = { ...values };
+        for (const field of FIELDS) {
+            next[field] = values[field].trim() || saved[field];
+        }
+        setSaving(true);
         try {
-            setProfile(await updateProfile(changes));
-            setSaved(trimmed);
+            if (Object.keys(changes).length > 0) {
+                setProfile(await updateProfile(changes));
+            }
+            setValues(next);
+            // PUT /profile/api-key once the backend exists
+            if (newKey !== "") {
+                setHasKey(true);
+                closeKeyEditor();
+            }
+            return true;
         } catch {
-            setValue(saved);
+            return false;
+        } finally {
+            setSaving(false);
         }
     }
 
-    return { value, onChangeText: setValue, onBlur };
-}
+    // DELETE /profile/api-key once the backend exists. Its own action, like
+    // Log out, so it does not wait for Save.
+    function removeKey() {
+        setHasKey(false);
+        closeKeyEditor();
+    }
 
-// Screen 25
-export default function ProfileScreen() {
-    const name = useAutosave("name");
-    const university = useAutosave("university");
-    const course = useAutosave("course");
-    const year = useAutosave("year_of_study");
-    const [confirmingDelete, setConfirmingDelete] = useState(false);
+    // Leaving with unsaved changes asks first (decision 41)
+    function leave() {
+        if (dirty) {
+            setConfirming("leave");
+        } else {
+            router.back();
+        }
+    }
+
+    async function saveAndLeave() {
+        setConfirming(null);
+        if (await save()) {
+            router.back();
+        }
+    }
+
+    function leaveWithoutSaving() {
+        setConfirming(null);
+        router.back();
+    }
+
+    // The Android back button closes the key editor first, like Cancel, then
+    // asks before leaving with unsaved changes. An open card handles back
+    // itself.
+    useBackToClose((editingKey || dirty) && confirming === null, () => {
+        if (editingKey) {
+            closeKeyEditor();
+        } else {
+            leave();
+        }
+    });
 
     // Ends the session on the server and on the phone. The gate then removes
     // every app screen and opens login, so back cannot return. If the server
@@ -199,9 +269,11 @@ export default function ProfileScreen() {
 
     // DELETE /account once the backend exists
     function deleteAccount() {
-        setConfirmingDelete(false);
+        setConfirming(null);
         leaveTo("/login");
     }
+
+    const canSave = dirty && !saving;
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -210,7 +282,27 @@ export default function ProfileScreen() {
                     contentContainerStyle={styles.content}
                     keyboardShouldPersistTaps="handled"
                 >
-                    <BackLink label="More" />
+                    <View style={styles.header}>
+                        <BackLink label="More" onPress={leave} />
+                        {/* Greyed out until something has changed */}
+                        <PressableScale
+                            style={styles.save}
+                            onPress={() => save()}
+                            disabled={!canSave}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canSave }}
+                            accessibilityLabel="Save changes"
+                        >
+                            <Text
+                                style={[
+                                    styles.saveLabel,
+                                    !canSave && styles.saveLabelOff,
+                                ]}
+                            >
+                                Save
+                            </Text>
+                        </PressableScale>
+                    </View>
                     <Text style={styles.title}>Profile</Text>
 
                     <View style={styles.form}>
@@ -218,35 +310,60 @@ export default function ProfileScreen() {
                             label="Name"
                             autoCapitalize="words"
                             autoComplete="name"
-                            {...name}
+                            value={values.name}
+                            onChangeText={(text) => setField("name", text)}
                         />
                         <InputField
                             label="University"
                             autoCapitalize="words"
-                            {...university}
+                            value={values.university}
+                            onChangeText={(text) =>
+                                setField("university", text)
+                            }
                         />
                         <View style={styles.row}>
                             <View style={styles.course}>
                                 <InputField
                                     label="Course"
                                     autoCapitalize="words"
-                                    {...course}
+                                    value={values.course}
+                                    onChangeText={(text) =>
+                                        setField("course", text)
+                                    }
                                 />
                             </View>
                             <View style={styles.year}>
-                                <InputField label="Year" {...year} />
+                                <InputField
+                                    label="Year"
+                                    value={values.year_of_study}
+                                    onChangeText={(text) =>
+                                        setField("year_of_study", text)
+                                    }
+                                />
                             </View>
                         </View>
                     </View>
 
                     <View style={styles.divider} />
 
-                    <Text style={styles.sectionTitle}>Your own AI key</Text>
+                    {/* The backend calls OpenAI only, so another provider's key would not work */}
+                    <Text style={styles.sectionTitle}>Your own OpenAI key</Text>
                     <Text style={styles.sectionBody}>
-                        Optional. Paste a key to receive written replies to your
-                        check-ins.
+                        Optional. Paste an OpenAI API key to receive written
+                        replies to your check-ins. Keys from other AI providers
+                        won't work.
                     </Text>
-                    <ApiKeyField />
+                    <ApiKeyField
+                        hasKey={hasKey}
+                        editing={editingKey}
+                        draft={keyDraft}
+                        visible={keyVisible}
+                        onChangeDraft={setKeyDraft}
+                        onToggleVisible={() => setKeyVisible(!keyVisible)}
+                        onEdit={() => setEditingKey(true)}
+                        onCancel={closeKeyEditor}
+                        onRemove={removeKey}
+                    />
                     {/* §3.3.9's keyless mode in plain words, kept verbatim */}
                     <View style={styles.panel}>
                         <Text style={styles.panelText}>
@@ -270,7 +387,7 @@ export default function ProfileScreen() {
                         </PressableScale>
                         <PressableScale
                             style={styles.deleteAccount}
-                            onPress={() => setConfirmingDelete(true)}
+                            onPress={() => setConfirming("delete")}
                             accessibilityRole="button"
                         >
                             <Text style={styles.deleteLabel}>
@@ -281,7 +398,22 @@ export default function ProfileScreen() {
                 </ScrollView>
             </KeyboardAvoidingView>
 
-            {confirmingDelete && (
+            {confirming === "leave" && (
+                <ConfirmCard
+                    icon={<PencilIcon color={colors.sageDeep} size={22} />}
+                    tileColor={colors.sageFill}
+                    title="Save your changes?"
+                    body="You've changed your profile but haven't saved it yet."
+                    confirmLabel="Save"
+                    confirmColor={colors.sage}
+                    onConfirm={saveAndLeave}
+                    secondaryLabel="Leave without saving"
+                    onSecondary={leaveWithoutSaving}
+                    onCancel={() => setConfirming(null)}
+                />
+            )}
+
+            {confirming === "delete" && (
                 <ConfirmCard
                     icon={<TrashIcon color={colors.clayInk} size={22} />}
                     tileColor={colors.clayFill}
@@ -290,7 +422,7 @@ export default function ProfileScreen() {
                     confirmLabel="Delete account"
                     confirmColor={colors.destructive}
                     onConfirm={deleteAccount}
-                    onCancel={() => setConfirmingDelete(false)}
+                    onCancel={() => setConfirming(null)}
                 />
             )}
         </SafeAreaView>
@@ -309,6 +441,31 @@ const styles = StyleSheet.create({
         paddingHorizontal: 22,
         paddingTop: 4,
         paddingBottom: 24,
+    },
+    // "‹ More" on the left and Save on the right, as the design draws them
+    header: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+    },
+    // 44 wide and tall for the tap target, mirroring the back link's padding
+    save: {
+        minHeight: 44,
+        minWidth: 44,
+        alignItems: "flex-end",
+        justifyContent: "center",
+        paddingLeft: 12,
+    },
+    // The back link's label style, so the two read as a pair
+    saveLabel: {
+        ...type.callout,
+        fontWeight: "700",
+        lineHeight: 20,
+        includeFontPadding: false,
+        color: colors.sage,
+    },
+    saveLabelOff: {
+        color: colors.disabledInk,
     },
     title: {
         ...type.title1,
@@ -408,18 +565,6 @@ const styles = StyleSheet.create({
         ...type.callout,
         fontWeight: "600",
         color: colors.muted,
-    },
-    saveKey: {
-        minHeight: 44,
-        justifyContent: "center",
-        backgroundColor: colors.sage,
-        borderRadius: 16,
-        paddingHorizontal: 22,
-    },
-    saveKeyLabel: {
-        ...type.callout,
-        fontWeight: "700",
-        color: colors.surface,
     },
     panel: {
         backgroundColor: colors.sageFill,

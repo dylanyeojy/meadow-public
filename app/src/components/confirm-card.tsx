@@ -15,6 +15,10 @@ type Props = {
     confirmColor: string;
     onConfirm: () => void;
     onCancel: () => void;
+    // The second button, if it is not a plain Cancel, such as "Leave without
+    // saving". Tapping outside and Android back still call onCancel.
+    secondaryLabel?: string;
+    onSecondary?: () => void;
 };
 
 // A centred confirmation card over a scrim, drawn from screen 25's modal.
@@ -27,6 +31,8 @@ export function ConfirmCard({
     confirmColor,
     onConfirm,
     onCancel,
+    secondaryLabel = "Cancel",
+    onSecondary = onCancel,
 }: Props) {
     // The Android back button cancels, like tapping outside
     useBackToClose(true, onCancel);
@@ -58,10 +64,10 @@ export function ConfirmCard({
                     </PressableScale>
                     <PressableScale
                         style={styles.cancel}
-                        onPress={onCancel}
+                        onPress={onSecondary}
                         accessibilityRole="button"
                     >
-                        <Text style={styles.cancelLabel}>Cancel</Text>
+                        <Text style={styles.cancelLabel}>{secondaryLabel}</Text>
                     </PressableScale>
                 </View>
             </View>
