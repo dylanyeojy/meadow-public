@@ -111,10 +111,10 @@ The classifier work from the RQ1 chat. Moved from 15 November to the break week 
 
 - [ ] Memory screen endpoints and wiring: list, edit, archive, restore, delete (REQ_F501 to REQ_F505) *(carried from week 8)*
 - [ ] DASS-21 scoring *(Dylan)* and its AI response, which never routes
-- [ ] Profile, encrypted API key, log out, delete account *(sign-in gate, onboarding saves, profile and reminders saving, and log out done 1 December; the API key and delete account left)*
+- [ ] Profile, encrypted API key, log out, delete account *(sign-in gate, onboarding saves, profile and reminders saving, and log out done 1 December; the encrypted API key 4 December; delete account left)*
 - ~~Reminder notifications~~ *Cut 26 November (CP-60). The settings still save; for the demo, label or hide them*
 - [x] Hide the Google sign-in button on login and register (CP-60) *(1 December, behind a flag)*
-- [ ] App tests with Jest; the README test map with every requirement id
+- [x] App tests with Jest; the README test map with every requirement id *(4 December: 24 Jest tests, and [TESTS.md](../TESTS.md) maps all 272 tests and the demo items to requirement ids. DASS-21 tests come with its scoring)*
 - [ ] Cloud server (CP-62): IP ServerOne C2 running the backend and the classifier, `https` on a fixed domain, classifier private. Before the APK, so it is built with the permanent URL
 - [ ] APK through EAS Build, installed and checked on the phone (the release checklist in `CLAUDE.md`)
 - [ ] Transparent Android autofill highlight (`autofilledHighlight` in the app theme, by a small config plugin). Only visible in the APK, not Expo Go (Dylan, 22 November)

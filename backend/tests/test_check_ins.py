@@ -196,7 +196,8 @@ def test_req_f205_unknown_template_is_rejected(client, database, monkeypatch):
     assert database.inserts == []
 
 
-def test_req_f101_no_token_is_rejected(database):
+def test_req_f001_no_token_is_rejected(database):
+    # REQ_F001 and REQ_F103: every feature needs a signed-in session.
     # No dependency override here: the real token check runs.
     response = TestClient(main.app).post("/check-ins", json=VALID_BODY)
     assert response.status_code == 401

@@ -26,6 +26,8 @@ python -c "import torch; print(torch.cuda.is_available())"   # True means the GP
 
 `requirements.txt` pulls PyTorch's CUDA build from PyTorch's own package index. Without an NVIDIA GPU, delete the `--extra-index-url` line and PyTorch falls back to running on the CPU, which is slower but fine for 100 entries.
 
+The tests, from this folder: `.venv\Scripts\python -m pytest`. They load the real model and take about two minutes; stop the service first if it is using the same GPU. The full map from requirement ids to tests is in [TESTS.md](../TESTS.md).
+
 ## Two things the model does not tell you
 
 **Its labels are unnamed.** The model's `config.json` calls the four outputs `LABEL_0` to `LABEL_3`. The mapping appears only in the example code of the [model card](https://huggingface.co/ourafla/mental-health-bert-finetuned), and it is alphabetical, not the order CP1 lists the classes in:

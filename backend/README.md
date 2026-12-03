@@ -27,3 +27,5 @@ py -3.13 -m venv .venv
 ```
 
 `--host 0.0.0.0` listens on every network interface, so a phone on the same network can reach it at `http://<this machine's LAN IP>:8000`. Check it with `GET /health`, which returns `{"status": "ok"}`. On Windows, the network must be set to Private and port 8000 allowed through the firewall.
+
+The tests, from this folder: `.venv/Scripts/python -m pytest`. They use fakes for Supabase, the classifier and the LLM, so they need no network, database or key. The full map from requirement ids to tests is in [TESTS.md](../TESTS.md).
