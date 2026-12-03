@@ -9,7 +9,7 @@ from auth import CurrentUser, get_current_user
 from supabase_clients import user_db
 from classifier_client import classify
 from routing import route
-from api_key import get_api_key
+from api_key import encrypt_key, get_api_key
 from llm_client import generate
 from prompts import system_prompt, user_message
 from memory import load_memory_block
@@ -74,6 +74,20 @@ class ProfileUpdate(BaseModel):
     course: str | None = None
     year_of_study: str | None = None
     reminder_config: ReminderConfig | None = None
+
+
+class ApiKeyIn(BaseModel):
+    api_key: str
+
+
+class ApiKeyStatus(BaseModel):
+    """All the app learns about a stored key (DATA-10)."""
+
+    has_api_key: bool
+
+
+# Generous for any OpenAI key format, and stops a pasted essay being stored
+MAX_API_KEY_LENGTH = 512
 
 
 class CheckInCreate(BaseModel):
@@ -275,6 +289,53 @@ def patch_profile(
                 db.table("profiles").insert({**changes, "user_id": user.id}).execute()
 
     return get_profile(user)
+
+
+@app.put("/profile/api-key")
+def put_api_key(
+    body: ApiKeyIn, user: CurrentUser = Depends(get_current_user)
+) -> ApiKeyStatus:
+    """Store the user's own key, encrypted before it is written (LLM-9, NF002). Replaces any key already stored.
+
+    Checked here rather than by a Pydantic validator, because a validation
+    error would echo the submitted key back in its response. The key is not
+    tried against OpenAI: a wrong key shows up as a failed AI response, which
+    the check-in already handles (REQ_F310). 404 if there is no profile yet.
+    """
+    key = body.api_key.strip()
+    if not key or len(key) > MAX_API_KEY_LENGTH or any(c.isspace() for c in key):
+        raise HTTPException(status_code=422, detail="That doesn't look like an API key.")
+
+    with user_db(user.token) as db:
+        updated = (
+            db.table("profiles")
+            .update({"encrypted_api_key": encrypt_key(key)})
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    # The updated row comes back (with the encrypted value, which is not sent on)
+    if not updated.data:
+        raise HTTPException(status_code=404, detail="No profile yet.")
+
+    return ApiKeyStatus(has_api_key=True)
+
+
+@app.delete("/profile/api-key")
+def delete_api_key(user: CurrentUser = Depends(get_current_user)) -> ApiKeyStatus:
+    """Remove the stored key. Check-ins then take the no-key paths (REQ_F405). 404 if there is no profile yet."""
+    with user_db(user.token) as db:
+        updated = (
+            db.table("profiles")
+            .update({"encrypted_api_key": None})
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not updated.data:
+        raise HTTPException(status_code=404, detail="No profile yet.")
+
+    return ApiKeyStatus(has_api_key=False)
 
 
 @app.post("/check-ins")

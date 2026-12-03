@@ -22,7 +22,7 @@ import {
     TrashIcon,
 } from "@/components/icons";
 import { useProfile, useSession } from "@/contexts/session";
-import { updateProfile } from "@/lib/api";
+import { removeApiKey, saveApiKey, updateProfile } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
 import type { Profile, ProfileUpdate } from "@/types/api";
 import { colors, inputFont, type } from "@/theme";
@@ -147,14 +147,14 @@ function ApiKeyField({
 
 // Screen 25. One Save at the top right sends every changed field (decision
 // 41, replacing decision 36): PATCH /profile with only the fields that
-// changed (REQ_F106), and the new key through PUT /profile/api-key.
+// changed (REQ_F106), and the new key through PUT /profile/api-key (NF002).
 export default function ProfileScreen() {
     const { setProfile } = useSession();
     const profile = useProfile();
     const saved = savedValues(profile);
 
     const [values, setValues] = useState(saved);
-    const [hasKey, setHasKey] = useState(profile.has_api_key);
+    const hasKey = profile.has_api_key; // never the key itself (NF002)
     const [editingKey, setEditingKey] = useState(false);
     const [keyDraft, setKeyDraft] = useState("");
     const [keyVisible, setKeyVisible] = useState(false);
@@ -201,13 +201,17 @@ export default function ProfileScreen() {
         }
         setSaving(true);
         try {
+            // Each part is recorded as soon as it saves, so if the key fails
+            // after the fields saved, only the key is left to save again
+            let latest = profile;
             if (Object.keys(changes).length > 0) {
-                setProfile(await updateProfile(changes));
+                latest = await updateProfile(changes);
+                setProfile(latest);
             }
             setValues(next);
-            // PUT /profile/api-key once the backend exists
             if (newKey !== "") {
-                setHasKey(true);
+                await saveApiKey(newKey);
+                setProfile({ ...latest, has_api_key: true });
                 closeKeyEditor();
             }
             return true;
@@ -218,11 +222,15 @@ export default function ProfileScreen() {
         }
     }
 
-    // DELETE /profile/api-key once the backend exists. Its own action, like
-    // Log out, so it does not wait for Save.
-    function removeKey() {
-        setHasKey(false);
-        closeKeyEditor();
+    // DELETE /profile/api-key. Its own action, like Log out, so it does not
+    // wait for Save. If it fails, the editor stays open and the key stays
+    // shown as saved, since it still is.
+    async function removeKey() {
+        try {
+            await removeApiKey();
+            setProfile({ ...profile, has_api_key: false });
+            closeKeyEditor();
+        } catch {}
     }
 
     // Leaving with unsaved changes asks first (decision 41)
