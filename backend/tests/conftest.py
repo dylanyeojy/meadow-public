@@ -11,3 +11,9 @@ import os
 os.environ["SUPABASE_URL"] = "https://supabase.test"
 os.environ["SUPABASE_PUBLISHABLE_KEY"] = "test-publishable-key"
 os.environ["CLASSIFIER_URL"] = "http://classifier.test"
+
+# A throwaway encryption key, made fresh for each run, so the key tests never
+# use the real one in backend/.env.
+from cryptography.fernet import Fernet
+
+os.environ["KEY_ENCRYPTION_KEY"] = Fernet.generate_key().decode()

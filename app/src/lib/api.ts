@@ -45,7 +45,7 @@ export function isOffline(error: unknown): boolean {
 }
 
 async function request<T>(
-    method: "GET" | "POST" | "PATCH" | "DELETE",
+    method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
     path: string,
     body?: unknown,
     timeoutMs = READ_TIMEOUT_MS,
@@ -104,6 +104,17 @@ export function getProfile(): Promise<Profile> {
 // only what changed (REQ_F106, REQ_F107). Returns the whole profile.
 export function updateProfile(changes: ProfileUpdate): Promise<Profile> {
     return request<Profile>("PATCH", "/profile", changes);
+}
+
+// PUT /profile/api-key: store the user's own OpenAI key. The backend
+// encrypts it before writing, and never sends it back (NF002).
+export function saveApiKey(apiKey: string): Promise<{ has_api_key: boolean }> {
+    return request("PUT", "/profile/api-key", { api_key: apiKey });
+}
+
+// DELETE /profile/api-key: remove the stored key
+export function removeApiKey(): Promise<{ has_api_key: boolean }> {
+    return request("DELETE", "/profile/api-key");
 }
 
 // POST /check-ins: save the entry and run the pipeline (REQ_F202 to REQ_F206).

@@ -13,6 +13,10 @@ supabase==2.34.1
 # listed because classifier_client.py imports it directly.
 httpx==0.28.1
 
+# Encrypts each user's stored LLM key (api_key.py). Already pulled in by
+# supabase's JWT library; listed because api_key.py imports it directly.
+cryptography==50.0.2
+
 # Reads backend/.env. Same pin as the classifier service.
 python-dotenv==1.2.4
 
