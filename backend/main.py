@@ -14,6 +14,7 @@ from llm_client import generate
 from prompts import system_prompt, user_message
 from memory import load_memory_block
 from memory_update import update_memory
+import clock
 from clock import MALAYSIA, malaysia_date
 
 MIN_JOURNAL_WORDS = 10
@@ -138,6 +139,37 @@ class CheckInDetail(BaseModel):
     social_connectedness: int
     journal_text: str
     display: Display
+
+
+class Memory(BaseModel):
+    """One stored fact for the Memory screen (REQ_F501). expires_on stays in the backend."""
+
+    id: str
+    fact_text: str
+    category: Literal["durable", "temporary"]
+    status: Literal["active", "historical"]
+    created_at: datetime
+    updated_at: datetime
+
+
+class MemoryUpdate(BaseModel):
+    """A user edit (REQ_F502). Either field, or both."""
+
+    fact_text: str | None = None
+    category: Literal["durable", "temporary"] | None = None
+
+    @field_validator("fact_text")
+    @classmethod
+    def not_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError("A memory cannot be empty.")
+        return value
+
+
+MEMORY_COLUMNS = "id, fact_text, category, status, created_at, updated_at"
 
 
 # What the history endpoints read. The route is read only to choose the
@@ -531,5 +563,132 @@ def delete_check_in(
     # The deleted rows come back, so none means there was nothing of theirs to delete.
     if not response.data:
         raise HTTPException(status_code=404, detail="Check-in not found.")
+
+    return Response(status_code=204)
+
+
+@app.get("/memories")
+def list_memories(user: CurrentUser = Depends(get_current_user)) -> list[Memory]:
+    """Every stored fact, active and historical, newest first by when it was written (REQ_F501).
+
+    The app splits the two tabs itself. Identity fields are not memories and
+    never come back here (REQ_F504).
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("memories")
+            .select(MEMORY_COLUMNS)
+            .eq("user_id", user.id)
+            .order("created_at", desc=True)
+            .execute()
+        )
+
+    return [Memory.model_validate(row) for row in response.data]
+
+
+def change_memory(
+    user: CurrentUser, memory_id: UUID, status: str, changes: dict
+) -> Memory:
+    """Apply `changes` to one of the user's facts, only if it currently has `status`.
+
+    The status filter is what makes edit and archive work only on active facts,
+    and restore only on historical ones. 404 if no row matched: missing, someone
+    else's (row-level security hides it), or on the other tab.
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("memories")
+            .update(changes)
+            .eq("id", str(memory_id))
+            .eq("user_id", user.id)
+            .eq("status", status)
+            .execute()
+        )
+
+    # The updated rows come back, so none means nothing matched.
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Memory not found.")
+
+    return Memory.model_validate(response.data[0])
+
+
+@app.patch("/memories/{memory_id}")
+def edit_memory(
+    memory_id: UUID, body: MemoryUpdate, user: CurrentUser = Depends(get_current_user)
+) -> Memory:
+    """Edit an active fact's text or category (REQ_F502). The user is the only party who rewrites a fact (MEM-4).
+
+    The edit moves updated_at, so the fact counts as just confirmed for the
+    50-fact ceiling and the 60-day rule (CP-48). It also clears expires_on:
+    the backend cannot read a new date out of edited text, so the fact follows
+    the 60-day rule from now (MEM-10; Dylan, 1 December 2026). A durable fact
+    cannot carry a date anyway.
+    """
+    changes = body.model_dump(exclude_none=True)
+    if not changes:
+        raise HTTPException(status_code=422, detail="Nothing to change.")
+
+    return change_memory(
+        user,
+        memory_id,
+        "active",
+        {**changes, "updated_at": clock.now().isoformat(), "expires_on": None},
+    )
+
+
+@app.post("/memories/{memory_id}/archive")
+def archive_memory(
+    memory_id: UUID, user: CurrentUser = Depends(get_current_user)
+) -> Memory:
+    """Move an active fact to Historical, chosen by the user (CP-53, REQ_F505).
+
+    Only the status changes. updated_at stays as it was, as on the automatic
+    archive (CP-48), and the fact can be restored.
+    """
+    return change_memory(user, memory_id, "active", {"status": "historical"})
+
+
+@app.post("/memories/{memory_id}/restore")
+def restore_memory(
+    memory_id: UUID, user: CurrentUser = Depends(get_current_user)
+) -> Memory:
+    """Bring a historical fact back to Active (REQ_F505).
+
+    Moves updated_at, as an edit does (CP-48), and clears expires_on, so a
+    restored fact whose date has passed is not archived again by the next
+    check-in. It follows the 60-day rule from now instead (MEM-10; Dylan,
+    1 December 2026). Above 50 active facts, the next memory update archives
+    the least recently updated as usual (MEM-9).
+    """
+    return change_memory(
+        user,
+        memory_id,
+        "historical",
+        {"status": "active", "updated_at": clock.now().isoformat(), "expires_on": None},
+    )
+
+
+@app.delete("/memories/{memory_id}", status_code=204)
+def delete_memory(
+    memory_id: UUID, user: CurrentUser = Depends(get_current_user)
+) -> Response:
+    """Delete a historical fact for good (CP-53). The app asks first (REQ_F503).
+
+    Active facts are archived first, never deleted, so they are not matched
+    here; the delete policy in the database enforces the same rule. 404 if the
+    fact is missing, someone else's or still active.
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("memories")
+            .delete()
+            .eq("id", str(memory_id))
+            .eq("user_id", user.id)
+            .eq("status", "historical")
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Memory not found.")
 
     return Response(status_code=204)

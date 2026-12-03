@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import {
     KeyboardAvoidingView,
     ScrollView,
@@ -12,6 +12,8 @@ import Animated, { LayoutAnimationConfig } from "react-native-reanimated";
 import { BackLink } from "@/components/back-link";
 import { PressableScale } from "@/components/pressable-scale";
 import { InfoCard, InfoEyebrow, InfoText } from "@/components/info-card";
+import { LoadingCards } from "@/components/loading-blocks";
+import { OfflineMessage } from "@/components/offline-message";
 import { rowExit, rowSlide } from "@/components/reminder-settings";
 import {
     ArchiveIcon,
@@ -20,9 +22,15 @@ import {
     RestoreIcon,
     TrashIcon,
 } from "@/components/icons";
+import {
+    archiveMemory,
+    deleteMemory,
+    editMemory,
+    listMemories,
+    restoreMemory,
+} from "@/lib/api";
 import { useBackToClose } from "@/lib/use-back-to-close";
 import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
-import { mockMemories } from "@/mocks/memories";
 import type { Memory } from "@/types/api";
 import { colors, inputFont, segmentShadow, type } from "@/theme";
 
@@ -136,6 +144,12 @@ function ActiveCard({
 }) {
     const [draft, setDraft] = useState(memory.fact_text);
 
+    // Each edit starts from the saved text, even after a save that failed
+    function edit() {
+        setDraft(memory.fact_text);
+        onEdit();
+    }
+
     function cancel() {
         setDraft(memory.fact_text);
         onCancel();
@@ -177,7 +191,7 @@ function ActiveCard({
             <CircleButton
                 fill={colors.sageFill}
                 label={`Edit memory: ${memory.fact_text}`}
-                onPress={onEdit}
+                onPress={edit}
             >
                 <PencilIcon color={colors.sageDeep} size={16} />
             </CircleButton>
@@ -257,19 +271,37 @@ function HistoricalCard({
 }
 
 // Screen 26. Every change saves straight away: PATCH /memories/{id} for an
-// edit, POST .../archive and .../restore, and DELETE, once the backend
-// exists. Identity fields never appear here (REQ_F504).
+// edit, POST .../archive and .../restore, and DELETE. Identity fields never
+// appear here (REQ_F504).
 export default function MemoryScreen() {
-    const [memories, setMemories] = useState<Memory[]>(mockMemories);
+    // null until the first load succeeds: the loading state, or the offline
+    // state if `failed`
+    const [memories, setMemories] = useState<Memory[] | null>(null);
+    const [failed, setFailed] = useState(false);
     const [tab, setTab] = useState<Tab>("active");
     const [open, setOpen] = useState<Open>(null);
     const [showInfo, setShowInfo] = useState(false);
     const keyboard = useCentreOnKeyboard();
     const editing = open?.mode === "edit";
 
-    const active = newestFirst(memories.filter((m) => m.status === "active"));
+    // REQ_F501: both tabs come from one request
+    async function load() {
+        setFailed(false);
+        try {
+            setMemories(await listMemories());
+        } catch {
+            setFailed(true);
+        }
+    }
+
+    useEffect(() => {
+        load();
+    }, []);
+
+    const all = memories ?? [];
+    const active = newestFirst(all.filter((m) => m.status === "active"));
     const historical = newestFirst(
-        memories.filter((m) => m.status === "historical"),
+        all.filter((m) => m.status === "historical"),
     );
     const sections = [
         {
@@ -282,10 +314,34 @@ export default function MemoryScreen() {
         },
     ];
 
-    function update(id: string, change: Partial<Memory>) {
+    // Put one fact into the list as given, such as the saved copy the
+    // backend sends back
+    function put(memory: Memory) {
         setMemories(
-            memories.map((m) => (m.id === id ? { ...m, ...change } : m)),
+            (current) =>
+                current &&
+                current.map((m) => (m.id === memory.id ? memory : m)),
         );
+    }
+
+    // Close the card, unless another one was opened in the meantime
+    function close(id: string) {
+        setOpen((current) => (current?.id === id ? null : current));
+    }
+
+    // Edit and archive show at once, then save, as on Profile and
+    // Reminders. The saved copy replaces the shown one; if the save fails,
+    // the fact goes back to how it was, since form errors are not designed.
+    function saveNow(
+        before: Memory,
+        shown: Partial<Memory>,
+        send: () => Promise<Memory>,
+    ) {
+        put({ ...before, ...shown });
+        setOpen(null);
+        send()
+            .then(put)
+            .catch(() => put(before));
     }
 
     function switchTab(next: Tab) {
@@ -293,32 +349,49 @@ export default function MemoryScreen() {
         setOpen(null);
     }
 
-    // REQ_F502. Left empty, the fact keeps its saved text.
-    function save(id: string, text: string) {
+    // REQ_F502. Left empty, the fact keeps its saved text, and unchanged
+    // text sends nothing.
+    function save(memory: Memory, text: string) {
         const trimmed = text.trim();
         if (trimmed === "") return;
-        update(id, {
-            fact_text: trimmed,
-            updated_at: new Date().toISOString(),
-        });
-        setOpen(null);
+        if (trimmed === memory.fact_text) {
+            setOpen(null);
+            return;
+        }
+        saveNow(memory, { fact_text: trimmed }, () =>
+            editMemory(memory.id, { fact_text: trimmed }),
+        );
     }
 
-    function archive(id: string) {
-        update(id, { status: "historical" });
-        setOpen(null);
+    // CP-53: no confirmation, since a restore undoes it
+    function archive(memory: Memory) {
+        saveNow(memory, { status: "historical" }, () =>
+            archiveMemory(memory.id),
+        );
     }
+
+    // Restore and delete come after a confirmation, so they wait for the
+    // backend. If either fails, the confirmation stays open to try again or
+    // cancel, and nothing pretends it worked, as on day detail's delete.
 
     // REQ_F505
-    function restore(id: string) {
-        update(id, { status: "active", updated_at: new Date().toISOString() });
-        setOpen(null);
+    async function restore(memory: Memory) {
+        try {
+            put(await restoreMemory(memory.id));
+            close(memory.id);
+        } catch {}
     }
 
     // REQ_F503: reached only through the confirmation
-    function remove(id: string) {
-        setMemories(memories.filter((m) => m.id !== id));
-        setOpen(null);
+    async function remove(memory: Memory) {
+        try {
+            await deleteMemory(memory.id);
+            setMemories(
+                (current) =>
+                    current && current.filter((m) => m.id !== memory.id),
+            );
+            close(memory.id);
+        } catch {}
     }
 
     function row(memory: Memory, card: ReactNode) {
@@ -361,150 +434,164 @@ export default function MemoryScreen() {
                         control. Edit or remove anything.
                     </Text>
 
-                    <View style={styles.segments}>
-                        {(["active", "historical"] as const).map((option) => {
-                            const selected = option === tab;
-                            return (
-                                <PressableScale
-                                    key={option}
-                                    style={[
-                                        styles.segment,
-                                        selected && styles.segmentOn,
-                                    ]}
-                                    onPress={() => switchTab(option)}
-                                    accessibilityRole="tab"
-                                    accessibilityState={{ selected }}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.segmentLabel,
-                                            selected && styles.segmentLabelOn,
-                                        ]}
-                                    >
-                                        {option === "active"
-                                            ? "Active"
-                                            : "Historical"}
-                                    </Text>
-                                </PressableScale>
-                            );
-                        })}
-                    </View>
+                    {/* Loading and offline from decision 29: the title stays */}
+                    {memories === null && !failed && (
+                        <View style={styles.loading}>
+                            <LoadingCards count={3} />
+                        </View>
+                    )}
+                    {memories === null && failed && (
+                        <View style={styles.offline}>
+                            <OfflineMessage onRetry={load} />
+                        </View>
+                    )}
 
-                    <Text style={styles.count}>{countLine(tab, count)}</Text>
-
-                    {/* Switching tabs swaps the list without the removal fade */}
-                    <LayoutAnimationConfig key={tab} skipEntering skipExiting>
-                        {tab === "active" &&
-                            (active.length === 0 ? (
-                                <View style={styles.emptyCard}>
-                                    <Text style={styles.emptyTitle}>
-                                        Nothing remembered yet
-                                    </Text>
-                                    <Text style={styles.emptyBody}>
-                                        As you check in, Meadow notes small
-                                        things that help future AI responses.
-                                        They show up here, and you can edit or
-                                        remove any of them.
-                                    </Text>
-                                </View>
-                            ) : (
-                                sections
-                                    .filter(
-                                        (section) => section.list.length > 0,
-                                    )
-                                    .map((section) => (
-                                        <View key={section.title}>
-                                            <Text style={styles.sectionLabel}>
-                                                {section.title}
+                    {memories !== null && (
+                        <>
+                            <View style={styles.segments}>
+                                {(["active", "historical"] as const).map((option) => {
+                                    const selected = option === tab;
+                                    return (
+                                        <PressableScale
+                                            key={option}
+                                            style={[
+                                                styles.segment,
+                                                selected && styles.segmentOn,
+                                            ]}
+                                            onPress={() => switchTab(option)}
+                                            accessibilityRole="tab"
+                                            accessibilityState={{ selected }}
+                                        >
+                                            <Text
+                                                style={[
+                                                    styles.segmentLabel,
+                                                    selected && styles.segmentLabelOn,
+                                                ]}
+                                            >
+                                                {option === "active"
+                                                    ? "Active"
+                                                    : "Historical"}
                                             </Text>
-                                            <View style={styles.list}>
-                                                {section.list.map((memory) =>
-                                                    row(
-                                                        memory,
-                                                        <ActiveCard
-                                                            memory={memory}
-                                                            editing={
-                                                                open?.id ===
-                                                                memory.id
-                                                            }
-                                                            onEdit={() =>
-                                                                setOpen({
-                                                                    id: memory.id,
-                                                                    mode: "edit",
-                                                                })
-                                                            }
-                                                            onArchive={() =>
-                                                                archive(
-                                                                    memory.id,
-                                                                )
-                                                            }
-                                                            onSave={(text) =>
-                                                                save(
-                                                                    memory.id,
-                                                                    text,
-                                                                )
-                                                            }
-                                                            onCancel={() =>
-                                                                setOpen(null)
-                                                            }
-                                                            cardRef={
-                                                                keyboard.cardRef
-                                                            }
-                                                            onCardLayout={
-                                                                keyboard.onCardLayout
-                                                            }
-                                                        />,
-                                                    ),
-                                                )}
-                                            </View>
-                                        </View>
-                                    ))
-                            ))}
+                                        </PressableScale>
+                                    );
+                                })}
+                            </View>
 
-                        {tab === "historical" &&
-                            (historical.length === 0 ? (
-                                <View style={styles.emptyCard}>
-                                    <Text style={styles.emptyTitle}>
-                                        No archived memories yet.
-                                    </Text>
-                                </View>
-                            ) : (
-                                <View style={styles.list}>
-                                    {historical.map((memory) =>
-                                        row(
-                                            memory,
-                                            <HistoricalCard
-                                                memory={memory}
-                                                confirming={
-                                                    open?.id === memory.id &&
-                                                    open.mode !== "edit"
-                                                        ? open.mode
-                                                        : null
-                                                }
-                                                onRestore={() =>
-                                                    setOpen({
-                                                        id: memory.id,
-                                                        mode: "restore",
-                                                    })
-                                                }
-                                                onDelete={() =>
-                                                    setOpen({
-                                                        id: memory.id,
-                                                        mode: "delete",
-                                                    })
-                                                }
-                                                onConfirm={() =>
-                                                    open?.mode === "restore"
-                                                        ? restore(memory.id)
-                                                        : remove(memory.id)
-                                                }
-                                                onCancel={() => setOpen(null)}
-                                            />,
-                                        ),
-                                    )}
-                                </View>
-                            ))}
-                    </LayoutAnimationConfig>
+                            <Text style={styles.count}>{countLine(tab, count)}</Text>
+
+                            {/* Switching tabs swaps the list without the removal fade */}
+                            <LayoutAnimationConfig key={tab} skipEntering skipExiting>
+                                {tab === "active" &&
+                                    (active.length === 0 ? (
+                                        <View style={styles.emptyCard}>
+                                            <Text style={styles.emptyTitle}>
+                                                Nothing remembered yet
+                                            </Text>
+                                            <Text style={styles.emptyBody}>
+                                                As you check in, Meadow notes small
+                                                things that help future AI responses.
+                                                They show up here, and you can edit or
+                                                remove any of them.
+                                            </Text>
+                                        </View>
+                                    ) : (
+                                        sections
+                                            .filter(
+                                                (section) => section.list.length > 0,
+                                            )
+                                            .map((section) => (
+                                                <View key={section.title}>
+                                                    <Text style={styles.sectionLabel}>
+                                                        {section.title}
+                                                    </Text>
+                                                    <View style={styles.list}>
+                                                        {section.list.map((memory) =>
+                                                            row(
+                                                                memory,
+                                                                <ActiveCard
+                                                                    memory={memory}
+                                                                    editing={
+                                                                        open?.id ===
+                                                                        memory.id
+                                                                    }
+                                                                    onEdit={() =>
+                                                                        setOpen({
+                                                                            id: memory.id,
+                                                                            mode: "edit",
+                                                                        })
+                                                                    }
+                                                                    onArchive={() =>
+                                                                        archive(memory)
+                                                                    }
+                                                                    onSave={(text) =>
+                                                                        save(
+                                                                            memory,
+                                                                            text,
+                                                                        )
+                                                                    }
+                                                                    onCancel={() =>
+                                                                        setOpen(null)
+                                                                    }
+                                                                    cardRef={
+                                                                        keyboard.cardRef
+                                                                    }
+                                                                    onCardLayout={
+                                                                        keyboard.onCardLayout
+                                                                    }
+                                                                />,
+                                                            ),
+                                                        )}
+                                                    </View>
+                                                </View>
+                                            ))
+                                    ))}
+
+                                {tab === "historical" &&
+                                    (historical.length === 0 ? (
+                                        <View style={styles.emptyCard}>
+                                            <Text style={styles.emptyTitle}>
+                                                No archived memories yet.
+                                            </Text>
+                                        </View>
+                                    ) : (
+                                        <View style={styles.list}>
+                                            {historical.map((memory) =>
+                                                row(
+                                                    memory,
+                                                    <HistoricalCard
+                                                        memory={memory}
+                                                        confirming={
+                                                            open?.id === memory.id &&
+                                                            open.mode !== "edit"
+                                                                ? open.mode
+                                                                : null
+                                                        }
+                                                        onRestore={() =>
+                                                            setOpen({
+                                                                id: memory.id,
+                                                                mode: "restore",
+                                                            })
+                                                        }
+                                                        onDelete={() =>
+                                                            setOpen({
+                                                                id: memory.id,
+                                                                mode: "delete",
+                                                            })
+                                                        }
+                                                        onConfirm={() =>
+                                                            open?.mode === "restore"
+                                                                ? restore(memory)
+                                                                : remove(memory)
+                                                        }
+                                                        onCancel={() => setOpen(null)}
+                                                    />,
+                                                ),
+                                            )}
+                                        </View>
+                                    ))}
+                            </LayoutAnimationConfig>
+                        </>
+                    )}
                 </ScrollView>
             </KeyboardAvoidingView>
 
@@ -547,10 +634,18 @@ const styles = StyleSheet.create({
     keyboard: {
         flex: 1,
     },
+    // flexGrow lets the offline state fill the screen below the title
     content: {
+        flexGrow: 1,
         paddingHorizontal: 22,
         paddingTop: 4,
         paddingBottom: 24,
+    },
+    loading: {
+        marginTop: 18,
+    },
+    offline: {
+        flex: 1,
     },
     header: {
         flexDirection: "row",
