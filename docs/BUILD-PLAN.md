@@ -99,20 +99,21 @@ The classifier work from the RQ1 chat. Moved from 15 November to the break week 
 
 ### Week 8, 23 to 29 November: responses, memory and history
 
-- [ ] LLM response shaped by the route, with fallbacks and the static crisis layout (REQ_F306, REQ_F309 to REQ_F311, REQ_F401 to REQ_F406)
-- [ ] Memory Engine, insert and archive only (REQ_F308, REQ_F501 to REQ_F505)
-- [ ] History endpoints for Home, Calendar, day detail and Stats; retry (REQ_F312)
-- [ ] Replace the mock file with real API calls, screen by screen
-- [ ] Architecture diagram, first version: one drawing for report Figure 3.1 and, simplified to four boxes, the poster ([poster.md](poster.md))
+- [x] LLM response shaped by the route, with fallbacks and the static crisis layout (REQ_F306, REQ_F309 to REQ_F311, REQ_F401 to REQ_F406) *(40 to 80 words; the crisis reply names one thing the user wrote)*
+- [x] Memory Engine, insert and archive only (REQ_F308, REQ_F501 to REQ_F505) *(the write path: insert, archive and reaffirm after every reply, CP-61. The Memory screen's endpoints carried into week 9)*
+- [x] History endpoints for Home, Calendar, day detail and Stats; retry (REQ_F312) *(plus delete, F006)*
+- [ ] Replace the mock file with real API calls, screen by screen *(check-in, retry, history, day detail and the profile done by 1 December; memories, DASS-21 and quotes left)*
+- [x] Architecture diagram, first version: one drawing for report Figure 3.1 and, simplified to four boxes, the poster ([poster.md](poster.md)) *(Figure 3.1 version done 1 December, with the cloud server of CP-62; the four-box poster version is in week 9)*
 
 **Done when:** a full check-in runs on the phone, from login to response to saved memory to calendar.
 
 ### Week 9, 30 November to 6 December: the rest, tests and the APK
 
+- [ ] Memory screen endpoints and wiring: list, edit, archive, restore, delete (REQ_F501 to REQ_F505) *(carried from week 8)*
 - [ ] DASS-21 scoring *(Dylan)* and its AI response, which never routes
-- [ ] Profile, encrypted API key, log out, delete account
+- [ ] Profile, encrypted API key, log out, delete account *(sign-in gate, onboarding saves, profile and reminders saving, and log out done 1 December; the API key and delete account left)*
 - ~~Reminder notifications~~ *Cut 26 November (CP-60). The settings still save; for the demo, label or hide them*
-- [ ] Hide the Google sign-in button on login and register (CP-60)
+- [x] Hide the Google sign-in button on login and register (CP-60) *(1 December, behind a flag)*
 - [ ] App tests with Jest; the README test map with every requirement id
 - [ ] Cloud server (CP-62): IP ServerOne C2 running the backend and the classifier, `https` on a fixed domain, classifier private. Before the APK, so it is built with the permanent URL
 - [ ] APK through EAS Build, installed and checked on the phone (the release checklist in `CLAUDE.md`)
@@ -167,3 +168,4 @@ One line a week, written on Sunday.
 | 5 | Fonts, theme, navigation, bottom bar, press feedback, primary button, login, register, onboarding 3 and 4; CP-40, CP-41 and CP-43. RQ1 tokeniser check, chunking trial and workbook | Slipped: screen 5 carried into week 6 (first carry) |
 | 6 | Screen 5 finished, mock data and types, check-in flow with the 10-word gate, screens 6 to 16 with fake responses, Jest set up; CP-44 to CP-51 | On target: finished overnight on Sun 8 November, nothing carried into week 7 |
 | 7 | Chart and month grid (Dylan), screens 17 to 27 with fake data including DASS-21, loading, offline and empty states, every button and the back button; CP-52 and CP-53 | Slipped: the last pass (back button, AI key prompt) finished on Tue 17 November in the break week; RQ1 Test 2 moved to the break week |
+| 8 | LLM responses on all three paths, the Memory Engine write path, history endpoints with retry and delete, and the check-in and history screens on real data; CP-61 | Slipped: the Memory screen endpoints, the remaining mocks and the architecture diagram carried into week 9 |
