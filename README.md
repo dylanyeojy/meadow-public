@@ -17,7 +17,8 @@ Meadow is three programs that talk over HTTP and JSON: a React Native app writte
 | [backend/](backend/README.md) | The FastAPI backend: routing and safety core, LLM calls, Memory Engine, database gateway |
 | [classifier/](classifier/README.md) | The MentalBERT service, and the RQ1 evaluation in `classifier/evaluation/` |
 | [assets/](assets/README.md) | Fonts and icons from the design |
+| [TESTS.md](TESTS.md) | How to run the three test suites, and every requirement id with the tests or demo that check it |
 
 ## Running
 
-Each part has its own setup steps in its README.
+Each part has its own setup steps in its README. The tests, and how to run them, are in [TESTS.md](TESTS.md).
