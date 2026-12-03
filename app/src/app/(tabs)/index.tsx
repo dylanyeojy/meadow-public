@@ -74,9 +74,9 @@ export default function HomeScreen() {
                         <Text style={styles.checkInTitle}>
                             Ready to check in?
                         </Text>
-                        {/* Restates the NF003 two-minute target */}
+                        {/* A typical entry. NF003 times the 10-word minimum (CP-64) */}
                         <Text style={styles.checkInSubtitle}>
-                            Two minutes, just for you.
+                            Five minutes, just for you.
                         </Text>
                     </View>
                     <View style={styles.plus}>
