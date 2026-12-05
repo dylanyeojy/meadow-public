@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { BackHandler, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
+import { PulsingDots } from "@/components/breathing";
 import { CheckIcon } from "@/components/icons";
 import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { DASS_ITEMS, DASS_OPTIONS } from "@/lib/dass21";
-import { fakeSubmitDass } from "@/mocks/dass21";
+import { submitDass } from "@/lib/api";
 import { colors, screenBottomPadding, type } from "@/theme";
 
 const TOTAL = DASS_ITEMS.length;
@@ -25,20 +26,23 @@ export default function DassQuestionsScreen() {
     const isLast = index === TOTAL - 1;
 
     // The Android back button steps to the previous question; on the first
-    // one it leaves, as Close does
+    // one it leaves, as Close does. While the answers are saving it does
+    // nothing, so the user cannot leave half way through.
     useEffect(() => {
-        if (index === 0) {
+        if (index === 0 && !submitting) {
             return;
         }
         const subscription = BackHandler.addEventListener(
             "hardwareBackPress",
             () => {
-                setIndex(index - 1);
+                if (!submitting) {
+                    setIndex(index - 1);
+                }
                 return true;
             },
         );
         return () => subscription.remove();
-    }, [index]);
+    }, [index, submitting]);
 
     function choose(option: number) {
         const next = [...answers];
@@ -51,18 +55,35 @@ export default function DassQuestionsScreen() {
             setIndex(index + 1);
             return;
         }
+        // Saving also writes the AI response, so it can take a few seconds.
+        // If it fails, the answers stay here and the button comes back, so
+        // the user can try again without answering everything twice.
         setSubmitting(true);
-        const id = await fakeSubmitDass(answers as number[]);
-        router.replace({ pathname: "/dass/[id]", params: { id, from } });
+        try {
+            const result = await submitDass(answers as number[]);
+            router.replace({
+                pathname: "/dass/[id]",
+                params: { id: result.id, from },
+            });
+        } catch {
+            setSubmitting(false);
+        }
     }
 
     return (
         <SafeAreaView style={styles.screen}>
             <View style={styles.header}>
+                {/* Hidden while saving, but still laid out, so the count
+                    stays where it is */}
                 <PressableScale
-                    style={styles.close}
+                    style={[styles.close, submitting && styles.hidden]}
                     onPress={() => router.back()}
+                    disabled={submitting}
                     accessibilityRole="button"
+                    accessibilityElementsHidden={submitting}
+                    importantForAccessibility={
+                        submitting ? "no-hide-descendants" : "auto"
+                    }
                 >
                     <Text style={styles.closeLabel}>Close</Text>
                 </PressableScale>
@@ -108,8 +129,13 @@ export default function DassQuestionsScreen() {
                                     selected && styles.optionSelected,
                                 ]}
                                 onPress={() => choose(option)}
+                                // Fixed once the answers are sent
+                                disabled={submitting}
                                 accessibilityRole="radio"
-                                accessibilityState={{ checked: selected }}
+                                accessibilityState={{
+                                    checked: selected,
+                                    disabled: submitting,
+                                }}
                             >
                                 <Text
                                     style={[
@@ -133,12 +159,23 @@ export default function DassQuestionsScreen() {
                 </View>
             </ScrollView>
 
-            <PrimaryButton
-                label={isLast ? "See results" : "Next"}
-                onPress={next}
-                disabled={answer === null || submitting}
-                style={styles.next}
-            />
+            {/* While saving: screen 27's retry dots in the button's place (CP-46) */}
+            {submitting ? (
+                <View
+                    style={[styles.next, styles.saving]}
+                    accessible
+                    accessibilityLabel="Saving your answers"
+                >
+                    <PulsingDots />
+                </View>
+            ) : (
+                <PrimaryButton
+                    label={isLast ? "See results" : "Next"}
+                    onPress={next}
+                    disabled={answer === null}
+                    style={styles.next}
+                />
+            )}
         </SafeAreaView>
     );
 }
@@ -254,5 +291,12 @@ const styles = StyleSheet.create({
     },
     next: {
         marginTop: 16,
+    },
+    // About the button's height (16 above and below a 17px label), so the
+    // screen does not move when the dots replace it
+    saving: {
+        minHeight: 54,
+        alignItems: "center",
+        justifyContent: "center",
     },
 });

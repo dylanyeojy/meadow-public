@@ -11,10 +11,10 @@ import {
     PhoneIcon,
 } from "@/components/icons";
 import { formatClock, formatShortDate } from "@/lib/dates";
-import { dassHistory } from "@/mocks/dass21";
+import { useDassHistory } from "@/lib/use-dass-history";
 import { useProfile } from "@/contexts/session";
 import { colors, type } from "@/theme";
-import type { ReminderConfig } from "@/types/api";
+import type { DassSummary, ReminderConfig } from "@/types/api";
 
 // The preset is worked out from the days, never stored (08, reminder_config)
 function presetName(days: number[]): string {
@@ -34,12 +34,16 @@ function reminderSummary(config: ReminderConfig): string {
     return `${presetName(config.days)} · ${times}`;
 }
 
-// The empty state from 10 reads "Not taken yet"
-function dassSummary(): string {
-    if (dassHistory.length === 0) {
+// The empty state from 10 reads "Not taken yet". Until the history has
+// loaded, the row reads as it does with no date.
+function dassSummary(results: DassSummary[] | null): string {
+    if (results === null) {
+        return "Periodic self check";
+    }
+    if (results.length === 0) {
         return "Not taken yet";
     }
-    const latest = new Date(dassHistory[0].created_at);
+    const latest = new Date(results[0].created_at);
     return `Periodic self check · last done ${formatShortDate(latest)}`;
 }
 
@@ -83,6 +87,7 @@ function MenuRow({
 // Screen 21. The rows open their screens as each one is built (week 7).
 export default function MoreScreen() {
     const profile = useProfile();
+    const { results: dassResults } = useDassHistory();
     const details = [
         profile.university,
         profile.year_of_study && `Year ${profile.year_of_study}`,
@@ -135,7 +140,7 @@ export default function MoreScreen() {
                         icon={<AssessmentIcon color={colors.sage} size={18} />}
                         tileColor={colors.sageFill}
                         title="DASS-21 assessment"
-                        sublabel={dassSummary()}
+                        sublabel={dassSummary(dassResults)}
                         onPress={() => router.push("/dass")}
                     />
                     {/* The only ochre tile: priority without alarm */}

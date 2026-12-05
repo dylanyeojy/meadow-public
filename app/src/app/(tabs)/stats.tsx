@@ -12,7 +12,7 @@ import { meanPoint, Range, TrendPoint, trendFor } from "@/lib/history";
 import { LoadingCards } from "@/components/loading-blocks";
 import { OfflineMessage } from "@/components/offline-message";
 import { useCheckInHistory } from "@/lib/use-check-in-history";
-import { dassHistory } from "@/mocks/dass21";
+import { useDassHistory } from "@/lib/use-dass-history";
 import type { DassSubscale, DassSummary } from "@/types/api";
 import { colors, type } from "@/theme";
 
@@ -96,6 +96,10 @@ export default function StatsScreen() {
     const { entries, failed, reload } = useCheckInHistory();
     const { daily, points } = trendFor(entries ?? [], range);
     const averages = daily.length > 0 ? meanPoint(daily) : null;
+    // null until loaded: the DASS-21 card waits for it rather than showing
+    // the empty state by mistake
+    const { results: dassResults } = useDassHistory();
+    const dassHistory = dassResults ?? [];
     const dassRows = showAllDass
         ? dassHistory
         : dassHistory.slice(0, DASS_PREVIEW);
@@ -221,59 +225,61 @@ export default function StatsScreen() {
                 )}
 
                 {/* DASS-21 stays separate from the check-in pipeline */}
-                <View style={[styles.card, styles.dassCard]}>
-                    <View style={styles.dassHeader}>
-                        <Text style={styles.cardTitle}>DASS-21 history</Text>
-                        {dassHistory.length > DASS_PREVIEW && (
-                            <PressableScale
-                                style={styles.seeAll}
-                                onPress={() => setShowAllDass(!showAllDass)}
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.seeAllLabel}>
-                                    {showAllDass ? "Show fewer" : "See all"}
+                {dassResults !== null && (
+                    <View style={[styles.card, styles.dassCard]}>
+                        <View style={styles.dassHeader}>
+                            <Text style={styles.cardTitle}>DASS-21 history</Text>
+                            {dassHistory.length > DASS_PREVIEW && (
+                                <PressableScale
+                                    style={styles.seeAll}
+                                    onPress={() => setShowAllDass(!showAllDass)}
+                                    accessibilityRole="button"
+                                >
+                                    <Text style={styles.seeAllLabel}>
+                                        {showAllDass ? "Show fewer" : "See all"}
+                                    </Text>
+                                </PressableScale>
+                            )}
+                        </View>
+
+                        {dassHistory.length === 0 ? (
+                            <>
+                                <Text style={styles.dassCaption}>
+                                    You haven't taken the DASS-21 yet.
                                 </Text>
-                            </PressableScale>
+                                {/* Opens the introduction, screen 22a */}
+                                <PressableScale
+                                    style={styles.takeButton}
+                                    onPress={() =>
+                                        router.push({
+                                            pathname: "/dass",
+                                            params: { from: "stats" },
+                                        })
+                                    }
+                                    accessibilityRole="button"
+                                >
+                                    <Text style={styles.takeLabel}>
+                                        Take the assessment
+                                    </Text>
+                                </PressableScale>
+                            </>
+                        ) : (
+                            <>
+                                <Text style={styles.dassCaption}>
+                                    Your own scores for depression, anxiety and
+                                    stress. Tap a check to see the full result.
+                                </Text>
+                                {dassRows.map((result, index) => (
+                                    <DassRow
+                                        key={result.id}
+                                        result={result}
+                                        last={index === dassRows.length - 1}
+                                    />
+                                ))}
+                            </>
                         )}
                     </View>
-
-                    {dassHistory.length === 0 ? (
-                        <>
-                            <Text style={styles.dassCaption}>
-                                You haven't taken the DASS-21 yet.
-                            </Text>
-                            {/* Opens the introduction, screen 22a */}
-                            <PressableScale
-                                style={styles.takeButton}
-                                onPress={() =>
-                                    router.push({
-                                        pathname: "/dass",
-                                        params: { from: "stats" },
-                                    })
-                                }
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.takeLabel}>
-                                    Take the assessment
-                                </Text>
-                            </PressableScale>
-                        </>
-                    ) : (
-                        <>
-                            <Text style={styles.dassCaption}>
-                                Your own scores for depression, anxiety and
-                                stress. Tap a check to see the full result.
-                            </Text>
-                            {dassRows.map((result, index) => (
-                                <DassRow
-                                    key={result.id}
-                                    result={result}
-                                    last={index === dassRows.length - 1}
-                                />
-                            ))}
-                        </>
-                    )}
-                </View>
+                )}
             </ScrollView>
 
             {/* Says which way each rating runs, since anxiety's 5 is calm (CP-52) */}

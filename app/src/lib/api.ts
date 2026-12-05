@@ -11,6 +11,8 @@ import type {
     CheckInDetail,
     CheckInResponse,
     CheckInSummary,
+    DassResult,
+    DassSummary,
     Memory,
     MemoryCategory,
     Profile,
@@ -211,4 +213,37 @@ export function restoreMemory(id: string): Promise<Memory> {
 // (REQ_F503).
 export function deleteMemory(id: string): Promise<void> {
     return request<void>("DELETE", `/memories/${id}`);
+}
+
+// POST /dass21: the 21 answers, 0 to 3 each, in question order. The server
+// scores them, saves the result and writes its AI response, which takes as
+// long as a check-in's (DASS-3, DASS-5).
+export function submitDass(answers: number[]): Promise<DassResult> {
+    return request<DassResult>(
+        "POST",
+        "/dass21",
+        { answers },
+        PIPELINE_TIMEOUT_MS,
+    );
+}
+
+// GET /dass21: every result, newest first, for Stats and More (DASS-10)
+export function listDass(): Promise<DassSummary[]> {
+    return request<DassSummary[]>("GET", "/dass21");
+}
+
+// GET /dass21/{id}: one result for screen 27
+export function getDass(id: string): Promise<DassResult> {
+    return request<DassResult>("GET", `/dass21/${id}`);
+}
+
+// POST /dass21/{id}/retry: write a missing AI response (DASS-6). 409 if one
+// exists.
+export function retryDass(id: string): Promise<DassResult> {
+    return request<DassResult>(
+        "POST",
+        `/dass21/${id}/retry`,
+        undefined,
+        PIPELINE_TIMEOUT_MS,
+    );
 }

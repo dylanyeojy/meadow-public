@@ -1,5 +1,5 @@
 import logging
-from typing import Literal
+from typing import Annotated, Literal
 from datetime import date, datetime, time, timedelta
 from uuid import UUID
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Response
@@ -11,9 +11,10 @@ from classifier_client import classify
 from routing import route
 from api_key import encrypt_key, get_api_key
 from llm_client import generate
-from prompts import system_prompt, user_message
+from prompts import DASS21_SYSTEM, dass21_message, system_prompt, user_message
 from memory import load_memory_block
 from memory_update import update_memory
+from dass21 import raw_scores, scored, show_support
 import clock
 from clock import MALAYSIA, malaysia_date
 
@@ -777,3 +778,221 @@ def delete_memory(
         raise HTTPException(status_code=404, detail="Memory not found.")
 
     return Response(status_code=204)
+
+
+# ---------------------------------------------------------------------------
+# DASS-21 (F007, DASS-1 to DASS-9). Structurally separate from the check-in
+# pipeline: never classified, never routed, and never written to memory.
+# ---------------------------------------------------------------------------
+
+DassBand = Literal["normal", "mild", "moderate", "severe", "extremely_severe"]
+
+
+class DassAnswers(BaseModel):
+    """The 21 answers, in question order, 0 to 3 each (DASS-2)."""
+
+    answers: list[Annotated[int, Field(ge=0, le=3)]] = Field(min_length=21, max_length=21)
+
+
+class DassSubscale(BaseModel):
+    score: int  # doubled, 0 to 42
+    band: DassBand
+
+
+class DassSummary(BaseModel):
+    """One result in the history on Stats (DASS-10)."""
+
+    id: str
+    created_at: datetime
+    depression: DassSubscale
+    anxiety: DassSubscale
+    stress: DassSubscale
+
+
+class DassResult(DassSummary):
+    """One result for screen 27, with its AI response (DASS-5, DASS-6, DASS-7)."""
+
+    ai_response: str | None
+    ai_status: Literal["complete", "no_api_key", "generation_failed"]
+    show_support: bool
+
+
+DASS_COLUMNS = "id, created_at, depression_score, anxiety_score, stress_score, ai_response"
+
+
+def stored_raw(row: dict) -> dict[str, int]:
+    """The three raw sums as stored, keyed by subscale."""
+    return {
+        "depression": row["depression_score"],
+        "anxiety": row["anxiety_score"],
+        "stress": row["stress_score"],
+    }
+
+
+def dass_summary(row: dict) -> DassSummary:
+    scores = scored(stored_raw(row))
+    return DassSummary(id=row["id"], created_at=row["created_at"], **scores)
+
+
+def dass_result(row: dict, ai_status: str) -> DassResult:
+    scores = scored(stored_raw(row))
+    return DassResult(
+        id=row["id"],
+        created_at=row["created_at"],
+        **scores,
+        ai_response=row["ai_response"],
+        ai_status=ai_status,
+        show_support=show_support(scores),
+    )
+
+
+def previous_dass(user: CurrentUser, before: str) -> dict | None:
+    """The user's result taken just before `before`, or None on a first check."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("dass21_results")
+            .select(DASS_COLUMNS)
+            .eq("user_id", user.id)
+            .lt("created_at", before)
+            .order("created_at", desc=True)
+            .limit(1)
+            .execute()
+        )
+    if not response.data:
+        return None
+    return response.data[0]
+
+
+def write_dass_response(row: dict, user: CurrentUser) -> DassResult:
+    """Steps 2 to 6 of POST /dass21 for a saved result, shared with the retry.
+
+    With no key, the result is returned as it is (no_api_key). Otherwise the
+    comparison with the previous result is worked out in code, memory is read
+    through the check-in's read path (REQ_F306), and one AI response is
+    written. A failed call stores nothing and invents nothing
+    (generation_failed). No memory update ever runs: a band must never
+    become a stored fact (DASS-4, DASS-5).
+    """
+    api_key = get_api_key(user)
+    if not api_key:
+        return dass_result(row, "no_api_key")
+
+    scores = scored(stored_raw(row))
+    taken_on = malaysia_date(row["created_at"])
+
+    previous_row = previous_dass(user, row["created_at"])
+    previous = None
+    previous_on = None
+    if previous_row is not None:
+        previous = scored(stored_raw(previous_row))
+        previous_on = malaysia_date(previous_row["created_at"])
+
+    message = dass21_message(scores, taken_on, previous, previous_on, load_memory_block(user))
+    reply = generate(api_key, DASS21_SYSTEM, message)
+    if reply is None:
+        return dass_result(row, "generation_failed")
+
+    with user_db(user.token) as db:
+        db.table("dass21_results").update({"ai_response": reply}).eq(
+            "id", row["id"]
+        ).execute()
+
+    return dass_result({**row, "ai_response": reply}, "complete")
+
+
+@app.post("/dass21")
+def create_dass(body: DassAnswers, user: CurrentUser = Depends(get_current_user)) -> DassResult:
+    """Score and save a completed DASS-21, then write its AI response (DASS-3, DASS-5).
+
+    The three raw sums are saved first, so the result exists whatever
+    happens next. Never touches the classifier or the router (DASS-1).
+    """
+    raw = raw_scores(body.answers)
+
+    with user_db(user.token) as db:
+        response = (
+            db.table("dass21_results")
+            .insert(
+                {
+                    "user_id": user.id,
+                    "depression_score": raw["depression"],
+                    "anxiety_score": raw["anxiety"],
+                    "stress_score": raw["stress"],
+                }
+            )
+            .execute()
+        )
+
+    row = response.data[0]
+    return write_dass_response(row, user)
+
+
+@app.get("/dass21")
+def list_dass(user: CurrentUser = Depends(get_current_user)) -> list[DassSummary]:
+    """The user's DASS-21 results, newest first, for Stats and More (DASS-10)."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("dass21_results")
+            .select(DASS_COLUMNS)
+            .eq("user_id", user.id)
+            .order("created_at", desc=True)
+            .execute()
+        )
+
+    summaries = []
+    for row in response.data:
+        summaries.append(dass_summary(row))
+    return summaries
+
+
+@app.get("/dass21/{result_id}")
+def get_dass(result_id: UUID, user: CurrentUser = Depends(get_current_user)) -> DassResult:
+    """One result for screen 27 (DASS-6). 404 if missing or someone else's (REQ_F002).
+
+    With no AI response, the status says why for the screen's copy: no key
+    stored now, or a call that failed (retryable either way).
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("dass21_results")
+            .select(DASS_COLUMNS)
+            .eq("id", str(result_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Result not found.")
+
+    row = response.data[0]
+    if row["ai_response"] is not None:
+        return dass_result(row, "complete")
+    if get_api_key(user) is None:
+        return dass_result(row, "no_api_key")
+    return dass_result(row, "generation_failed")
+
+
+@app.post("/dass21/{result_id}/retry")
+def retry_dass(result_id: UUID, user: CurrentUser = Depends(get_current_user)) -> DassResult:
+    """Write the missing AI response for a saved result (DASS-6).
+
+    404 if missing or someone else's, 409 if it already has a response:
+    responses are never regenerated, as on check-ins.
+    """
+    with user_db(user.token) as db:
+        response = (
+            db.table("dass21_results")
+            .select(DASS_COLUMNS)
+            .eq("id", str(result_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Result not found.")
+
+    row = response.data[0]
+    if row["ai_response"] is not None:
+        raise HTTPException(status_code=409, detail="This result already has an AI response.")
+
+    return write_dass_response(row, user)

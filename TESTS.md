@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion | 245 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21 | 288 |
 | `classifier/tests/` (pytest) | Splitting long entries into 128-token chunks and combining their scores | 16 |
 | `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 24 |
 
-All 285 passed on 6 December 2026.
+All 328 passed on 6 December 2026.
 
 ## Running the tests
 
@@ -119,7 +119,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | Function | Evidence | Where |
 | --- | --- | --- |
 | F006 Progress and history | Test, Demo | `backend/tests/test_history.py`: the five `test_f006_` tests, `test_delete_removes_the_users_own_entry`, `test_delete_id_must_be_a_uuid`, `test_detail_id_must_be_a_uuid`. Demo: Home, Calendar, Stats and day detail |
-| F007 Periodic assessment (DASS-21) | Demo | Tests are added with the DASS-21 scoring |
+| F007 Periodic assessment (DASS-21) | Test, Demo | `backend/tests/test_dass21.py`: all its tests. Scoring and the published band boundaries (`test_dass3_`, `test_dass4_`), the support flag (`test_dass7_`), the AI response that compares in code and never diagnoses (`test_dass5_`), the keyless, failed and retry states (`test_dass6_`), 21 answers of 0 to 3 only (`test_dass2_`), and that it is never classified, routed or written to memory (every endpoint test) |
 | F008 Support and settings | Test, Demo | `backend/tests/test_account.py`: all four tests (delete account). `test_api_key.py`: all twelve tests. `test_check_ins.py`: `test_llm9_no_key_saves_and_points_to_the_key_field`. `test_profile.py`: the `REQ_F107` tests. `app/__tests__/crisis.test.tsx`: the directory tests |
 
 ## Non-functional requirements

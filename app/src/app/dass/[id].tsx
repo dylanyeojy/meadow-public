@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
@@ -11,6 +11,8 @@ import {
     RefreshIcon,
 } from "@/components/icons";
 import { InfoCard, InfoText } from "@/components/info-card";
+import { LoadingCards } from "@/components/loading-blocks";
+import { OfflineMessage } from "@/components/offline-message";
 import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { SupportChip } from "@/components/support-chip";
@@ -22,8 +24,8 @@ import {
     DassSubscaleName,
     isRaised,
 } from "@/lib/dass21";
-import { fakeGetDass, fakeRetryDass } from "@/mocks/dass21";
-import type { DassSubscale } from "@/types/api";
+import { ApiError, getDass, retryDass } from "@/lib/api";
+import type { DassResult, DassSubscale } from "@/types/api";
 import { colors, moodScale, screenBottomPadding, type } from "@/theme";
 
 const SUBSCALES: { key: DassSubscaleName; name: string }[] = [
@@ -120,14 +122,26 @@ function ScoreCard({
 
 type RetryState = "idle" | "running" | "failed";
 
-// generation_failed: the 19b treatment, with cause-neutral copy
-function RetryCard({ id }: { id: string }) {
+// generation_failed: the 19b treatment, with cause-neutral copy. A retry
+// that works hands the updated result back, and the response takes the
+// card's place (DASS-6).
+function RetryCard({
+    id,
+    onDone,
+}: {
+    id: string;
+    onDone: (result: DassResult) => void;
+}) {
     const [retry, setRetry] = useState<RetryState>("idle");
 
     async function generate() {
         setRetry("running");
         try {
-            await fakeRetryDass(id);
+            const result = await retryDass(id);
+            if (result.ai_status === "generation_failed") {
+                setRetry("failed");
+            }
+            onDone(result);
         } catch {
             setRetry("failed");
         }
@@ -178,8 +192,27 @@ export default function DassResultsScreen() {
         id: string;
         from?: string;
     }>();
-    const result = fakeGetDass(id);
+    const [result, setResult] = useState<DassResult | null>(null);
+    const [failed, setFailed] = useState(false);
     const [showInfo, setShowInfo] = useState(false);
+
+    async function load() {
+        setFailed(false);
+        try {
+            setResult(await getDass(id));
+        } catch (error) {
+            // Gone since the list loaded: nothing to show here
+            if (error instanceof ApiError && error.status === 404) {
+                router.back();
+                return;
+            }
+            setFailed(true);
+        }
+    }
+
+    useEffect(() => {
+        load();
+    }, [id]);
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -200,6 +233,18 @@ export default function DassResultsScreen() {
                     </PressableScale>
                 </View>
                 <Text style={styles.title}>Your DASS-21 results</Text>
+
+                {/* Loading and offline from decision 29: the title stays */}
+                {result === null && !failed && (
+                    <View style={styles.loading}>
+                        <LoadingCards count={3} />
+                    </View>
+                )}
+                {result === null && failed && (
+                    <View style={styles.offline}>
+                        <OfflineMessage onRetry={load} />
+                    </View>
+                )}
 
                 {result && (
                     <>
@@ -243,7 +288,7 @@ export default function DassResultsScreen() {
                             </PressableScale>
                         )}
                         {result.ai_status === "generation_failed" && (
-                            <RetryCard id={result.id} />
+                            <RetryCard id={result.id} onDone={setResult} />
                         )}
 
                         {/* Fixed content, set by the server (decision 17) */}
@@ -336,10 +381,18 @@ const styles = StyleSheet.create({
     scroll: {
         flex: 1,
     },
+    // flexGrow lets the offline state fill the screen below the title
     content: {
+        flexGrow: 1,
         paddingHorizontal: 22,
         paddingTop: 4,
         paddingBottom: 16,
+    },
+    loading: {
+        marginTop: 18,
+    },
+    offline: {
+        flex: 1,
     },
     header: {
         flexDirection: "row",
