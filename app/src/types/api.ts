@@ -114,3 +114,11 @@ export type DassResult = DassSummary & {
     ai_status: DassAiStatus;
     show_support: boolean;
 };
+
+// One quote from GET /quotes (PR-9). Every user starts with five starter
+// quotes, which name their author after a hyphen, and can edit or delete
+// them like their own (CP-71).
+export type Quote = {
+    id: string;
+    quote_text: string;
+};

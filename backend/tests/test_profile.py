@@ -150,6 +150,19 @@ def test_req_f106_onboarding_save_creates_the_row_for_this_user(monkeypatch, cli
     assert response.json()["name"] == "Aina Rahman"
 
 
+def test_cp71_a_new_profile_gets_the_starter_quotes_and_a_later_edit_does_not(monkeypatch, client):
+    seeded = []
+    monkeypatch.setattr(main, "seed_starter_quotes", lambda db, user: seeded.append(user.id))
+
+    use_rows(monkeypatch, [ROW], first=[])
+    client.patch("/profile", json={"name": "Aina Rahman"})
+    assert seeded == ["user-123"]
+
+    use_rows(monkeypatch, [ROW])
+    client.patch("/profile", json={"course": "Psychology"})
+    assert seeded == ["user-123"]  # only once, when the profile is created
+
+
 def test_req_f106_a_later_edit_updates_only_the_changed_field(monkeypatch, client):
     fake = use_rows(monkeypatch, [ROW])
 

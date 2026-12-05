@@ -15,6 +15,7 @@ from prompts import DASS21_SYSTEM, dass21_message, system_prompt, user_message
 from memory import load_memory_block
 from memory_update import update_memory
 from dass21 import raw_scores, scored, show_support
+from quotes import STARTER_QUOTES
 import clock
 from clock import MALAYSIA, malaysia_date
 
@@ -289,8 +290,27 @@ def patch_profile(
                         status_code=422, detail="A new profile needs a name."
                     )
                 db.table("profiles").insert({**changes, "user_id": user.id}).execute()
+                seed_starter_quotes(db, user)
 
     return get_profile(user)
+
+
+def seed_starter_quotes(db, user: CurrentUser) -> None:
+    """Give a new profile the five starter quotes, as the user's own rows (CP-71).
+
+    Each is a millionth of a second later than the one before, so they list
+    in this order. A failure here is logged, not raised: the profile is
+    already saved, and quotes are not needed to use Meadow.
+    """
+    start = clock.now()
+    rows = []
+    for index, text in enumerate(STARTER_QUOTES):
+        added = start + timedelta(microseconds=index)
+        rows.append({"user_id": user.id, "quote_text": text, "created_at": added.isoformat()})
+    try:
+        db.table("quotes").insert(rows).execute()
+    except Exception:
+        log.exception("Starter quotes were not added")
 
 
 @app.put("/profile/api-key")
@@ -996,3 +1016,96 @@ def retry_dass(result_id: UUID, user: CurrentUser = Depends(get_current_user)) -
         raise HTTPException(status_code=409, detail="This result already has an AI response.")
 
     return write_dass_response(row, user)
+
+
+# ---------------------------------------------------------------------------
+# Quotes (PR-9, PR-10, CP-71): the user's own, which start as the five
+# starter quotes. The quote of the day is picked in the app from the date.
+# ---------------------------------------------------------------------------
+
+MAX_QUOTE_LENGTH = 300
+
+
+class Quote(BaseModel):
+    id: str
+    quote_text: str
+
+
+class QuoteIn(BaseModel):
+    quote_text: str
+
+    @field_validator("quote_text")
+    @classmethod
+    def not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("A quote cannot be empty.")
+        if len(value) > MAX_QUOTE_LENGTH:
+            raise ValueError(f"A quote can be at most {MAX_QUOTE_LENGTH} characters.")
+        return value
+
+
+@app.get("/quotes")
+def list_quotes(user: CurrentUser = Depends(get_current_user)) -> list[Quote]:
+    """The user's quotes, in the order they were added (PR-9)."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("quotes")
+            .select("id, quote_text")
+            .eq("user_id", user.id)
+            .order("created_at")
+            .execute()
+        )
+
+    quotes = []
+    for row in response.data:
+        quotes.append(Quote.model_validate(row))
+    return quotes
+
+
+@app.post("/quotes")
+def add_quote(body: QuoteIn, user: CurrentUser = Depends(get_current_user)) -> Quote:
+    """Add a quote, from Reminders (PR-10)."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("quotes")
+            .insert({"user_id": user.id, "quote_text": body.quote_text})
+            .execute()
+        )
+    return Quote.model_validate(response.data[0])
+
+
+@app.patch("/quotes/{quote_id}")
+def edit_quote(
+    quote_id: UUID, body: QuoteIn, user: CurrentUser = Depends(get_current_user)
+) -> Quote:
+    """Edit a quote in place, a starter quote included (PR-10). 404 if missing or someone else's (REQ_F002)."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("quotes")
+            .update({"quote_text": body.quote_text})
+            .eq("id", str(quote_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Quote not found.")
+    return Quote.model_validate(response.data[0])
+
+
+@app.delete("/quotes/{quote_id}", status_code=204)
+def delete_quote(quote_id: UUID, user: CurrentUser = Depends(get_current_user)) -> Response:
+    """Remove a quote, a starter quote included (PR-10). 404 if missing or someone else's."""
+    with user_db(user.token) as db:
+        response = (
+            db.table("quotes")
+            .delete()
+            .eq("id", str(quote_id))
+            .eq("user_id", user.id)
+            .execute()
+        )
+
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Quote not found.")
+    return Response(status_code=204)

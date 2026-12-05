@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     KeyboardAvoidingView,
     ScrollView,
@@ -21,10 +21,15 @@ import {
     toConfig,
 } from "@/components/reminder-settings";
 import { useProfile, useSession } from "@/contexts/session";
-import { updateProfile } from "@/lib/api";
+import {
+    addQuote,
+    editQuote,
+    listQuotes,
+    removeQuote,
+    updateProfile,
+} from "@/lib/api";
 import { useBackToClose } from "@/lib/use-back-to-close";
 import { CardRef, useCentreOnKeyboard } from "@/lib/use-centre-on-keyboard";
-import { customQuotes } from "@/mocks/profile";
 import { colors, type } from "@/theme";
 
 type Quote = { id: string; text: string };
@@ -130,8 +135,9 @@ function QuoteCard({
 }
 
 // Screen 23. Every change saves straight away, as on Profile: PATCH
-// /profile for the reminders (REQ_F107), and the /quotes endpoints for
-// quotes once they exist. No notification is sent (CP-60).
+// /profile for the reminders (REQ_F107), and the /quotes endpoints for the
+// quotes (PR-10), the five starter quotes included (CP-71). No notification
+// is sent (CP-60).
 export default function RemindersScreen() {
     const { setProfile } = useSession();
     const profile = useProfile();
@@ -148,9 +154,23 @@ export default function RemindersScreen() {
             .then(setProfile)
             .catch(() => setReminders(before));
     }
-    const [quotes, setQuotes] = useState<Quote[]>(customQuotes);
+    const [quotes, setQuotes] = useState<Quote[]>([]);
     const [editingId, setEditingId] = useState<string | null>(null);
     const keyboard = useCentreOnKeyboard();
+
+    // The user's quotes. If they cannot be loaded, the list stays empty and
+    // Add still works.
+    useEffect(() => {
+        listQuotes()
+            .then((saved) => {
+                const list: Quote[] = [];
+                for (const quote of saved) {
+                    list.push({ id: quote.id, text: quote.quote_text });
+                }
+                setQuotes(list);
+            })
+            .catch(() => {});
+    }, []);
 
     function startAdding() {
         if (editingId === NEW_QUOTE) return;
@@ -161,20 +181,42 @@ export default function RemindersScreen() {
         setEditingId(NEW_QUOTE);
     }
 
+    // Replace one quote in the list, found by its id
+    function put(id: string, quote: Quote) {
+        setQuotes((current) =>
+            current.map((item) => (item.id === id ? quote : item)),
+        );
+    }
+
+    // Shown at once, then saved. A new quote takes its real id once saved,
+    // or goes away if the save fails; an edit goes back to what was saved.
     function save(id: string, text: string) {
         const trimmed = text.trim();
         if (trimmed === "") return;
-        setQuotes(
-            quotes.map((quote) =>
-                quote.id === id
-                    ? {
-                          id: id === NEW_QUOTE ? `quote-${Date.now()}` : id,
-                          text: trimmed,
-                      }
-                    : quote,
-            ),
-        );
+        const before = quotes.find((quote) => quote.id === id);
         setEditingId(null);
+
+        if (id === NEW_QUOTE) {
+            // Its own id while saving, so another Add cannot replace it
+            const pending = `pending-${Date.now()}`;
+            put(NEW_QUOTE, { id: pending, text: trimmed });
+            addQuote(trimmed)
+                .then((saved) =>
+                    put(pending, { id: saved.id, text: saved.quote_text }),
+                )
+                .catch(() =>
+                    setQuotes((current) =>
+                        current.filter((quote) => quote.id !== pending),
+                    ),
+                );
+            return;
+        }
+        put(id, { id, text: trimmed });
+        editQuote(id, trimmed).catch(() => {
+            if (before) {
+                put(id, before);
+            }
+        });
     }
 
     function cancel(id: string) {
@@ -184,8 +226,11 @@ export default function RemindersScreen() {
         setEditingId(null);
     }
 
+    // Removed at once, then deleted; if that fails, it comes back in place
     function remove(id: string) {
+        const before = quotes;
         setQuotes(quotes.filter((quote) => quote.id !== id));
+        removeQuote(id).catch(() => setQuotes(before));
     }
 
     return (

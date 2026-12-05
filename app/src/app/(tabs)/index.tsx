@@ -10,7 +10,8 @@ import { formatDayTitle } from "@/lib/dates";
 import { dailyEntries } from "@/lib/history";
 import { useCheckInHistory } from "@/lib/use-check-in-history";
 import { useProfile } from "@/contexts/session";
-import { mockQuotes } from "@/mocks/profile";
+import { useQuotes } from "@/lib/use-quotes";
+import type { Quote } from "@/types/api";
 import { checkInPlusFill, colors, type } from "@/theme";
 
 const LEGEND = [
@@ -32,7 +33,7 @@ function greeting(hour: number): string {
 
 // PR-9: one quote a day, picked by the date modulo the number of quotes, so
 // it changes at midnight and is never stored or fetched
-function quoteOfTheDay(date: Date, quotes: string[]): string {
+function quoteOfTheDay(date: Date, quotes: Quote[]): Quote {
     const dayNumber = Math.floor(
         Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) /
             86_400_000,
@@ -45,6 +46,11 @@ export default function HomeScreen() {
     const now = new Date();
     const profile = useProfile();
     const { entries, failed } = useCheckInHistory();
+    const quotes = useQuotes();
+    const quote =
+        quotes !== null && quotes.length > 0
+            ? quoteOfTheDay(now, quotes)
+            : null;
     const days = dailyEntries(entries ?? [], 14);
 
     return (
@@ -56,12 +62,16 @@ export default function HomeScreen() {
                     {greeting(now.getHours())}, {profile.name.split(" ")[0]}
                 </Text>
 
-                <View style={styles.quoteCard}>
-                    <Text style={styles.quoteLabel}>Quote of the day</Text>
-                    <Text style={styles.quote}>
-                        “{quoteOfTheDay(now, mockQuotes)}”
-                    </Text>
-                </View>
+                {/* Shown once the quotes have loaded, and not at all if the
+                    user removed every one. The text is shown as written, with
+                    no quotation marks: a starter quote names its author after
+                    a hyphen (CP-71) */}
+                {quote && (
+                    <View style={styles.quoteCard}>
+                        <Text style={styles.quoteLabel}>Quote of the day</Text>
+                        <Text style={styles.quote}>{quote.quote_text}</Text>
+                    </View>
+                )}
 
                 <KeyPrompt hasKey={profile.has_api_key} />
 

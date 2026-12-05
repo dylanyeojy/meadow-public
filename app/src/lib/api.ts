@@ -17,6 +17,7 @@ import type {
     MemoryCategory,
     Profile,
     ProfileUpdate,
+    Quote,
 } from "@/types/api";
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -246,4 +247,24 @@ export function retryDass(id: string): Promise<DassResult> {
         undefined,
         PIPELINE_TIMEOUT_MS,
     );
+}
+
+// GET /quotes: the user's quotes, in the order added (PR-9)
+export function listQuotes(): Promise<Quote[]> {
+    return request<Quote[]>("GET", "/quotes");
+}
+
+// POST /quotes: add a quote (PR-10)
+export function addQuote(quoteText: string): Promise<Quote> {
+    return request<Quote>("POST", "/quotes", { quote_text: quoteText });
+}
+
+// PATCH /quotes/{id}: edit a quote in place, a starter quote included
+export function editQuote(id: string, quoteText: string): Promise<Quote> {
+    return request<Quote>("PATCH", `/quotes/${id}`, { quote_text: quoteText });
+}
+
+// DELETE /quotes/{id}: remove a quote, a starter quote included
+export function removeQuote(id: string): Promise<void> {
+    return request<void>("DELETE", `/quotes/${id}`);
 }
