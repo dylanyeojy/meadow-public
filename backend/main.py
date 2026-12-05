@@ -6,7 +6,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Res
 from pydantic import BaseModel, Field, field_validator
 
 from auth import CurrentUser, get_current_user
-from supabase_clients import user_db
+from supabase_clients import admin_auth, user_db
 from classifier_client import classify
 from routing import route
 from api_key import encrypt_key, get_api_key
@@ -24,6 +24,7 @@ app = FastAPI(title="Meadow backend")
 # httpx stays at WARNING, or every Supabase request would be printed too.
 logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
+log = logging.getLogger(__name__)
 
 
 class Hotline(BaseModel):
@@ -336,6 +337,29 @@ def delete_api_key(user: CurrentUser = Depends(get_current_user)) -> ApiKeyStatu
         raise HTTPException(status_code=404, detail="No profile yet.")
 
     return ApiKeyStatus(has_api_key=False)
+
+
+@app.delete("/account", status_code=204)
+def delete_account(user: CurrentUser = Depends(get_current_user)) -> Response:
+    """Delete the account and everything in it, for good (§3.3.9).
+
+    The one use of the secret key (NF002): removing the sign-in account needs
+    admin rights the user's own token does not have. Every table hangs off
+    the profile with ON DELETE CASCADE, and the profile off the sign-in
+    account, so this one call removes the profile, every check-in and AI
+    response, every memory, every DASS-21 result and every custom quote.
+    The user id comes from the checked token, never from the request, so
+    nobody can delete another account. 502 if Supabase refuses or cannot be
+    reached: nothing has been deleted, and the app keeps the user signed in.
+    """
+    try:
+        admin = admin_auth()
+        admin.delete_user(user.id)
+    except Exception:
+        log.exception("Account deletion failed")
+        raise HTTPException(status_code=502, detail="The account could not be deleted.")
+
+    return Response(status_code=204)
 
 
 @app.post("/check-ins")

@@ -14,7 +14,6 @@ import { InputField } from "@/components/input-field";
 import { PressableScale } from "@/components/pressable-scale";
 import { ConfirmCard } from "@/components/confirm-card";
 import { useBackToClose } from "@/lib/use-back-to-close";
-import { leaveTo } from "@/lib/leave-to";
 import {
     EyeOffIcon,
     EyeOnIcon,
@@ -22,7 +21,12 @@ import {
     TrashIcon,
 } from "@/components/icons";
 import { useProfile, useSession } from "@/contexts/session";
-import { removeApiKey, saveApiKey, updateProfile } from "@/lib/api";
+import {
+    deleteAccount,
+    removeApiKey,
+    saveApiKey,
+    updateProfile,
+} from "@/lib/api";
 import { supabase } from "@/lib/supabase";
 import type { Profile, ProfileUpdate } from "@/types/api";
 import { colors, inputFont, type } from "@/theme";
@@ -275,10 +279,19 @@ export default function ProfileScreen() {
         }
     }
 
-    // DELETE /account once the backend exists
-    function deleteAccount() {
+    // DELETE /account removes everything on the server. The session then
+    // ends on this phone only, since the account it belonged to is gone,
+    // and the gate opens login as it does after Log out. If the delete
+    // fails, the confirmation stays open and the user stays signed in:
+    // nothing pretends the account is gone.
+    async function deleteAccountForGood() {
+        try {
+            await deleteAccount();
+        } catch {
+            return;
+        }
         setConfirming(null);
-        leaveTo("/login");
+        await supabase.auth.signOut({ scope: "local" });
     }
 
     const canSave = dirty && !saving;
@@ -429,7 +442,7 @@ export default function ProfileScreen() {
                     body="Deleting your account will permanently remove all of your data: every check-in, journal entry, and memory. This can't be undone."
                     confirmLabel="Delete account"
                     confirmColor={colors.destructive}
-                    onConfirm={deleteAccount}
+                    onConfirm={deleteAccountForGood}
                     onCancel={() => setConfirming(null)}
                 />
             )}

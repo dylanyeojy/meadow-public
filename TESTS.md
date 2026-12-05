@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails | 241 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion | 245 |
 | `classifier/tests/` (pytest) | Splitting long entries into 128-token chunks and combining their scores | 16 |
 | `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 24 |
 
-All 281 passed on 5 December 2026.
+All 285 passed on 6 December 2026.
 
 ## Running the tests
 
@@ -120,7 +120,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | --- | --- | --- |
 | F006 Progress and history | Test, Demo | `backend/tests/test_history.py`: the five `test_f006_` tests, `test_delete_removes_the_users_own_entry`, `test_delete_id_must_be_a_uuid`, `test_detail_id_must_be_a_uuid`. Demo: Home, Calendar, Stats and day detail |
 | F007 Periodic assessment (DASS-21) | Demo | Tests are added with the DASS-21 scoring |
-| F008 Support and settings | Test, Demo | `backend/tests/test_api_key.py`: all twelve tests. `test_check_ins.py`: `test_llm9_no_key_saves_and_points_to_the_key_field`. `test_profile.py`: the `REQ_F107` tests. `app/__tests__/crisis.test.tsx`: the directory tests |
+| F008 Support and settings | Test, Demo | `backend/tests/test_account.py`: all four tests (delete account). `test_api_key.py`: all twelve tests. `test_check_ins.py`: `test_llm9_no_key_saves_and_points_to_the_key_field`. `test_profile.py`: the `REQ_F107` tests. `app/__tests__/crisis.test.tsx`: the directory tests |
 
 ## Non-functional requirements
 

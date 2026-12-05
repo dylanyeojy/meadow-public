@@ -1,8 +1,8 @@
 """Connections to Supabase.
 
 Every database call is made with the signed-in user's own token, so
-row-level security applies (NF002). The secret key is not loaded here:
-it is for account deletion only.
+row-level security applies (NF002). The secret key is used in one place
+only, admin_auth(), to delete an account.
 """
 
 import os
@@ -10,6 +10,7 @@ import os
 from dotenv import load_dotenv
 from postgrest import SyncPostgrestClient
 from supabase_auth import SyncGoTrueClient
+from supabase_auth._sync.gotrue_admin_api import SyncGoTrueAdminAPI
 
 load_dotenv()
 
@@ -43,4 +44,19 @@ def user_db(token: str) -> SyncPostgrestClient:
             "apikey": SUPABASE_PUBLISHABLE_KEY,
             "Authorization": f"Bearer {token}",
         },
+    )
+
+
+def admin_auth() -> SyncGoTrueAdminAPI:
+    """Supabase Auth's admin API, with the secret key. For DELETE /account only.
+
+    The secret key bypasses row-level security, so it is read here, when an
+    account is deleted, and never kept in a shared client. Sent as the
+    apikey header only: the new sb_secret_ keys are not tokens, and Supabase
+    turns the header into admin access itself.
+    """
+    secret_key = os.environ["SUPABASE_SECRET_KEY"]
+    return SyncGoTrueAdminAPI(
+        url=f"{SUPABASE_URL}/auth/v1",
+        headers={"apikey": secret_key},
     )

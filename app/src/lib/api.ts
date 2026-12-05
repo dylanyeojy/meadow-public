@@ -117,6 +117,12 @@ export function removeApiKey(): Promise<{ has_api_key: boolean }> {
     return request("DELETE", "/profile/api-key");
 }
 
+// DELETE /account: the account and everything in it, for good. The screen
+// asks first.
+export function deleteAccount(): Promise<void> {
+    return request<void>("DELETE", "/account");
+}
+
 // POST /check-ins: save the entry and run the pipeline (REQ_F202 to REQ_F206).
 // The ratings are all set by the time the journal's Done is enabled.
 export function submitCheckIn(draft: CheckInDraft): Promise<CheckInResponse> {
