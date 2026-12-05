@@ -47,8 +47,11 @@ export default function LoginScreen() {
         if (error) {
             console.log(error);
             setLoginError(
+                // Supabase returns the same error for a wrong password and an
+                // email with no account, so nobody can use login to find out
+                // whether someone uses Meadow. The wording covers both.
                 error.code === "invalid_credentials"
-                    ? "Email or password is incorrect."
+                    ? "No account matches that email and password."
                     : "Couldn't log in. Try again.",
             );
             return;
