@@ -1,8 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Link, router } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { KEY_PROMPT_DISMISSED, KeyPrompt } from "@/components/key-prompt";
+import { router } from "expo-router";
+import { KeyPrompt } from "@/components/key-prompt";
 import { TrendChart } from "@/components/trend-chart";
 import { PressableScale } from "@/components/pressable-scale";
 import { ChevronRightIcon, PlusIcon } from "@/components/icons";
@@ -155,26 +154,6 @@ export default function HomeScreen() {
                     )}
                 </View>
 
-                {/* Development shortcuts to screens with no way in yet.
-                    Login and onboarding are reached by signing out or
-                    registering, since the sign-in gate guards them. */}
-                {__DEV__ && (
-                    <View style={styles.devLinks}>
-                        <Link href="/dev-states">Loading and offline</Link>
-                        <Link href="/check-in/processing?preview=1">
-                            Processing
-                        </Link>
-
-                        {/* Brings back a closed key prompt; reopen Home to see it */}
-                        <Text
-                            onPress={() =>
-                                AsyncStorage.removeItem(KEY_PROMPT_DISMISSED)
-                            }
-                        >
-                            Reset key prompt
-                        </Text>
-                    </View>
-                )}
             </ScrollView>
         </SafeAreaView>
     );
@@ -314,9 +293,5 @@ const styles = StyleSheet.create({
         ...type.footnote,
         color: colors.muted,
         marginTop: 10,
-    },
-    devLinks: {
-        gap: 8,
-        marginTop: 24,
     },
 });

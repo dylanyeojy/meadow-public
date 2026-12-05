@@ -34,32 +34,25 @@ const driftOut = FadeOutDown.duration(MOVE_MS).easing(easeOut);
 const fadeIn = FadeIn.duration(MOVE_MS).reduceMotion(ReduceMotion.Never);
 const fadeOut = FadeOut.duration(MOVE_MS).reduceMotion(ReduceMotion.Never);
 
-// One line of captions, a new one every 4 seconds. It stays on the last
-// unless `loop` is set (the development preview). Remounting it, as a new
-// request does, starts again from the first.
+// One line of captions, a new one every 4 seconds, staying on the last.
+// Remounting it, as a new request does, starts again from the first.
 export function DriftingCaptions({
     captions = CHECK_IN_CAPTIONS,
-    loop = false,
     style,
 }: {
     captions?: string[];
-    loop?: boolean;
     style?: StyleProp<ViewStyle>;
 }) {
     const reduceMotion = useReducedMotion();
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
-        const atLast = index === captions.length - 1;
-        if (atLast && !loop) {
+        if (index === captions.length - 1) {
             return;
         }
-        const timer = setTimeout(
-            () => setIndex(atLast ? 0 : index + 1),
-            CAPTION_MS,
-        );
+        const timer = setTimeout(() => setIndex(index + 1), CAPTION_MS);
         return () => clearTimeout(timer);
-    }, [index, loop, captions.length]);
+    }, [index, captions.length]);
 
     // One line tall. The key change swaps the caption, and the two overlap
     // here while one leaves and the other arrives.

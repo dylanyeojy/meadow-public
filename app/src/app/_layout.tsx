@@ -89,7 +89,6 @@ function Gate({ fontsReady }: { fontsReady: boolean }) {
                 <Stack.Screen name="memory" />
                 <Stack.Screen name="profile" />
                 <Stack.Screen name="reminders" />
-                <Stack.Screen name="dev-states" />
             </Stack.Protected>
             <Stack.Protected guard={stage === "signedOut"} redirectTo={entry}>
                 <Stack.Screen name="login" />

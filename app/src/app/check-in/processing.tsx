@@ -12,15 +12,10 @@ import { colors, screenBottomPadding, type } from "@/theme";
 // Screen 9. Sends the check-in, or with ?retry=<id> re-runs the pipeline for
 // a saved entry (REQ_F312), then opens the response screen. If the request
 // fails, the offline state replaces the breathing (decision 29), and "Try
-// again" sends the same request again. With ?preview=1 (development only) it
-// sends nothing and loops the captions, so the screen can be looked at.
+// again" sends the same request again.
 export default function ProcessingScreen() {
     const { draft, setResponse } = useCheckIn();
-    const { retry, preview } = useLocalSearchParams<{
-        retry?: string;
-        preview?: string;
-    }>();
-    const isPreview = __DEV__ && preview === "1";
+    const { retry } = useLocalSearchParams<{ retry?: string }>();
     const [failed, setFailed] = useState(false);
 
     async function send() {
@@ -37,21 +32,17 @@ export default function ProcessingScreen() {
     }
 
     useEffect(() => {
-        if (!isPreview) {
-            send();
-        }
+        send();
     }, []);
 
     // Back does nothing while the request is in flight. Once it has failed,
     // back leaves: to the journal with the draft still in it, or home if this
-    // was a retry, whose entry is already saved. A preview just closes.
+    // was a retry, whose entry is already saved.
     useEffect(() => {
         const subscription = BackHandler.addEventListener(
             "hardwareBackPress",
             () => {
-                if (isPreview) {
-                    router.back();
-                } else if (failed) {
+                if (failed) {
                     if (retry) {
                         router.dismissTo("/");
                     } else {
@@ -84,7 +75,7 @@ export default function ProcessingScreen() {
             <Text style={styles.title}>Taking a moment</Text>
             {/* Remounted by each new request, so it starts from the first
                 caption again (decision 40) */}
-            <DriftingCaptions loop={isPreview} style={styles.captions} />
+            <DriftingCaptions style={styles.captions} />
         </View>
     );
 }
