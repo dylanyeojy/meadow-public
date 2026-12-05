@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key | 232 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails | 241 |
 | `classifier/tests/` (pytest) | Splitting long entries into 128-token chunks and combining their scores | 16 |
 | `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 24 |
 
-All 272 passed on 4 December 2026.
+All 281 passed on 5 December 2026.
 
 ## Running the tests
 
@@ -142,5 +142,6 @@ These rules come from the design rather than a numbered requirement.
 | Memory Engine: facts are only inserted, archived or reaffirmed, and their text is never rewritten by the LLM | `backend/tests/test_memory_update.py`: the `test_mem4_` tests |
 | Memory Engine: unknown ids ignored, a 50-fact ceiling, dated and 60-day expiry | `backend/tests/test_memory_update.py`: the `test_mem8_`, `test_mem9_` and `test_mem10_` tests, and the tests of new facts and expiry dates |
 | Memory never records self-harm or a diagnosis, and the update call never sees the classifier's label | `backend/tests/test_memory_update.py`: `test_cp61_prompt_keeps_self_harm_and_diagnoses_out_of_memory`, `test_cp61_update_call_is_never_sent_the_classifier_label` |
+| Every response prompt keeps the reply on the user's wellbeing, never gives or repeats means of self-harm, and is not overridden by the entry (LLM-14). Whether the model obeys is checked by hand in the demo (LLM-12) | `backend/tests/test_prompts.py`: `test_llm14_every_prompt_carries_the_guardrails` (all eight cases), `test_llm14_crisis_reply_never_names_a_method` |
 | Prompts and journal text are logged only when switched on, for development | `backend/tests/test_llm_client.py`: `test_prompts_are_logged_only_when_switched_on` |
 | Every colour comes from one theme file | `app/__tests__/theme.test.ts` |
