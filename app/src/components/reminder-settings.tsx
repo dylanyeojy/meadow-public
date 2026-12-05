@@ -258,7 +258,7 @@ export function ReminderSettings({ value, onChange }: Props) {
                                 style={[styles.iconCircle, styles.deleteCircle]}
                             >
                                 <icons.TrashIcon
-                                    color={colors.surface}
+                                    color={colors.clayInk}
                                     size={16}
                                 />
                             </View>
@@ -416,8 +416,10 @@ const styles = StyleSheet.create({
     editCircle: {
         backgroundColor: colors.sageFill,
     },
+    // A light tint with a darker icon, like the edit and restore buttons
+    // (decision 46): the delete modal's clay pair
     deleteCircle: {
-        backgroundColor: colors.destructive,
+        backgroundColor: colors.clayFill,
     },
     addRow: {
         height: 56,

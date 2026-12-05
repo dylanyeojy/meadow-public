@@ -127,7 +127,7 @@ function QuoteCard({
                 accessibilityLabel={`Remove quote: ${quote.text}`}
             >
                 <View style={[styles.iconCircle, styles.deleteCircle]}>
-                    <TrashIcon color={colors.surface} size={16} />
+                    <TrashIcon color={colors.clayInk} size={16} />
                 </View>
             </PressableScale>
         </View>
@@ -402,8 +402,10 @@ const styles = StyleSheet.create({
     editCircle: {
         backgroundColor: colors.sageFill,
     },
+    // A light tint with a darker icon, like the edit and restore buttons
+    // (decision 46): the delete modal's clay pair
     deleteCircle: {
-        backgroundColor: colors.destructive,
+        backgroundColor: colors.clayFill,
     },
     editActions: {
         flexDirection: "row",

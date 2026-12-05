@@ -259,12 +259,14 @@ function HistoricalCard({
             >
                 <RestoreIcon color={colors.sageDeep} size={16} />
             </CircleButton>
+            {/* The delete modal's clay pair: a light tint with a darker
+                icon, like restore beside it (decision 46) */}
             <CircleButton
-                fill={colors.destructive}
+                fill={colors.clayFill}
                 label={`Delete memory: ${memory.fact_text}`}
                 onPress={onDelete}
             >
-                <TrashIcon color={colors.surface} size={16} />
+                <TrashIcon color={colors.clayInk} size={16} />
             </CircleButton>
         </View>
     );
