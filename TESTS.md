@@ -5,10 +5,10 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 | Suite | What it covers | Tests |
 | --- | --- | --- |
 | `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 304 |
-| `classifier/tests/` (pytest) | Splitting long entries into 128-token chunks and combining their scores | 16 |
+| `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 21 |
 | `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 30 |
 
-All 350 passed on 6 December 2026.
+All 355 passed on 6 December 2026.
 
 ## Running the tests
 
@@ -80,8 +80,8 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 
 | Requirement | Evidence | Where |
 | --- | --- | --- |
-| `REQ_F301` Every entry goes to the classifier, all four probabilities back | Test | `backend/tests/test_check_ins.py`: `test_req_f301_classifier_is_sent_the_journal_text`. `test_classifier_client.py`: `test_returns_the_four_probabilities`, `test_sends_the_journal_text_only` |
-| `REQ_F302` Long entries in 128-token chunks: highest Suicidal, mean of the rest | Test | `classifier/tests/test_classify.py`: all four tests. `classifier/tests/test_combine.py`: all twelve tests |
+| `REQ_F301` Every entry goes to the classifier, all four probabilities back | Test | `backend/tests/test_check_ins.py`: `test_req_f301_classifier_is_sent_the_journal_text`. `test_classifier_client.py`: `test_returns_the_four_probabilities`, `test_sends_the_journal_text_only`. `classifier/tests/test_service.py`: `test_req_f301_returns_all_four_probabilities_and_the_chunks`, `test_health_says_whether_the_model_is_loaded`, `test_there_must_be_text_to_classify` |
+| `REQ_F302` Long entries in 128-token chunks: highest Suicidal, mean of the rest | Test | `classifier/tests/test_classify.py`: all four tests. `classifier/tests/test_combine.py`: all twelve tests. `classifier/tests/test_service.py`: `test_req_f302_the_real_model_through_the_endpoint` |
 | `REQ_F303` One distress score from the four ratings | Test | `backend/tests/test_routing.py`: `test_req_f303_all_best_ratings_give_distress_1`, `test_req_f303_all_worst_ratings_give_distress_5`, `test_req_f303_anxiety_is_reverse_coded`, `test_cp47_distress_3_0_points_to_distress` |
 | `REQ_F304` The path is chosen by deterministic code | Test | `backend/tests/test_routing.py`: every `test_req_f304_` test (16), covering each case of the routing table and the threshold boundaries. `test_check_ins.py`: `test_req_f304_route_and_classification_are_stored_on_the_same_row` |
 | `REQ_F305` The classifier alone can escalate to Crisis | Test | `backend/tests/test_routing.py`: `test_req_f305_crisis_probability_with_normal_label_is_crisis`, `test_req_f305_suicidal_label_below_threshold_is_still_crisis`, `test_req_f305_suicidal_label_with_best_mood_is_crisis` |
@@ -90,7 +90,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | `REQ_F308` Memory updated after a successful response | Test | `backend/tests/test_check_ins.py`: `test_req_f308_memory_update_is_scheduled_after_every_generated_reply`, `test_req_f308_no_memory_update_without_a_generated_reply`. `test_retry.py`: `test_req_f308_retry_schedules_the_memory_update`. `test_llm_client.py`: the three `test_req_f308_` tests. `test_memory_update.py`: all its tests (see the Memory Engine rules below) |
 | `REQ_F309` Every check-in saved, whatever the outcome | Test | `backend/tests/test_check_ins.py`: `test_req_f309_check_in_is_saved_as_entered_for_this_user`, `test_req_f309_check_in_is_saved_whatever_the_outcome` |
 | `REQ_F310` A failed response is a clear message, never a made-up reply | Test | `backend/tests/test_check_ins.py`: `test_req_f310_standard_failure_gets_generation_failed`, `test_req_f310_heightened_failure_gets_the_supportive_fallback`. `test_llm_client.py`: `test_req_f310_any_failure_is_none` |
-| `REQ_F311` A message when the classifier gives no result | Test | `backend/tests/test_check_ins.py`: `test_req_f311_classifier_failure_saves_without_a_route`. `test_classifier_client.py`: all six `test_req_f311_` tests. `test_retry.py`: `test_req_f311_classifier_still_down_is_retryable_again` |
+| `REQ_F311` A message when the classifier gives no result | Test | `backend/tests/test_check_ins.py`: `test_req_f311_classifier_failure_saves_without_a_route`. `test_classifier_client.py`: all six `test_req_f311_` tests. `test_retry.py`: `test_req_f311_classifier_still_down_is_retryable_again`. `classifier/tests/test_service.py`: `test_req_f311_before_the_model_loads_it_is_an_error_not_a_guess` |
 | `REQ_F312` Retry an entry with no response, from the top | Test, Demo | `backend/tests/test_retry.py`: the four `test_req_f312_` tests, `test_retry_id_must_be_a_uuid`. `test_history.py`: `test_req_f312_stored_display_reopens_as_on_the_day` |
 
 ## F004 Safety escalation

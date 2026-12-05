@@ -53,6 +53,16 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('our
 
 Keep a second copy outside this repo as well, such as in cloud storage.
 
+## Running the service
+
+From this folder, after the setup above:
+
+```powershell
+.venv\Scripts\python -m uvicorn main:app --port 8001
+```
+
+It loads the model before taking requests, then listens on `127.0.0.1:8001`, this machine only: the backend is its only caller (`CLASSIFIER_URL` in `backend/.env`). `GET /health` returns `{"status": "ok", "model_loaded": true, "device": "cuda"}` once ready (`"cpu"` without a GPU). The stand-in at `backend/scripts/fake_classifier.py` answers on the same port for development without the model; run one or the other.
+
 ## Secrets
 
 Copy `.env.example` to `.env` and fill it in. `.env` is never committed.
