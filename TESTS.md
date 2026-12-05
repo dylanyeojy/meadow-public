@@ -5,10 +5,10 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 | Suite | What it covers | Tests |
 | --- | --- | --- |
 | `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 304 |
-| `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 21 |
+| `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 22 |
 | `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 30 |
 
-All 355 passed on 6 December 2026.
+All 356 passed on 6 December 2026.
 
 ## Running the tests
 

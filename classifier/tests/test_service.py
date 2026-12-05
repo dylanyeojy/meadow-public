@@ -88,3 +88,21 @@ def test_req_f302_the_real_model_through_the_endpoint(client):
     # REQ_F302: P(Suicidal) is the highest chunk's, the rest the mean
     suicidal = [chunk["Suicidal"] for chunk in body["chunk_probabilities"]]
     assert body["probabilities"]["Suicidal"] == pytest.approx(max(suicidal))
+
+
+def test_results_are_logged_only_when_switched_on_and_never_the_text(client, monkeypatch, caplog):
+    main.app.state.classifier = FakeClassifier()
+    text = "A private journal entry about my exam week."
+
+    monkeypatch.delenv("LOG_RESULTS", raising=False)
+    with caplog.at_level("INFO", logger="classifier"):
+        client.post("/classify", json={"text": text})
+    assert caplog.records == []
+
+    monkeypatch.setenv("LOG_RESULTS", "true")
+    with caplog.at_level("INFO", logger="classifier"):
+        client.post("/classify", json={"text": text})
+    (record,) = caplog.records
+    line = record.getMessage()
+    assert line == "top Normal | Normal 0.600, Anxiety 0.100, Depression 0.200, Suicidal 0.100 | 1 chunk(s)"
+    assert "exam" not in line

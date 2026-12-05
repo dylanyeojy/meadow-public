@@ -10,12 +10,44 @@ reaches it, and on the cloud server it stays private (CP-62).
     .venv\\Scripts\\python -m uvicorn main:app --port 8001
 """
 
+import logging
+import os
 from contextlib import asynccontextmanager
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 from classify import Classifier
+
+load_dotenv()
+
+# Show the result lines in the terminal, beside uvicorn's request lines
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+log = logging.getLogger("classifier")
+
+
+def log_results_on() -> bool:
+    """True when LOG_RESULTS=true in classifier/.env. Development only.
+
+    Read on every request, so changing .env needs only a restart. Off by
+    default, so a server never keeps a record of anyone's results.
+    """
+    return os.environ.get("LOG_RESULTS", "").strip().lower() == "true"
+
+
+def log_result(result: dict) -> None:
+    """One line per request: the top label, the four probabilities and the chunk count. Never the text."""
+    probabilities = result["probabilities"]
+    parts = []
+    for label in ("Normal", "Anxiety", "Depression", "Suicidal"):
+        parts.append(f"{label} {probabilities[label]:.3f}")
+    log.info(
+        "top %s | %s | %d chunk(s)",
+        result["top_label"],
+        ", ".join(parts),
+        result["chunk_count"],
+    )
 
 
 @asynccontextmanager
@@ -58,4 +90,6 @@ def classify(body: ClassifyRequest, request: Request) -> dict:
         raise HTTPException(status_code=503, detail="The model is still loading.")
 
     result = classifier.classify(text)
+    if log_results_on():
+        log_result(result)
     return result
