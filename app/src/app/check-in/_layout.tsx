@@ -12,6 +12,7 @@ export default function CheckInLayout() {
         social_connectedness: null,
         journal_text: "",
         template_used: null,
+        sections: [],
     });
 
     // A retry from day detail arrives with its result already in hand

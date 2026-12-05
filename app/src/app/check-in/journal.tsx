@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
     Keyboard,
     KeyboardAvoidingView,
+    ScrollView,
     StyleSheet,
     Text,
     TextInput,
@@ -13,7 +14,12 @@ import { ListIcon } from "@/components/icons";
 import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { TEMPLATES, TemplateSheet } from "@/components/template-sheet";
-import { countWords, useCheckIn } from "@/contexts/check-in";
+import {
+    composeJournal,
+    countSectionWords,
+    countWords,
+    useCheckIn,
+} from "@/contexts/check-in";
 import { colors, type, screenBottomPadding } from "@/theme";
 
 // Screen 7, the journal entry (REQ_F203), with screen 8 as its bottom sheet
@@ -21,22 +27,47 @@ export default function JournalScreen() {
     const { draft, update } = useCheckIn();
     const [sheetOpen, setSheetOpen] = useState(false);
 
-    // REQ_F204: under 10 words the counter shows the target and Done is disabled.
-    const words = countWords(draft.journal_text);
-    const enoughWords = words >= 10;
-
-    // A template writes its headings into the journal as real text (CP-51).
+    // A template shows its headings as fixed text, each with its own box to
+    // write in (CP-70). Free-form is one box.
     const template = TEMPLATES.find(
         (option) => option.value === draft.template_used,
     );
     const isFreeForm = draft.template_used === null;
-    const hint = isFreeForm ? "Start writing…" : template?.description;
     const pillLabel = isFreeForm ? "Use a template" : template?.name;
 
-    // Untouched headings are not the user's own writing, so swapping them is safe.
-    const written = draft.journal_text.trim();
-    const hasOwnWriting =
-        written !== "" && written !== template?.scaffold.trim();
+    // REQ_F204: under 10 words the counter shows the target and Done is
+    // disabled. Only the user's own words count, never the headings (CP-68).
+    const words = isFreeForm
+        ? countWords(draft.journal_text)
+        : countSectionWords(draft.sections);
+    const enoughWords = words >= 10;
+
+    // Swapping templates asks first only if the user has written something
+    const hasOwnWriting = words > 0;
+
+    // Typing in a box rebuilds the text that is sent, headings included
+    function writeSection(index: number, text: string) {
+        const sections = [...draft.sections];
+        sections[index] = text;
+        const journal = composeJournal(
+            template?.intro ?? null,
+            template?.headings ?? [],
+            sections,
+        );
+        update({ sections, journal_text: journal });
+    }
+
+    // A new template starts with empty boxes; free-form with an empty page
+    function chooseTemplate(value: string | null) {
+        const chosen = TEMPLATES.find((option) => option.value === value);
+        const headings = chosen?.headings ?? [];
+        const sections = headings.map(() => "");
+        const journal =
+            value === null
+                ? ""
+                : composeJournal(chosen?.intro ?? null, headings, sections);
+        update({ template_used: value, sections, journal_text: journal });
+    }
 
     return (
         <SafeAreaView style={styles.screen}>
@@ -60,15 +91,65 @@ export default function JournalScreen() {
                     Write freely. This is just for you.
                 </Text>
                 <View style={styles.card}>
-                    <TextInput
-                        style={styles.input}
-                        multiline
-                        textAlignVertical="top"
-                        placeholder={hint}
-                        placeholderTextColor={colors.tertiary}
-                        value={draft.journal_text}
-                        onChangeText={(text) => update({ journal_text: text })}
-                    />
+                    {isFreeForm ? (
+                        <TextInput
+                            style={styles.input}
+                            multiline
+                            textAlignVertical="top"
+                            placeholder="Start writing…"
+                            placeholderTextColor={colors.tertiary}
+                            value={draft.journal_text}
+                            onChangeText={(text) =>
+                                update({ journal_text: text })
+                            }
+                        />
+                    ) : (
+                        // The headings are plain text: tapping one does
+                        // nothing, and nothing above the first can be typed.
+                        // Each box grows as the user writes, pushing the
+                        // headings below it down (CP-70).
+                        <ScrollView
+                            style={styles.sections}
+                            keyboardShouldPersistTaps="handled"
+                            showsVerticalScrollIndicator={false}
+                        >
+                            {template?.intro && (
+                                <Text style={styles.heading}>
+                                    {template.intro}
+                                </Text>
+                            )}
+                            {template?.headings.map((heading, index) => (
+                                <View
+                                    key={heading}
+                                    style={
+                                        index > 0 || template.intro
+                                            ? styles.sectionGap
+                                            : undefined
+                                    }
+                                >
+                                    <Text
+                                        style={styles.heading}
+                                        accessibilityRole="header"
+                                    >
+                                        {heading}
+                                    </Text>
+                                    <TextInput
+                                        style={styles.sectionInput}
+                                        multiline
+                                        scrollEnabled={false}
+                                        textAlignVertical="top"
+                                        placeholder="Write here…"
+                                        placeholderTextColor={colors.tertiary}
+                                        value={draft.sections[index] ?? ""}
+                                        onChangeText={(text) =>
+                                            writeSection(index, text)
+                                        }
+                                        accessibilityLabel={heading}
+                                    />
+                                </View>
+                            ))}
+                        </ScrollView>
+                    )}
                     <View style={styles.footer}>
                         <Text
                             style={[
@@ -111,13 +192,7 @@ export default function JournalScreen() {
                 selected={draft.template_used}
                 hasOwnWriting={hasOwnWriting}
                 onChoose={(value) => {
-                    const chosen = TEMPLATES.find(
-                        (option) => option.value === value,
-                    );
-                    update({
-                        template_used: value,
-                        journal_text: chosen?.scaffold ?? "",
-                    });
+                    chooseTemplate(value);
                     setSheetOpen(false);
                 }}
                 onClose={() => setSheetOpen(false)}
@@ -187,6 +262,25 @@ const styles = StyleSheet.create({
         flex: 1,
         color: colors.ink,
         padding: 0,
+    },
+    sections: {
+        flex: 1,
+    },
+    sectionGap: {
+        marginTop: 14,
+    },
+    // The headings read like the journal's own text; they are the
+    // template's words and cannot be changed (CP-70)
+    heading: {
+        ...type.reading,
+        color: colors.ink,
+    },
+    // 44 tall at least, so an empty box is a tap target
+    sectionInput: {
+        ...type.reading,
+        color: colors.ink,
+        padding: 0,
+        minHeight: 44,
     },
     footer: {
         flexDirection: "row",

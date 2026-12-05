@@ -6,9 +6,9 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 | --- | --- | --- |
 | `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21 | 288 |
 | `classifier/tests/` (pytest) | Splitting long entries into 128-token chunks and combining their scores | 16 |
-| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 24 |
+| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 30 |
 
-All 328 passed on 6 December 2026.
+All 334 passed on 6 December 2026.
 
 ## Running the tests
 
@@ -72,8 +72,8 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | `REQ_F201` Start a check-in from Home | Demo | |
 | `REQ_F202` Four ratings, 1 to 5 | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f202_rating_outside_1_to_5_is_rejected` |
 | `REQ_F203` A journal entry with every check-in | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f309_check_in_is_saved_as_entered_for_this_user` |
-| `REQ_F204` Reject a journal under 10 words | Test | `backend/tests/test_check_ins.py`: `test_req_f204_journal_under_10_words_is_rejected`, `test_req_f204_exactly_10_words_across_lines_is_accepted`. `app/__tests__/journal-word-gate.test.tsx`: all five tests |
-| `REQ_F205` Optional templates, free-form by default | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f205_unknown_template_is_rejected` |
+| `REQ_F204` Reject a journal under 10 words | Test | `backend/tests/test_check_ins.py`: `test_req_f204_journal_under_10_words_is_rejected`, `test_req_f204_exactly_10_words_across_lines_is_accepted`. `app/__tests__/journal-word-gate.test.tsx`: all twelve tests, including that a template's fixed headings do not count (CP-68, CP-70) |
+| `REQ_F205` Optional templates, free-form by default | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f205_unknown_template_is_rejected`. `app/__tests__/journal-word-gate.test.tsx`: the templates tests (fixed headings, sent under their headings) |
 | `REQ_F206` Ratings and journal go to risk assessment and response | Test | `backend/tests/test_check_ins.py`: `test_req_f301_classifier_is_sent_the_journal_text`. `test_prompts.py`: `test_llm3_user_message_carries_the_ratings_indicators_memory_and_journal` |
 
 ## F003 Risk assessment and response

@@ -27,11 +27,14 @@ import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
 import { colors, type } from "@/theme";
 
-type Template = {
+export type Template = {
     value: string | null; // what check_ins.template_used stores
     name: string;
     description: string;
-    scaffold: string; // the headings written into the journal (CP-51)
+    // A line above the first heading, with no box of its own
+    intro: string | null;
+    // Fixed headings, each with its own box to write in (CP-70)
+    headings: string[];
 };
 
 // The optional writing templates, free-form being the default (REQ_F205)
@@ -40,27 +43,37 @@ export const TEMPLATES: Template[] = [
         value: null,
         name: "Blank free-form",
         description: "Just start writing. No prompt.",
-        scaffold: "",
+        intro: null,
+        headings: [],
     },
     {
         value: "gratitude",
         name: "Gratitude",
         description: "Three things, big or small, you're thankful for.",
-        scaffold:
-            "Today I'm grateful for\n\nSomething small:\n\n\nSomeone in my life:\n\n\nSomething about me:\n",
+        intro: "Today I'm grateful for",
+        headings: [
+            "Something small:",
+            "Someone in my life:",
+            "Something about me:",
+        ],
     },
     {
         value: "self_reflection",
         name: "Self-reflection",
         description: "What went well today, and what was hard?",
-        scaffold:
-            "What went well today:\n\n\nWhat was hard:\n\n\nWhat might help tomorrow:\n",
+        intro: null,
+        headings: [
+            "What went well today:",
+            "What was hard:",
+            "What might help tomorrow:",
+        ],
     },
     {
         value: "brain_dump",
         name: "Brain dump",
         description: "Empty everything on your mind, unfiltered.",
-        scaffold: "Everything on my mind right now:\n",
+        intro: null,
+        headings: ["Everything on my mind right now:"],
     },
 ];
 
