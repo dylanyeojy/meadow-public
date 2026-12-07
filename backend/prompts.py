@@ -1,7 +1,7 @@
 """The system prompt for the AI response, built from the route (REQ_F307, LLM-2).
 
 One shared base, then the path's instructions, then the tone for which of the
-eight Table 3.2 cases fired. The route is chosen by routing.py before this is
+seven Table 3.2 cases fired. The route is chosen by routing.py before this is
 called; the model never chooses it. Wording is tunable (LLM-6). The base
 carries the scope and self-harm guardrails for every path (LLM-14).
 """
@@ -40,9 +40,8 @@ CASE_TONES = {
     "crisis_corroborated": """Tone: firm, direct and calm. Their ratings and their words both point to serious distress, so put reaching out for support right now first, plainly, without softening it away.""",
     "crisis_divergent": """Tone: gentle and exploratory. Their words raise concern but their ratings look calmer, so do not assume the worst. Say gently that some of what they wrote sounds heavy, and still encourage them clearly to reach out to someone now.""",
     "heightened_grey_zone": """Tone: supportive and careful. Some of what they wrote may carry real weight. Do not suggest they are in crisis or name anything, but keep the reply warm and steady, and make sure the soft mention of support is there.""",
-    "heightened_missed_severity": """Tone: extra careful and gentle. Their ratings show they are having a very hard time, even if their words say less. Take the ratings seriously, acknowledge that things seem hard overall, and do not minimise it.""",
+    "heightened_high_distress": """Tone: extra careful, gentle and self-compassionate. Their ratings show they are having a hard time overall, whether or not their words say so. Take the ratings seriously, acknowledge that things seem hard and that it is understandable, never a failing, and do not minimise it.""",
     "heightened_single_extreme": """Tone: careful and gentle. One of their four ratings is at its lowest. Acknowledge that area specifically, in plain words, without making it sound alarming.""",
-    "standard_corroborated": """Tone: empathetic, low-shame and self-compassionate. Their words and ratings both point to stress or low mood, so address that directly and treat it as understandable, never as a failing.""",
     "standard_divergent": """Tone: supportive and tentative. Their words and ratings point in slightly different directions, so do not assume either is the whole picture. Use tentative phrasing such as "it sounds as if" or "it might be" rather than telling them how they feel.""",
     "standard_all_clear": """Tone: light and affirming. Their ratings and entry both look steady, so focus on what is going well and on keeping it going.""",
 }

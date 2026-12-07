@@ -9,8 +9,8 @@ from routing import route
 
 CASES = {
     "crisis": ["crisis_corroborated", "crisis_divergent"],
-    "heightened": ["heightened_grey_zone", "heightened_missed_severity", "heightened_single_extreme"],
-    "standard": ["standard_corroborated", "standard_divergent", "standard_all_clear"],
+    "heightened": ["heightened_grey_zone", "heightened_high_distress", "heightened_single_extreme"],
+    "standard": ["standard_divergent", "standard_all_clear"],
 }
 
 

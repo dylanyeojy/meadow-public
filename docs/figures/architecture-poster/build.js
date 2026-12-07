@@ -141,7 +141,7 @@ async function screenPng() {
     "Top label is Suicidal, or P(Suicidal) \u2265 0.35", C.crisisBody, 20,
     "Fixed hotlines: MIASA 1800-180-066\nand Befrienders KL 03-7627 2929", "FFFFFF");
   card("Heightened caution", 432, 128, C.ochreFill, C.ochreBorder, "Heightened caution", C.ochreInk,
-    "Severe distress, a rating at its worst, or P(Suicidal) 0.15 to 0.35", C.ink, 38,
+    "Distress \u2265 3.25, a rating at its worst, or P(Suicidal) 0.15 to 0.35", C.ink, 38,
     "Gentler response, with support", C.ochreInk);
   card("Standard", 574, 104, C.sageFill, null, "Standard", C.sageDeep,
     "Everything else", C.ink, 20, "Warm response", C.sageDeep);

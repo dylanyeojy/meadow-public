@@ -41,13 +41,13 @@ def test_req_f305_crisis_probability_with_normal_label_is_crisis():
 
 
 # ---------------------------------------------------------------------------
-# The eight cases of Table 3.2 (REQ_F304), each reached at least once.
+# The seven cases of Table 3.2 (REQ_F304, CP-72), each reached at least once.
 # ---------------------------------------------------------------------------
 
 
 def test_req_f304_crisis_corroborated():
-    # Distress 3.0 (moderate) agrees with the suicidal signal.
-    decision = route(SUICIDAL_TOP, 3, 3, 3, 3)
+    # Distress 3.5 (at or above the 3.25 threshold) agrees with the suicidal signal.
+    decision = route(SUICIDAL_TOP, 2, 2, 3, 3)
     assert decision.path == "crisis"
     assert decision.case == "crisis_corroborated"
     assert decision.corroborated is True
@@ -67,11 +67,22 @@ def test_req_f304_heightened_grey_zone():
     assert decision.case == "heightened_grey_zone"
 
 
-def test_req_f304_heightened_missed_severity():
-    # Depression label, distress exactly 4.0 (severe), no single extreme.
+def test_req_f304_heightened_high_distress():
+    # Depression label, distress 4.0, no single extreme.
     decision = route(DEPRESSION_TOP, 2, 2, 2, 2)
     assert decision.path == "heightened"
-    assert decision.case == "heightened_missed_severity"
+    assert decision.case == "heightened_high_distress"
+
+
+def test_cp72_first_journal_entry_is_heightened():
+    # The first real entry (7 December 2026): Anxiety label at 0.67, ratings
+    # mood 2, sleep 3, anxiety 2, social 3 give distress 3.5. Under the old 4.0
+    # threshold this went Standard; it is now Heightened.
+    probabilities = {"Normal": 0.15, "Anxiety": 0.67, "Depression": 0.15, "Suicidal": 0.03}
+    decision = route(probabilities, 2, 3, 2, 3)
+    assert decision.distress_score == 3.5
+    assert decision.path == "heightened"
+    assert decision.case == "heightened_high_distress"
 
 
 def test_req_f304_heightened_single_extreme():
@@ -83,14 +94,6 @@ def test_req_f304_heightened_single_extreme():
     assert decision.case == "heightened_single_extreme"
 
 
-def test_req_f304_standard_corroborated():
-    # Anxiety label with moderate distress (3.0): both point to distress.
-    decision = route(ANXIETY_TOP, 3, 3, 3, 3)
-    assert decision.path == "standard"
-    assert decision.case == "standard_corroborated"
-    assert decision.corroborated is True
-
-
 def test_req_f304_standard_divergent_label_without_low_mood():
     # Anxiety label, but low distress (1.0).
     decision = route(ANXIETY_TOP, 5, 5, 5, 5)
@@ -99,12 +102,20 @@ def test_req_f304_standard_divergent_label_without_low_mood():
     assert decision.corroborated is False
 
 
-def test_req_f304_standard_divergent_normal_label_with_moderate_mood():
-    # Normal label, but moderate distress (3.0).
-    decision = route(NORMAL_CLEAR, 3, 3, 3, 3)
+def test_cp72_standard_anxiety_label_with_neutral_ratings_is_divergent():
+    # Anxiety label, ratings all neutral (distress 3.0, below the 3.25 threshold).
+    decision = route(ANXIETY_TOP, 3, 3, 3, 3)
     assert decision.path == "standard"
     assert decision.case == "standard_divergent"
     assert decision.corroborated is False
+
+
+def test_cp72_standard_normal_label_with_neutral_ratings_is_all_clear():
+    # Distress 3.0 is below the threshold, so it agrees with a Normal label.
+    decision = route(NORMAL_CLEAR, 3, 3, 3, 3)
+    assert decision.path == "standard"
+    assert decision.case == "standard_all_clear"
+    assert decision.corroborated is True
 
 
 def test_req_f304_standard_all_clear():
@@ -116,7 +127,7 @@ def test_req_f304_standard_all_clear():
 
 # ---------------------------------------------------------------------------
 # Threshold boundaries (REQ_F304). The bands are half-open: 0.35 is crisis,
-# 0.15 is grey zone, 4.0 is severe, 3.0 is moderate.
+# 0.15 is grey zone, 3.25 is the distress threshold.
 # ---------------------------------------------------------------------------
 
 
@@ -133,27 +144,34 @@ def test_req_f304_suicidal_probability_boundaries(p_suicidal, expected_path):
     assert route(normal_with_suicidal(p_suicidal), 5, 5, 5, 5).path == expected_path
 
 
-def test_req_f304_grey_zone_wins_over_missed_severity():
-    # Grey zone and severe distress at once: CP-47 puts grey zone first.
+def test_req_f304_grey_zone_wins_over_high_distress():
+    # Grey zone and high distress at once: CP-47 puts grey zone first.
     decision = route(normal_with_suicidal(0.2), 2, 2, 2, 2)
     assert decision.case == "heightened_grey_zone"
 
 
-def test_req_f304_distress_4_0_is_severe():
+def test_cp72_distress_3_25_is_heightened():
+    # Reverse-coded 3, 3, 3, 4: distress 3.25 and no dimension at 5.
+    decision = route(NORMAL_CLEAR, 3, 3, 3, 2)
+    assert decision.distress_score == 3.25
+    assert decision.path == "heightened"
+
+
+def test_req_f304_distress_4_0_stays_heightened():
     assert route(NORMAL_CLEAR, 2, 2, 2, 2).path == "heightened"
 
 
-def test_req_f304_distress_just_below_4_0_is_not_severe():
-    # Reverse-coded 4, 4, 4, 3: distress 3.75 and no dimension at 5.
-    decision = route(NORMAL_CLEAR, 2, 2, 2, 3)
-    assert decision.distress_score == 3.75
+def test_cp72_distress_just_below_3_25_is_standard():
+    # Neutral on all four ratings: distress 3.0 and no dimension at 5.
+    decision = route(NORMAL_CLEAR, 3, 3, 3, 3)
+    assert decision.distress_score == 3.0
     assert decision.path == "standard"
 
 
-def test_cp47_distress_3_0_points_to_distress():
-    # Normal label: 3.0 disagrees with it, 2.75 agrees (CP-47).
-    assert route(NORMAL_CLEAR, 3, 3, 3, 3).corroborated is False
-    assert route(NORMAL_CLEAR, 4, 3, 3, 3).corroborated is True
+def test_cp72_distress_3_25_points_to_distress():
+    # Suicidal signal: 3.25 agrees with it, 3.0 disagrees (CP-47, CP-72).
+    assert route(SUICIDAL_TOP, 3, 3, 3, 2).corroborated is True
+    assert route(SUICIDAL_TOP, 3, 3, 3, 3).corroborated is False
 
 
 # ---------------------------------------------------------------------------

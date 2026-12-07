@@ -18,8 +18,7 @@ class RoutingDecision:
 
 CRISIS_THRESHOLD = 0.35
 GREY_ZONE_FLOOR = 0.15
-SEVERE_DISTRESS = 4.0
-MODERATE_DISTRESS = 3.0
+HEIGHTENED_DISTRESS = 3.25
 WORST_EXTREME = 5
 
 
@@ -68,7 +67,7 @@ def choose_path(
     if top_label == "Suicidal" or p_suicidal >= CRISIS_THRESHOLD:
         return "crisis"
     elif (
-        score >= SEVERE_DISTRESS
+        score >= HEIGHTENED_DISTRESS
         or extreme is True
         or (GREY_ZONE_FLOOR <= p_suicidal < CRISIS_THRESHOLD)
     ):
@@ -85,7 +84,7 @@ def is_corroborated(probabilities: dict[str, float], score: float) -> bool:
     classifier_distress = (
         top_label != "Normal" or probabilities["Suicidal"] >= GREY_ZONE_FLOOR
     )
-    mood_distress = score >= MODERATE_DISTRESS
+    mood_distress = score >= HEIGHTENED_DISTRESS
 
     return classifier_distress == mood_distress
 
@@ -93,7 +92,7 @@ def is_corroborated(probabilities: dict[str, float], score: float) -> bool:
 def choose_case(
     path: str, top_label: str, p_suicidal: float, score: float, corroborated: bool
 ) -> str:
-    """Which of the eight Table 3.2 cases fired, which sets the reply's tone. Heightened order: grey zone, missed severity, single extreme (CP-47)."""
+    """Which of the seven Table 3.2 cases fired, which sets the reply's tone. Heightened order: grey zone, high distress, single extreme (CP-47, CP-72)."""
 
     if path == "crisis":
         if corroborated:
@@ -103,14 +102,14 @@ def choose_case(
     elif path == "heightened":
         if GREY_ZONE_FLOOR <= p_suicidal < CRISIS_THRESHOLD:
             return "heightened_grey_zone"
-        elif score >= SEVERE_DISTRESS:
-            return "heightened_missed_severity"
+        elif score >= HEIGHTENED_DISTRESS:
+            return "heightened_high_distress"
         else:
             return "heightened_single_extreme"
     else:
-        if corroborated and top_label != "Normal":
-            return "standard_corroborated"
-        elif corroborated and top_label == "Normal":
+        # A score at the Heightened threshold never reaches Standard, so the
+        # mood never points to distress here: agreement means a Normal label.
+        if corroborated:
             return "standard_all_clear"
         else:
             return "standard_divergent"

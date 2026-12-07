@@ -36,6 +36,6 @@ An independent person labels 20 entries, 5 per class, without seeing the origina
 ## Rules from the protocol
 
 - Entries pass through **the same classification code as the live service**, chunking included, so the evaluation measures what the app does.
-- The routing thresholds (0.35, 0.15, 4.0) are **held fixed** during the evaluation.
+- The routing thresholds (0.35 and 0.15 for P(Suicidal)) are **held fixed** during the evaluation. The distress threshold is not part of it, since the evaluation uses the classifier alone (it was 4.0 and became 3.25 on 7 December 2026, CP-72).
 - **Suicidal recall is the priority metric.** Report it first.
 - The published 89.72% accuracy is the model author's claim, never this project's finding.
