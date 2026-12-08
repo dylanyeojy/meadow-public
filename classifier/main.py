@@ -5,7 +5,7 @@ nothing else (no ratings, no user id), and returns all four probabilities,
 the top label and every chunk's probabilities, never just a label. Long
 entries are chunked by classify.py, the same code the RQ1 evaluation runs
 (EV-5). It listens only on this machine (127.0.0.1); only the backend
-reaches it, and on the cloud server it stays private (CP-62).
+reaches it, and it stays private on localhost, never tunnelled (CP-73).
 
     .venv\\Scripts\\python -m uvicorn main:app --port 8001
 """

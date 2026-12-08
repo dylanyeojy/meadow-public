@@ -80,7 +80,7 @@ async function screenPng() {
 
   // ===== Zones =====
   box("Zone: app", 24, 24, 220, 476, C.appZone, { r: 20 });
-  box("Zone: cloud server", 334, 24, 420, 476, C.serverZone, { r: 20, line: C.serverDash, lw: 1.5, dash: "dash" });
+  box("Zone: backend server", 334, 24, 420, 476, C.serverZone, { r: 20, line: C.serverDash, lw: 1.5, dash: "dash" });
   box("Zone: OpenAI", 844, 24, 412, 130, C.aiZone, { r: 20 });
   box("Zone: Supabase", 24, 560, 730, 136, C.dataZone, { r: 20 });
 
@@ -92,10 +92,8 @@ async function screenPng() {
   box("Phone bezel", 49, 94, 170, 370, C.bezel, { r: 28 });
   img("Phone screen: daily check-in", await screenPng(), 55, 100, 158, 346);
 
-  // ===== Cloud server =====
-  file("IP ServerOne logo", FIG + "/logos/ipserverone.png", 352, 40, 36, 36);
-  text("Server title", "Cloud server", 398, 38, 300, 22, { size: 18, bold: true });
-  text("Server subtitle", "IP ServerOne", 398, 60, 300, 18, { size: 12, color: C.muted });
+  // ===== Backend server (CP-73: the laptop behind a tunnel, no provider named) =====
+  text("Server title", "Backend server", 352, 46, 300, 26, { size: 18, bold: true });
 
   box("Backend box", 352, 92, 384, 250, C.surface, { line: C.backendBorder });
   img("Backend icon", icon.server, 370, 108, 24, 24);
