@@ -5,12 +5,13 @@ without Supabase, the classifier or a network. The routing core is the real
 one, already covered by test_routing.py.
 """
 
-from datetime import date
+from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
+import clock
 import main
 from auth import CurrentUser, get_current_user
 from prompts import PATH_INSTRUCTIONS
@@ -40,6 +41,8 @@ class FakeDatabase:
         self.tokens = []  # the token each connection was opened with
         self.inserts = []  # (table, values)
         self.updates = []  # (table, values, (column, value))
+        self.today = []  # what the lookup for today's check-in finds
+        self.lookups = []  # (method, args) of every filter on a lookup
 
     def connect(self, token):
         self.tokens.append(token)
@@ -61,6 +64,27 @@ class FakeQuery:
         self.database = database
         self.table = table
         self.rows = []
+        self.lookup = False
+
+    # A select is the lookup for today's check-in (the daily limit)
+    def select(self, columns):
+        self.lookup = True
+        self.rows = self.database.today
+        return self
+
+    def gte(self, *args):
+        self.database.lookups.append(("gte", args))
+        return self
+
+    def lt(self, *args):
+        self.database.lookups.append(("lt", args))
+        return self
+
+    def order(self, *args, **kwargs):
+        return self
+
+    def limit(self, *args):
+        return self
 
     def insert(self, values):
         self.database.inserts.append((self.table, values))
@@ -72,7 +96,10 @@ class FakeQuery:
         return self
 
     def eq(self, column, value):
-        self.database.updates.append((self.table, self.pending, (column, value)))
+        if self.lookup:
+            self.database.lookups.append(("eq", (column, value)))
+        else:
+            self.database.updates.append((self.table, self.pending, (column, value)))
         return self
 
     def execute(self):
@@ -456,3 +483,47 @@ def test_reply_carries_no_label_score_or_route(client, database, monkeypatch, pr
     for leaked in ["suicidal", "normal", "anxiety", "depression", "probabilit",
                    "distress", "route", "label", "heightened", "standard"]:
         assert leaked not in text
+
+
+# ---------------------------------------------------------------------------
+# One check-in per Malaysian day. No SRS id covers this rule (TESTS.md, F002).
+# ---------------------------------------------------------------------------
+
+
+def test_daily_limit_second_check_in_same_day_is_409_and_nothing_saved(client, database, monkeypatch):
+    database.today = [{"id": "todays-entry"}]
+    sent = classifier_returning(monkeypatch, NORMAL_CLEAR)
+    response = client.post("/check-ins", json=VALID_BODY)
+    assert response.status_code == 409
+    assert database.inserts == []  # nothing new saved
+    assert database.updates == []  # the first entry untouched
+    assert sent == []  # never classified
+
+
+def test_daily_limit_lookup_covers_the_malaysian_day(client, database, monkeypatch):
+    # 15:59 UTC is 11:59 pm in Malaysia, still 10 December
+    monkeypatch.setattr(clock, "now", lambda: datetime(2026, 12, 10, 15, 59, tzinfo=timezone.utc))
+    classifier_returning(monkeypatch, NORMAL_CLEAR)
+    client.post("/check-ins", json=VALID_BODY)
+    assert ("eq", ("user_id", USER.id)) in database.lookups
+    assert ("gte", ("created_at", "2026-12-10T00:00:00+08:00")) in database.lookups
+    assert ("lt", ("created_at", "2026-12-11T00:00:00+08:00")) in database.lookups
+
+
+def test_daily_limit_first_check_in_after_malaysian_midnight_is_accepted(client, database, monkeypatch):
+    # 16:00 UTC is midnight in Malaysia: the window has moved to 11 December
+    monkeypatch.setattr(clock, "now", lambda: datetime(2026, 12, 10, 16, 0, tzinfo=timezone.utc))
+    classifier_returning(monkeypatch, NORMAL_CLEAR)
+    response = client.post("/check-ins", json=VALID_BODY)
+    assert response.status_code == 200
+    assert ("gte", ("created_at", "2026-12-11T00:00:00+08:00")) in database.lookups
+    assert len(database.inserts) == 1
+
+
+def test_daily_limit_a_day_whose_entry_was_deleted_accepts_a_new_one(client, database, monkeypatch):
+    # Deletes remove the row, so the lookup for today finds nothing
+    database.today = []
+    classifier_returning(monkeypatch, NORMAL_CLEAR)
+    response = client.post("/check-ins", json=VALID_BODY)
+    assert response.status_code == 200
+    assert len(database.inserts) == 1

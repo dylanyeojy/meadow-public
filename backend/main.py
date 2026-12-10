@@ -145,6 +145,12 @@ class CheckInSummary(BaseModel):
     has_response: bool
 
 
+class TodayCheckIn(BaseModel):
+    """Today's check-in, if there is one: its id only, nothing about its content."""
+
+    id: str | None
+
+
 class CheckInDetail(BaseModel):
     """One past entry for day detail. No label, probabilities, score or route."""
 
@@ -193,6 +199,31 @@ MEMORY_COLUMNS = "id, fact_text, category, status, created_at, updated_at"
 # layout in stored_display, and is never sent to the app.
 SUMMARY_COLUMNS = "id, created_at, mood, sleep_quality, anxiety, social_connectedness, llm_response"
 DETAIL_COLUMNS = f"{SUMMARY_COLUMNS}, journal_text, route"
+
+
+def todays_check_in_id(db, user_id: str) -> str | None:
+    """The id of the user's check-in today, or None, for the one-check-in-a-day rule.
+
+    Today is the Malaysian calendar day, midnight to midnight at UTC+8, the same
+    window GET /check-ins uses. If a day holds several entries (development data
+    from before the rule), the latest is returned, as the calendar shows it.
+    """
+    today = malaysia_date(clock.now())
+    start = datetime.combine(today, time(), MALAYSIA)
+    end = start + timedelta(days=1)
+    response = (
+        db.table("check_ins")
+        .select("id")
+        .eq("user_id", user_id)
+        .gte("created_at", start.isoformat())
+        .lt("created_at", end.isoformat())
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    if not response.data:
+        return None
+    return response.data[0]["id"]
 
 
 def stored_display(route: str | None, llm_response: str | None) -> Display:
@@ -389,7 +420,16 @@ def create_check_in(
     background_tasks: BackgroundTasks,
     user: CurrentUser = Depends(get_current_user),
 ) -> CheckInResult:
+    """Save a check-in and run the pipeline (REQ_F202 to REQ_F206, REQ_F309).
+
+    One check-in per Malaysian day: if today already has one, 409 and nothing
+    is saved. Deleting today's entry reopens the day. A retry of a saved entry
+    goes through POST /check-ins/{id}/retry and is never limited.
+    """
     with user_db(user.token) as db:
+        if todays_check_in_id(db, user.id) is not None:
+            raise HTTPException(status_code=409, detail="Already checked in today.")
+
         response = (
             db.table("check_ins")
             .insert({**body.model_dump(), "user_id": user.id})
@@ -568,6 +608,18 @@ def list_check_ins(
             )
         )
     return summaries
+
+
+# Declared before /check-ins/{check_in_id}, or "today" would be read as an id.
+@app.get("/check-ins/today")
+def get_todays_check_in(user: CurrentUser = Depends(get_current_user)) -> TodayCheckIn:
+    """Whether the user has checked in today (Malaysian day), for Home and the centre button.
+
+    One check-in per day: Home swaps its check-in card for a line, and the centre
+    button opens this entry instead of a new check-in. Only the id is sent.
+    """
+    with user_db(user.token) as db:
+        return TodayCheckIn(id=todays_check_in_id(db, user.id))
 
 
 @app.get("/check-ins/{check_in_id}")

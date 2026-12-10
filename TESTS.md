@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 304 |
-| `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 22 |
-| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file | 30 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 312 |
+| `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 24 |
+| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 42 |
 
-All 356 passed on 6 December 2026.
+All 378 passed on 10 December 2026.
 
 ## Running the tests
 
@@ -49,7 +49,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | Requirement | Evidence | Where |
 | --- | --- | --- |
 | `REQ_F001` A signed-in session for every feature | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f001_no_token_is_rejected`. Demo: a signed-out user only sees sign-in |
-| `REQ_F002` Each user reaches only their own data | Test | `backend/tests/test_history.py`: `test_req_f002_list_uses_the_users_token_and_id`, `test_req_f002_detail_uses_the_users_token_and_id`, `test_req_f002_missing_or_someone_elses_entry_is_404`, `test_req_f002_deleting_a_missing_or_someone_elses_entry_is_404`. `test_profile.py`: `test_req_f002_get_reads_with_the_users_token_and_own_id`, `test_req_f002_patch_writes_with_the_users_token`. `test_memories.py`: `test_req_f002_list_uses_the_users_token_and_id_newest_first`, `test_req_f002_edit_touches_only_the_users_active_fact`, `test_edit_of_a_missing_historical_or_someone_elses_fact_is_404`. `test_retry.py`: `test_req_f002_retry_reads_with_the_users_token_and_id`, `test_req_f002_missing_or_someone_elses_entry_is_404`. The row-level security policies themselves are in `backend/db/schema.sql` |
+| `REQ_F002` Each user reaches only their own data | Test | `backend/tests/test_history.py`: `test_req_f002_list_uses_the_users_token_and_id`, `test_req_f002_detail_uses_the_users_token_and_id`, `test_req_f002_today_uses_the_users_token_and_id`, `test_req_f002_missing_or_someone_elses_entry_is_404`, `test_req_f002_deleting_a_missing_or_someone_elses_entry_is_404`. `test_profile.py`: `test_req_f002_get_reads_with_the_users_token_and_own_id`, `test_req_f002_patch_writes_with_the_users_token`. `test_memories.py`: `test_req_f002_list_uses_the_users_token_and_id_newest_first`, `test_req_f002_edit_touches_only_the_users_active_fact`, `test_edit_of_a_missing_historical_or_someone_elses_fact_is_404`. `test_retry.py`: `test_req_f002_retry_reads_with_the_users_token_and_id`, `test_req_f002_missing_or_someone_elses_entry_is_404`. The row-level security policies themselves are in `backend/db/schema.sql` |
 | `REQ_F003` Crisis resources always reachable | Test, Demo | `app/__tests__/crisis.test.tsx`: the bundled crisis directory tests. Demo: More, then Crisis resources, with and without a connection |
 
 ## F001 Authentication and onboarding
@@ -75,6 +75,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | `REQ_F204` Reject a journal under 10 words | Test | `backend/tests/test_check_ins.py`: `test_req_f204_journal_under_10_words_is_rejected`, `test_req_f204_exactly_10_words_across_lines_is_accepted`. `app/__tests__/journal-word-gate.test.tsx`: all twelve tests, including that a template's fixed headings do not count (CP-68, CP-70) |
 | `REQ_F205` Optional templates, free-form by default | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f205_unknown_template_is_rejected`. `app/__tests__/journal-word-gate.test.tsx`: the templates tests (fixed headings, sent under their headings) |
 | `REQ_F206` Ratings and journal go to risk assessment and response | Test | `backend/tests/test_check_ins.py`: `test_req_f301_classifier_is_sent_the_journal_text`. `test_prompts.py`: `test_llm3_user_message_carries_the_ratings_indicators_memory_and_journal` |
+| One check-in per Malaysian day (no SRS id; deleting today's entry reopens the day) | Test, Demo | `backend/tests/test_check_ins.py`: `test_daily_limit_second_check_in_same_day_is_409_and_nothing_saved`, `test_daily_limit_lookup_covers_the_malaysian_day`, `test_daily_limit_first_check_in_after_malaysian_midnight_is_accepted`, `test_daily_limit_a_day_whose_entry_was_deleted_accepts_a_new_one`. `test_history.py`: `test_daily_limit_today_returns_the_id_of_todays_entry`, `test_daily_limit_today_is_null_with_no_entry`. `test_retry.py`: `test_daily_limit_does_not_block_a_retry_of_todays_entry`. `app/__tests__/home-today.test.tsx`, `use-today-check-in.test.tsx`, `bottom-nav.test.tsx` and `processing-409.test.tsx`: all their tests. Demo: after a check-in, Home shows "You've checked in today" and the centre button opens today's entry |
 
 ## F003 Risk assessment and response
 

@@ -250,3 +250,27 @@ def test_req_f002_deleting_a_missing_or_someone_elses_entry_is_404(monkeypatch, 
 def test_delete_id_must_be_a_uuid(monkeypatch, client):
     use_rows(monkeypatch, [ROW])
     assert client.delete("/check-ins/not-an-id").status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# GET /check-ins/today, for Home and the centre button (one check-in a day).
+# ---------------------------------------------------------------------------
+
+
+def test_daily_limit_today_returns_the_id_of_todays_entry(monkeypatch, client):
+    use_rows(monkeypatch, [{"id": ENTRY_ID}])
+    response = client.get("/check-ins/today")
+    assert response.status_code == 200
+    assert response.json() == {"id": ENTRY_ID}  # the id and nothing else
+
+
+def test_daily_limit_today_is_null_with_no_entry(monkeypatch, client):
+    use_rows(monkeypatch, [])
+    assert client.get("/check-ins/today").json() == {"id": None}
+
+
+def test_req_f002_today_uses_the_users_token_and_id(monkeypatch, client):
+    fake = use_rows(monkeypatch, [])
+    client.get("/check-ins/today")
+    assert fake.tokens == [USER.token]
+    assert ("eq", ("user_id", USER.id)) in fake.calls

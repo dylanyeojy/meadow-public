@@ -3,6 +3,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, type } from "@/theme";
 import * as icon from "@/components/icons";
 import { router, usePathname } from "expo-router";
+import { useRef } from "react";
+import { getTodayCheckIn } from "@/lib/api";
 
 export default function BottomNav() {
     const insets = useSafeAreaInsets();
@@ -11,6 +13,31 @@ export default function BottomNav() {
     const isCalendar = pathname === "/calendar";
     const isStats = pathname === "/stats";
     const isMore = pathname === "/more";
+    // True while the centre button is asking the backend, so a double tap
+    // opens one screen, not two
+    const asking = useRef(false);
+
+    // One check-in per Malaysian day. The backend decides what today is: if
+    // today has an entry, open it; if not, start a check-in. If the backend
+    // can't be reached, start a check-in as before, and the submit reports it.
+    async function openCheckIn() {
+        if (asking.current) {
+            return;
+        }
+        asking.current = true;
+        try {
+            const today = await getTodayCheckIn();
+            if (today.id !== null) {
+                router.push({ pathname: "/day/[id]", params: { id: today.id } });
+            } else {
+                router.push("/check-in");
+            }
+        } catch {
+            router.push("/check-in");
+        } finally {
+            asking.current = false;
+        }
+    }
 
     return (
         <View style={[styles.bar, { paddingBottom: insets.bottom + 9 }]}>
@@ -35,7 +62,7 @@ export default function BottomNav() {
 
             <Pressable
                 style={styles.item}
-                onPress={() => router.push("/check-in")}
+                onPress={openCheckIn}
             >
                 <View style={styles.circle}>
                     <icon.PlusIcon color={colors.surface} size={22} />

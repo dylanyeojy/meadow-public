@@ -59,6 +59,12 @@ export type CheckInSummary = {
     has_response: boolean;
 };
 
+// GET /check-ins/today: today's entry, if any. One check-in per Malaysian day,
+// and the backend decides what today is.
+export type TodayCheckIn = {
+    id: string | null;
+};
+
 // GET /check-ins/{id}, the day detail. The response comes in the same
 // display shape as a live check-in; retryable is true when there is none.
 export type CheckInDetail = {

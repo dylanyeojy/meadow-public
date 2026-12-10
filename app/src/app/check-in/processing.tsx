@@ -5,7 +5,12 @@ import { BreathingCircles } from "@/components/breathing";
 import { DriftingCaptions } from "@/components/drifting-captions";
 import { OfflineMessage } from "@/components/offline-message";
 import { useCheckIn } from "@/contexts/check-in";
-import { retryCheckIn, submitCheckIn } from "@/lib/api";
+import {
+    ApiError,
+    getTodayCheckIn,
+    retryCheckIn,
+    submitCheckIn,
+} from "@/lib/api";
 import { router, useLocalSearchParams } from "expo-router";
 import { colors, screenBottomPadding, type } from "@/theme";
 
@@ -26,8 +31,34 @@ export default function ProcessingScreen() {
                 : await submitCheckIn(draft);
             setResponse(response);
             router.replace("/check-in/response");
-        } catch {
+        } catch (error) {
+            // 409: today's check-in is already saved, from another phone or
+            // from a first send that saved but timed out. Show that entry.
+            if (
+                !retry &&
+                error instanceof ApiError &&
+                error.status === 409 &&
+                (await openTodaysEntry())
+            ) {
+                return;
+            }
             setFailed(true);
+        }
+    }
+
+    // One check-in per Malaysian day. Leaves the check-in flow for today's
+    // entry. False if it can't be found, so the offline state shows instead.
+    async function openTodaysEntry(): Promise<boolean> {
+        try {
+            const today = await getTodayCheckIn();
+            if (today.id === null) {
+                return false;
+            }
+            router.dismissTo("/");
+            router.push({ pathname: "/day/[id]", params: { id: today.id } });
+            return true;
+        } catch {
+            return false;
         }
     }
 

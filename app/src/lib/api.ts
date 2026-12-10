@@ -18,6 +18,7 @@ import type {
     Profile,
     ProfileUpdate,
     Quote,
+    TodayCheckIn,
 } from "@/types/api";
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -173,6 +174,12 @@ export function listCheckIns(
         "GET",
         query ? `/check-ins?${query}` : "/check-ins",
     );
+}
+
+// GET /check-ins/today: today's entry id, or null. One check-in per Malaysian
+// day, so Home and the centre button ask the backend rather than work it out.
+export function getTodayCheckIn(): Promise<TodayCheckIn> {
+    return request<TodayCheckIn>("GET", "/check-ins/today");
 }
 
 // GET /check-ins/{id}: one past entry for day detail

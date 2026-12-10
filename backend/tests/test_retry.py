@@ -6,12 +6,13 @@ starts from the stored entry, refuses an entry that already has a response,
 and still schedules the memory update.
 """
 
-from datetime import date
+from datetime import date, datetime, timezone
 from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
+import clock
 import main
 from auth import CurrentUser, get_current_user
 
@@ -206,3 +207,13 @@ def test_req_f002_retry_reads_with_the_users_token_and_id(monkeypatch, client, p
 def test_retry_id_must_be_a_uuid(monkeypatch, client, pipeline):
     use_row(monkeypatch, STORED)
     assert client.post("/check-ins/not-an-id/retry").status_code == 422
+
+
+def test_daily_limit_does_not_block_a_retry_of_todays_entry(monkeypatch, client, pipeline):
+    # STORED is today's check-in (26 November in Malaysia); generating its
+    # response is not a new check-in, so the one-a-day rule never applies
+    monkeypatch.setattr(clock, "now", lambda: datetime(2026, 11, 26, 3, 0, tzinfo=timezone.utc))
+    use_row(monkeypatch, STORED)
+    response = client.post(f"/check-ins/{ENTRY_ID}/retry")
+    assert response.status_code == 200
+    assert len(pipeline.classified) == 1  # the pipeline ran

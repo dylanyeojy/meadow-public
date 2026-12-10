@@ -10,6 +10,7 @@ import { dailyEntries } from "@/lib/history";
 import { useCheckInHistory } from "@/lib/use-check-in-history";
 import { useProfile } from "@/contexts/session";
 import { useQuotes } from "@/lib/use-quotes";
+import { useTodayCheckIn } from "@/lib/use-today-check-in";
 import type { Quote } from "@/types/api";
 import { checkInPlusFill, colors, type } from "@/theme";
 
@@ -46,6 +47,8 @@ export default function HomeScreen() {
     const profile = useProfile();
     const { entries, failed } = useCheckInHistory();
     const quotes = useQuotes();
+    // One check-in per Malaysian day: undefined while asking, null for none
+    const todayId = useTodayCheckIn();
     const quote =
         quotes !== null && quotes.length > 0
             ? quoteOfTheDay(now, quotes)
@@ -60,6 +63,13 @@ export default function HomeScreen() {
                 <Text style={styles.title}>
                     {greeting(now.getHours())}, {profile.name.split(" ")[0]}
                 </Text>
+                {/* Today's check-in is done: a status line, not a card or a tap
+                    target. The centre button opens today's entry. */}
+                {typeof todayId === "string" && (
+                    <Text style={styles.checkedIn}>
+                        You've checked in today. See you tomorrow.
+                    </Text>
+                )}
 
                 {/* Shown once the quotes have loaded, and not at all if the
                     user removed every one. The text is shown as written, with
@@ -74,24 +84,26 @@ export default function HomeScreen() {
 
                 <KeyPrompt hasKey={profile.has_api_key} />
 
-                <PressableScale
-                    style={styles.checkInCard}
-                    onPress={() => router.push("/check-in")}
-                    accessibilityRole="button"
-                >
-                    <View style={styles.checkInText}>
-                        <Text style={styles.checkInTitle}>
-                            Ready to check in?
-                        </Text>
-                        {/* A typical entry. NF003 times the 10-word minimum (CP-64) */}
-                        <Text style={styles.checkInSubtitle}>
-                            Five minutes, just for you.
-                        </Text>
-                    </View>
-                    <View style={styles.plus}>
-                        <PlusIcon color={colors.surface} size={22} />
-                    </View>
-                </PressableScale>
+                {todayId === null && (
+                    <PressableScale
+                        style={styles.checkInCard}
+                        onPress={() => router.push("/check-in")}
+                        accessibilityRole="button"
+                    >
+                        <View style={styles.checkInText}>
+                            <Text style={styles.checkInTitle}>
+                                Ready to check in?
+                            </Text>
+                            {/* A typical entry. NF003 times the 10-word minimum (CP-64) */}
+                            <Text style={styles.checkInSubtitle}>
+                                Five minutes, just for you.
+                            </Text>
+                        </View>
+                        <View style={styles.plus}>
+                            <PlusIcon color={colors.surface} size={22} />
+                        </View>
+                    </PressableScale>
+                )}
 
                 <View style={styles.chartCard}>
                     <View style={styles.chartHeader}>
@@ -177,6 +189,12 @@ const styles = StyleSheet.create({
     title: {
         ...type.title1,
         color: colors.ink,
+    },
+    checkedIn: {
+        ...type.subhead,
+        fontWeight: "400",
+        color: colors.muted,
+        marginTop: 2,
     },
     quoteCard: {
         backgroundColor: colors.sageFill,
