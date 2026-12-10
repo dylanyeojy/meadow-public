@@ -29,3 +29,17 @@ py -3.13 -m venv .venv
 `--host 0.0.0.0` listens on every network interface, so a phone on the same network can reach it at `http://<this machine's LAN IP>:8000`. Check it with `GET /health`, which returns `{"status": "ok"}`. On Windows, the network must be set to Private and port 8000 allowed through the firewall.
 
 The tests, from this folder: `.venv/Scripts/python -m pytest`. They use fakes for Supabase, the classifier and the LLM, so they need no network, database or key. The full map from requirement ids to tests is in [TESTS.md](../TESTS.md).
+
+## Deploying
+
+The backend and the classifier run together on one IP ServerOne cloud server in Singapore (CP-76 in [docs/DECISIONS.md](../docs/DECISIONS.md)). Caddy serves `https://118-107-233-85.sslip.io` and passes requests to the backend on `127.0.0.1:8000`; the classifier listens on `127.0.0.1:8001` and is never public. Both are systemd services that restart on failure and at boot. The configuration files are in [deploy/](../deploy/), and every set-up step, with what it does and why, is in [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+
+To update the server after pushing:
+
+```bash
+ssh meadow
+sudo -u meadow git -C /opt/meadow/repo pull
+sudo systemctl restart meadow-classifier meadow-backend
+```
+
+On the server, `backend/.env` is copied from the laptop with `scp`, keeps the laptop's `KEY_ENCRYPTION_KEY`, and has `LOG_PROMPTS=false`.

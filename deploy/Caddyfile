@@ -1,0 +1,11 @@
+# Caddy, the public front door of the cloud server (CP-62).
+# Installed at /etc/caddy/Caddyfile.
+# Caddy gets and renews the https certificate for this address by itself
+# (Let's Encrypt, checked over port 80), then passes each request to the
+# backend on 127.0.0.1:8000. The classifier is never proxied.
+# sslip.io answers with the IP written in the name, so no DNS setup is
+# needed; if the server's IP changes, this address changes with it.
+
+118-107-233-85.sslip.io {
+	reverse_proxy 127.0.0.1:8000
+}

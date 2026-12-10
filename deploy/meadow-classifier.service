@@ -1,0 +1,25 @@
+# The MentalBERT classifier service on the cloud server (CP-62).
+# Installed at /etc/systemd/system/meadow-classifier.service.
+# Listens on 127.0.0.1:8001 only: the backend is its only caller, and the
+# firewall and Caddy never expose it. LOG_RESULTS stays off on the server.
+
+[Unit]
+Description=Meadow classifier (MentalBERT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=meadow
+Group=meadow
+WorkingDirectory=/opt/meadow/repo/classifier
+ExecStart=/opt/meadow/repo/classifier/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+RestartSec=5
+
+# Hardening: no privilege gain, a private /tmp, system folders read-only
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

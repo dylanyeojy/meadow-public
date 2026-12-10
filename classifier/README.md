@@ -61,7 +61,7 @@ From this folder, after the setup above:
 .venv\Scripts\python -m uvicorn main:app --port 8001
 ```
 
-It loads the model before taking requests, then listens on `127.0.0.1:8001`, this machine only: the backend is its only caller (`CLASSIFIER_URL` in `backend/.env`). `GET /health` returns `{"status": "ok", "model_loaded": true, "device": "cuda"}` once ready (`"cpu"` without a GPU). To see what the model returns, set `LOG_RESULTS=true` in `classifier/.env`: each request then prints the top label, the four probabilities and the chunk count, never the journal text. Leave it off when the APK is in use. The stand-in at `backend/scripts/fake_classifier.py` answers on the same port for development without the model; run one or the other.
+It loads the model before taking requests, then listens on `127.0.0.1:8001`, this machine only: the backend is its only caller (`CLASSIFIER_URL` in `backend/.env`). `GET /health` returns `{"status": "ok", "model_loaded": true, "device": "cuda"}` once ready (`"cpu"` without a GPU). To see what the model returns, set `LOG_RESULTS=true` in `classifier/.env`: each request then prints the top label, the four probabilities and the chunk count, never the journal text. Leave it off when the APK is in use. On the cloud server (CP-76) the service runs on the CPU with PyTorch's CPU build and no `.env`, so it stays off; see [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md). The stand-in at `backend/scripts/fake_classifier.py` answers on the same port for development without the model; run one or the other.
 
 ## Secrets
 

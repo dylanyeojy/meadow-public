@@ -1,0 +1,26 @@
+# The FastAPI backend on the cloud server (CP-62).
+# Installed at /etc/systemd/system/meadow-backend.service.
+# Listens on 127.0.0.1:8000 only; Caddy is the public front door on 443.
+# Secrets are in /opt/meadow/repo/backend/.env, never in this file.
+# LOG_PROMPTS stays off on the server: it prints journal text.
+
+[Unit]
+Description=Meadow backend (FastAPI)
+After=network-online.target meadow-classifier.service
+Wants=network-online.target meadow-classifier.service
+
+[Service]
+User=meadow
+Group=meadow
+WorkingDirectory=/opt/meadow/repo/backend
+ExecStart=/opt/meadow/repo/backend/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+# Hardening: no privilege gain, a private /tmp, system folders read-only
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
