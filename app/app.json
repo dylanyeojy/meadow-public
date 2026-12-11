@@ -37,8 +37,7 @@
       "@react-native-community/datetimepicker",
       "expo-image",
       "expo-status-bar",
-      "expo-web-browser",
-      "./plugins/with-transparent-autofill"
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

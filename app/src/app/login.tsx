@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { type, colors } from "@/theme";
+import { type, colors, logoShadow } from "@/theme";
 import { MeadowLogo } from "@/components/meadow-logo";
 import { router } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
@@ -69,9 +69,11 @@ export default function LoginScreen() {
                     showsVerticalScrollIndicator={false}
                 >
                     <View style={styles.header}>
-                        {/* Logo part */}
-                        <View style={styles.logoTile}>
-                            <MeadowLogo size={60} />
+                        {/* Logo part: the outer tile casts the shadow, the inner one clips the logo's corners */}
+                        <View style={styles.logoTile} testID="meadow-logo-tile">
+                            <View style={styles.logoClip}>
+                                <MeadowLogo size={60} />
+                            </View>
                         </View>
                         <View>
                             <Text style={styles.title}>Welcome Back</Text>
@@ -202,6 +204,12 @@ const styles = StyleSheet.create({
         marginBottom: 38,
     },
     logoTile: {
+        width: 60,
+        height: 60,
+        borderRadius: 20,
+        boxShadow: logoShadow,
+    },
+    logoClip: {
         width: 60,
         height: 60,
         borderRadius: 20,

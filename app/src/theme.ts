@@ -53,6 +53,9 @@ export const crisisGhostBorder = `${colors.surface}8C`;
 // The plus circle on Home's check-in card: surface at 20 percent
 export const checkInPlusFill = `${colors.surface}33`;
 
+// The Meadow logo tile's lift, on the login screen and the splash (decision 48): ink at 12 percent
+export const logoShadow = `0 2px 4px ${colors.ink}1F`;
+
 // The selected segment's lift on screen 26: black at 6 percent, as drawn
 export const segmentShadow = "0 1px 3px rgba(0, 0, 0, 0.06)";
 

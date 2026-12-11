@@ -147,7 +147,6 @@ These rules come from the design rather than a numbered requirement.
 | Prompts and journal text are logged only when switched on, for development | `backend/tests/test_llm_client.py`: `test_prompts_are_logged_only_when_switched_on` |
 | A failed LLM call logs its reason (status code or error type), never the key or the reply | `backend/tests/test_llm_client.py`: `test_a_failed_call_logs_its_status_code_but_never_the_key_or_body`, `test_a_failed_request_logs_the_error_type` |
 | Every colour comes from one theme file | `app/__tests__/theme.test.ts` |
-| One logo, the fern in the meadow, on the login tile (decision 48 in 10, CP-77) | `app/__tests__/meadow-logo.test.tsx`: both tests |
+| One logo, the fern in the meadow, on the login tile, with the splash's soft shadow and no border (decision 48 in 10, CP-77) | `app/__tests__/meadow-logo.test.tsx`: all three tests |
 | The launch fade is 250ms in a built app and never set in Expo Go | `app/__tests__/launch-fade.test.ts`: both tests |
-| Autofilled fields keep the design's look, with no yellow tint, in a built app | `app/__tests__/transparent-autofill.test.ts` |
 | The key decides the provider: Gemini by default, an OpenAI key (`sk-`) still goes to OpenAI, and both get the same request (LLM-13) | `backend/tests/test_llm_client.py`: the four `test_llm13_` tests |
