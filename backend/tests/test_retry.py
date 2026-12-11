@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 import clock
 import main
 from auth import CurrentUser, get_current_user
+from llm_client import Reply
 
 USER = CurrentUser(id="user-123", token="the-users-own-token")
 ENTRY_ID = "6b1f0a52-3c1e-4f7a-9a55-2d4f0c9e1b77"
@@ -94,6 +95,9 @@ def pipeline(monkeypatch):
     monkeypatch.setattr(main, "classify", fake_classify)
     monkeypatch.setattr(main, "get_api_key", lambda user: "sk-test")
     monkeypatch.setattr(main, "generate", fake_generate)
+    monkeypatch.setattr(
+        main, "generate_reply", lambda *args: Reply(text=fake_generate(*args))
+    )
     monkeypatch.setattr(main, "load_memory_block", lambda user: "Nothing recorded yet.")
     monkeypatch.setattr(main, "update_memory", lambda *args: sent.memory.append(args))
     return sent

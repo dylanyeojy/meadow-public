@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
     KeyboardAvoidingView,
+    Linking,
     ScrollView,
     StyleSheet,
     Text,
@@ -152,6 +153,13 @@ function ApiKeyField({
 // Screen 25. One Save at the top right sends every changed field (decision
 // 41, replacing decision 36): PATCH /profile with only the fields that
 // changed (REQ_F106), and the new key through PUT /profile/api-key (NF002).
+// Google AI Studio's API key page, where a free Gemini key is made (CP-79)
+const AI_STUDIO_KEY_URL = "https://aistudio.google.com/apikey";
+
+function openAiStudio() {
+    Linking.openURL(AI_STUDIO_KEY_URL);
+}
+
 export default function ProfileScreen() {
     const { setProfile } = useSession();
     const profile = useProfile();
@@ -370,8 +378,18 @@ export default function ProfileScreen() {
                     {/* Gemini is the default; the backend also takes an OpenAI key (LLM-13) */}
                     <Text style={styles.sectionTitle}>Your own Gemini key</Text>
                     <Text style={styles.sectionBody}>
-                        Optional. Paste a Gemini API key from Google AI Studio
-                        to receive written replies to your check-ins.
+                        Optional. Paste a Gemini API key from{" "}
+                        {/* Only these words open the link: the one exception
+                            to the 44px tap target (CP-79) */}
+                        <Text
+                            style={styles.inlineLink}
+                            accessibilityRole="link"
+                            onPress={openAiStudio}
+                        >
+                            Google AI Studio
+                        </Text>{" "}
+                        to receive AI responses to your check-ins and DASS-21
+                        results.
                     </Text>
                     <ApiKeyField
                         hasKey={hasKey}
@@ -520,6 +538,11 @@ const styles = StyleSheet.create({
         lineHeight: 19.5,
         color: colors.muted,
         marginTop: 4,
+    },
+    inlineLink: {
+        fontWeight: "700",
+        color: colors.sage,
+        textDecorationLine: "underline",
     },
     keyBox: {
         flexDirection: "row",

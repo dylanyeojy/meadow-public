@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 import clock
 import main
 from auth import CurrentUser, get_current_user
+from llm_client import Reply
 from prompts import PATH_INSTRUCTIONS
 
 USER = CurrentUser(id="user-123", token="the-users-own-token")
@@ -156,16 +157,23 @@ def memory_updates(monkeypatch):
     return scheduled
 
 
-def llm_returning(monkeypatch, reply, key="sk-test"):
-    """Give the user a key and replace the LLM. Returns the (key, system prompt, user message) of each call."""
+def llm_returning(monkeypatch, reply, key="sk-test", busy=False):
+    """Give the user a key and replace the LLM. Returns the (key, system prompt, user message) of each call.
+
+    `busy` makes a failed call look like a provider's HTTP 503 (CP-79).
+    """
     calls = []
 
-    def fake_generate(api_key, system_prompt, user_message):
+    def fake_generate_reply(api_key, system_prompt, user_message):
         calls.append((api_key, system_prompt, user_message))
-        return reply
+        return Reply(text=reply, busy=busy)
+
+    def fake_generate(api_key, system_prompt, user_message):
+        return fake_generate_reply(api_key, system_prompt, user_message).text
 
     monkeypatch.setattr(main, "get_api_key", lambda user: key)
     monkeypatch.setattr(main, "generate", fake_generate)
+    monkeypatch.setattr(main, "generate_reply", fake_generate_reply)
     return calls
 
 
@@ -383,6 +391,33 @@ def test_req_f310_standard_failure_gets_generation_failed(client, database, monk
         "kind": "generation_failed", "body": None, "hotlines": None, "retryable": True
     }
     assert saved_response(database) == []
+
+
+def test_req_f310_a_busy_provider_on_the_standard_path_gets_provider_busy(client, database, monkeypatch):
+    # CP-79: the app says the AI service is busy, and offers no immediate retry.
+    classifier_returning(monkeypatch, NORMAL_CLEAR)
+    llm_returning(monkeypatch, None, busy=True)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["outcome"] == "no_response"
+    assert response["display"] == {
+        "kind": "provider_busy", "body": None, "hotlines": None, "retryable": True
+    }
+    assert saved_response(database) == []
+
+
+@pytest.mark.parametrize(
+    "probabilities, kind",
+    [(GREY_ZONE, "supportive_fallback"), (SUICIDAL_TOP, "crisis")],
+    ids=["heightened", "crisis"],
+)
+def test_req_f310_a_busy_provider_never_changes_the_heightened_or_crisis_layout(
+    client, database, monkeypatch, probabilities, kind
+):
+    # Support comes first on these paths, so they keep their own layouts (CP-79).
+    classifier_returning(monkeypatch, probabilities)
+    llm_returning(monkeypatch, None, busy=True)
+    response = client.post("/check-ins", json=VALID_BODY).json()
+    assert response["display"]["kind"] == kind
 
 
 @pytest.mark.parametrize(

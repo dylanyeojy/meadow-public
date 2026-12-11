@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 import llm_client
-from llm_client import generate, generate_json, provider_for
+from llm_client import Reply, generate, generate_json, generate_reply, provider_for
 
 REQUEST = httpx.Request("POST", llm_client.PROVIDERS["gemini"]["url"])
 
@@ -151,3 +151,30 @@ def test_a_failed_request_logs_the_error_type(monkeypatch, caplog):
     assert generate("sk-test", "system", "user") is None
     assert "ReadTimeout" in caplog.text
     assert "openai" in caplog.text
+
+
+def test_req_f310_a_busy_provider_is_marked_busy_and_tried_only_once(monkeypatch):
+    # HTTP 503: the provider is overloaded. Not retried, since it would fail the same way (CP-79).
+    sent = reply_with(monkeypatch, status=503, body={"error": "overloaded"})
+    assert generate_reply("AIza-test", "system", "user") == Reply(text=None, busy=True)
+    assert len(sent) == 1
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        {"status": 429, "body": {}},
+        {"status": 500, "body": {}},
+        {"error": httpx.ConnectTimeout("slow")},
+        {"body": content("   ")},
+    ],
+    ids=["quota", "server_error", "timeout", "blank"],
+)
+def test_req_f310_other_failures_are_not_marked_busy(monkeypatch, case):
+    reply_with(monkeypatch, **case)
+    assert generate_reply("AIza-test", "system", "user") == Reply(text=None, busy=False)
+
+
+def test_req_f307_a_reply_is_not_busy(monkeypatch):
+    reply_with(monkeypatch, body=content("Hello there."))
+    assert generate_reply("AIza-test", "system", "user") == Reply(text="Hello there.", busy=False)

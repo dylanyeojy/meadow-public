@@ -25,6 +25,7 @@ export type DisplayKind =
     | "classification_unavailable"
     | "generation_failed"
     | "supportive_fallback"
+    | "provider_busy"
     | "no_api_key";
 
 export type Hotline = {

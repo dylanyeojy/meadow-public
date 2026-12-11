@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 321 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 330 |
 | `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 24 |
-| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 48 |
+| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit, the busy screen, the Google AI Studio link | 53 |
 
-All 393 passed on 11 December 2026.
+All 407 passed on 12 December 2026.
 
 ## Running the tests
 
@@ -90,7 +90,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | `REQ_F307` A personalised response shaped by the path | Test | `backend/tests/test_check_ins.py`: `test_req_f307_llm_gets_the_routed_prompt_and_the_journal`, `test_req_f307_reply_is_saved_and_shown`. `test_llm_client.py`: `test_req_f307_returns_the_trimmed_reply_and_sends_the_key`. `test_prompts.py`: `test_llm2_one_base_then_the_path_then_the_tone`, `test_every_table_3_2_case_has_a_tone` |
 | `REQ_F308` Memory updated after a successful response | Test | `backend/tests/test_check_ins.py`: `test_req_f308_memory_update_is_scheduled_after_every_generated_reply`, `test_req_f308_no_memory_update_without_a_generated_reply`. `test_retry.py`: `test_req_f308_retry_schedules_the_memory_update`. `test_llm_client.py`: the three `test_req_f308_` tests. `test_memory_update.py`: all its tests (see the Memory Engine rules below) |
 | `REQ_F309` Every check-in saved, whatever the outcome | Test | `backend/tests/test_check_ins.py`: `test_req_f309_check_in_is_saved_as_entered_for_this_user`, `test_req_f309_check_in_is_saved_whatever_the_outcome` |
-| `REQ_F310` A failed response is a clear message, never a made-up reply | Test | `backend/tests/test_check_ins.py`: `test_req_f310_standard_failure_gets_generation_failed`, `test_req_f310_heightened_failure_gets_the_supportive_fallback`. `test_llm_client.py`: `test_req_f310_any_failure_is_none` |
+| `REQ_F310` A failed response is a clear message, never a made-up reply | Test | `backend/tests/test_check_ins.py`: `test_req_f310_standard_failure_gets_generation_failed`, `test_req_f310_heightened_failure_gets_the_supportive_fallback`. `test_llm_client.py`: `test_req_f310_any_failure_is_none`. A busy provider (HTTP 503) on a standard check-in gets the busy screen, with no immediate retry (CP-79): `test_check_ins.py`: `test_req_f310_a_busy_provider_on_the_standard_path_gets_provider_busy`, `test_req_f310_a_busy_provider_never_changes_the_heightened_or_crisis_layout`; `test_llm_client.py`: `test_req_f310_a_busy_provider_is_marked_busy_and_tried_only_once`, `test_req_f310_other_failures_are_not_marked_busy`; `app/__tests__/provider-busy.test.tsx`: all three tests |
 | `REQ_F311` A message when the classifier gives no result | Test | `backend/tests/test_check_ins.py`: `test_req_f311_classifier_failure_saves_without_a_route`. `test_classifier_client.py`: all six `test_req_f311_` tests. `test_retry.py`: `test_req_f311_classifier_still_down_is_retryable_again`. `classifier/tests/test_service.py`: `test_req_f311_before_the_model_loads_it_is_an_error_not_a_guess` |
 | `REQ_F312` Retry an entry with no response, from the top | Test, Demo | `backend/tests/test_retry.py`: the four `test_req_f312_` tests, `test_retry_id_must_be_a_uuid`. `test_history.py`: `test_req_f312_stored_display_reopens_as_on_the_day` |
 
@@ -149,4 +149,5 @@ These rules come from the design rather than a numbered requirement.
 | Every colour comes from one theme file | `app/__tests__/theme.test.ts` |
 | One logo, the fern in the meadow, on the login tile, with the splash's soft shadow and no border (decision 48 in 10, CP-77) | `app/__tests__/meadow-logo.test.tsx`: all three tests |
 | The launch fade is 250ms in a built app and never set in Expo Go | `app/__tests__/launch-fade.test.ts`: both tests |
+| Profile's key section links "Google AI Studio" to its API key page, and names check-ins and DASS-21 results (CP-79) | `app/__tests__/profile-key-link.test.tsx`: both tests |
 | The key decides the provider: Gemini by default, an OpenAI key (`sk-`) still goes to OpenAI, and both get the same request (LLM-13) | `backend/tests/test_llm_client.py`: the four `test_llm13_` tests |

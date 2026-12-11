@@ -11,6 +11,7 @@ the four ratings and the memory block. No user id or email.
 import json
 import logging
 import os
+from dataclasses import dataclass
 
 import httpx
 
@@ -26,8 +27,22 @@ PROVIDERS = {
     },
 }
 TIMEOUT_SECONDS = 30.0
+# HTTP 503: the provider is overloaded and turned the request away. Never retried (CP-79).
+BUSY_STATUS = 503
 
 log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class Reply:
+    """One call's outcome: the reply text, or None on any failure (REQ_F310).
+
+    `busy` is true only when the provider answered HTTP 503, so the app can say
+    the AI service is busy instead of offering an immediate retry (CP-79).
+    """
+
+    text: str | None
+    busy: bool = False
 
 
 def provider_for(api_key: str) -> str:
@@ -69,6 +84,17 @@ def generate(
     Never invents text. The caller shows the path's fallback instead (REQ_F310, REQ_F405).
     `response_format` is only for generate_json; the AI response leaves it out.
     """
+    reply = generate_reply(api_key, system_prompt, user_message, response_format)
+    return reply.text
+
+
+def generate_reply(
+    api_key: str,
+    system_prompt: str,
+    user_message: str,
+    response_format: dict | None = None,
+) -> Reply:
+    """As generate, but also says whether a failure was a busy provider (CP-79)."""
     name = provider_for(api_key)
     provider = PROVIDERS[name]
     payload = {
@@ -86,13 +112,13 @@ def generate(
     if prompt_logging_on():
         # The memory update names its schema; the AI response has none.
         label = response_format["json_schema"]["name"] if response_format else "ai_response"
-        log_call(label, system_prompt, user_message, reply)
+        log_call(label, system_prompt, user_message, reply.text)
 
     return reply
 
 
-def post_chat(name: str, api_key: str, payload: dict) -> str | None:
-    """Send one request to provider `name`. The trimmed reply text, or None on any failure.
+def post_chat(name: str, api_key: str, payload: dict) -> Reply:
+    """Send one request to provider `name`. The trimmed reply text, or no text on any failure.
 
     A failure is logged with its reason only (the status code or the error type),
     never the key, the prompt or the provider's reply, which can quote the journal.
@@ -108,20 +134,21 @@ def post_chat(name: str, api_key: str, payload: dict) -> str | None:
         reply = response.json()["choices"][0]["message"]["content"]
 
     except httpx.HTTPStatusError as error:
-        log.warning("LLM call to %s failed: HTTP %s", name, error.response.status_code)
-        return None
+        status = error.response.status_code
+        log.warning("LLM call to %s failed: HTTP %s", name, status)
+        return Reply(text=None, busy=status == BUSY_STATUS)
     except httpx.HTTPError as error:
         log.warning("LLM call to %s failed: %s", name, type(error).__name__)
-        return None
+        return Reply(text=None)
     except (ValueError, KeyError, IndexError, TypeError):
         log.warning("LLM call to %s failed: the reply was not in the expected shape", name)
-        return None
+        return Reply(text=None)
 
     if not isinstance(reply, str) or reply.strip() == "":
         log.warning("LLM call to %s failed: the reply was empty", name)
-        return None
+        return Reply(text=None)
     else:
-        return reply.strip()
+        return Reply(text=reply.strip())
 
 
 def generate_json(

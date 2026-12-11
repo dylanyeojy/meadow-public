@@ -14,6 +14,7 @@ type Variant =
     | "standard"
     | "heightened"
     | "unavailable"
+    | "busy"
     | "no_key"
     | "heightened_fallback"
     | "crisis"
@@ -34,6 +35,9 @@ function getVariant(display: Display): Variant {
     }
     if (display.kind === "supportive_fallback") {
         return "heightened_fallback";
+    }
+    if (display.kind === "provider_busy") {
+        return "busy";
     }
     if (display.kind === "crisis") {
         return display.body === null ? "static_crisis" : "crisis";
@@ -109,6 +113,29 @@ const looks: Record<Exclude<Variant, "crisis" | "static_crisis">, Look> = {
         primaryLabel: "Try again",
         primaryColor: colors.sage,
         hasBackToHome: true,
+    },
+    // CP-79: the provider answered 503 (overloaded). Screen 12's parts, with
+    // no Try again: retrying straight away would fail the same way and use up
+    // a free key's requests. Day detail still offers "Generate AI response".
+    busy: {
+        background: colors.sand,
+        heading: "The AI service is busy right now",
+        Icon: icons.CloudOffIcon,
+        tileFill: colors.subtle,
+        accent: colors.tertiary,
+        cardBorder: colors.border,
+        message: [
+            "Your check-in is safely saved. Nothing is lost. The AI service is overloaded at the moment, so I couldn't write a response back to you.",
+            "There's no way to know when it will be free again. You can generate the response later from this day in your calendar.",
+        ],
+        panel: {
+            fill: colors.subtle,
+            inkColor: colors.muted,
+            iconColor: colors.tertiary,
+            text: "This happens most with free AI keys. Setting up billing with your AI provider gives your key higher limits.",
+        },
+        primaryLabel: "Back to home",
+        primaryColor: colors.sage,
     },
     no_key: {
         background: colors.sand,

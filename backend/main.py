@@ -10,7 +10,7 @@ from supabase_clients import admin_auth, user_db
 from classifier_client import classify
 from routing import route
 from api_key import encrypt_key, get_api_key
-from llm_client import generate
+from llm_client import generate, generate_reply
 from prompts import DASS21_SYSTEM, dass21_message, system_prompt, user_message
 from memory import load_memory_block
 from memory_update import update_memory
@@ -119,6 +119,7 @@ class Display(BaseModel):
         "classification_unavailable",  # REQ_F311
         "generation_failed",  # REQ_F310, standard path
         "supportive_fallback",  # REQ_F310, heightened path
+        "provider_busy",  # REQ_F310, standard path, the provider answered 503 (CP-79)
         "no_api_key",
     ]
     body: str | None = None  # the AI response, from week 8
@@ -535,20 +536,26 @@ def run_pipeline(
             display=Display(kind="no_api_key", retryable=True),
         )
 
-    reply = generate(api_key, prompt, message)
+    result = generate_reply(api_key, prompt, message)
+    reply = result.text
     heightened = decision.path == "heightened"
 
     if reply is None:
         # REQ_F310: fixed supportive message on heightened, a plain error on standard.
-        # Nothing is invented on either.
+        # Nothing is invented on either. A busy provider gets its own standard
+        # screen, with no immediate retry (CP-79); heightened keeps support first.
+        if heightened:
+            kind = "supportive_fallback"
+        elif result.busy:
+            kind = "provider_busy"
+        else:
+            kind = "generation_failed"
+
         return CheckInResult(
             check_in_id=row["id"],
             created_at=row["created_at"],
             outcome="no_response",
-            display=Display(
-                kind="supportive_fallback" if heightened else "generation_failed",
-                retryable=True,
-            ),
+            display=Display(kind=kind, retryable=True),
         )
 
     with user_db(user.token) as db:
