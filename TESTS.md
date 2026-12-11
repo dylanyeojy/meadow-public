@@ -6,9 +6,9 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 | --- | --- | --- |
 | `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 312 |
 | `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 24 |
-| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 42 |
+| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 47 |
 
-All 378 passed on 10 December 2026.
+All 383 passed on 11 December 2026.
 
 ## Running the tests
 
@@ -146,3 +146,6 @@ These rules come from the design rather than a numbered requirement.
 | Every response prompt keeps the reply on the user's wellbeing, never gives or repeats means of self-harm, and is not overridden by the entry (LLM-14). Whether the model obeys is checked by hand in the demo (LLM-12) | `backend/tests/test_prompts.py`: `test_llm14_every_prompt_carries_the_guardrails` (all seven cases), `test_llm14_crisis_reply_never_names_a_method` |
 | Prompts and journal text are logged only when switched on, for development | `backend/tests/test_llm_client.py`: `test_prompts_are_logged_only_when_switched_on` |
 | Every colour comes from one theme file | `app/__tests__/theme.test.ts` |
+| One logo, the fern in the meadow, on the login tile (decision 48 in 10, CP-77) | `app/__tests__/meadow-logo.test.tsx`: both tests |
+| The launch fade is 250ms in a built app and never set in Expo Go | `app/__tests__/launch-fade.test.ts`: both tests |
+| Autofilled fields keep the design's look, with no yellow tint, in a built app | `app/__tests__/transparent-autofill.test.ts` |

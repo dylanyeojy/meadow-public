@@ -3,8 +3,10 @@ import { useFonts } from "expo-font";
 import { useEffect } from "react";
 import { Href, Stack } from "expo-router";
 import { SessionProvider, Stage, useSession } from "@/contexts/session";
+import { configureLaunchFade } from "@/lib/launch-fade";
 
 SplashScreen.preventAutoHideAsync();
+configureLaunchFade();
 
 export default function RootLayout() {
     const [loaded, error] = useFonts([

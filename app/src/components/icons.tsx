@@ -87,33 +87,6 @@ export function PlusIcon({
     );
 }
 
-export function SproutIcon({
-    color,
-    size = 32,
-}: {
-    color: string;
-    size?: number;
-}) {
-    return (
-        <Svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={color}
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            width={size}
-            height={size}
-        >
-            <Path d="M12 21V10" />
-            <Path d="M12 21c0-3.5 1.4-6.4 4.5-8.4" />
-            <Path d="M12 21c0-3.5-1.4-6.4-4.5-8.4" />
-            <Path d="M12 21c1-2.4 3-3.8 6-4.4" />
-            <Path d="M12 21c-1-2.4-3-3.8-6-4.4" />
-        </Svg>
-    );
-}
-
 export function EyeOffIcon({
     color,
     size,

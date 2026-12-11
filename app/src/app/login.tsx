@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { type, colors } from "@/theme";
-import * as icon from "@/components/icons";
+import { MeadowLogo } from "@/components/meadow-logo";
 import { router } from "expo-router";
 import { PressableScale } from "@/components/pressable-scale";
 import { PrimaryButton } from "@/components/primary-button";
@@ -71,7 +71,7 @@ export default function LoginScreen() {
                     <View style={styles.header}>
                         {/* Logo part */}
                         <View style={styles.logoTile}>
-                            <icon.SproutIcon color={colors.surface} size={32} />
+                            <MeadowLogo size={60} />
                         </View>
                         <View>
                             <Text style={styles.title}>Welcome Back</Text>
@@ -205,9 +205,7 @@ const styles = StyleSheet.create({
         width: 60,
         height: 60,
         borderRadius: 20,
-        backgroundColor: colors.sage,
-        justifyContent: "center",
-        alignItems: "center",
+        overflow: "hidden",
     },
     title: {
         ...type.largeTitle,

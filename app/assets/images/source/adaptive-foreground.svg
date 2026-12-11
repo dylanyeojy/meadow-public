@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Meadow logo, the fern in the meadow (decision 48 in 10, CP-77). Same drawing as src/components/meadow-logo.tsx; colours are theme.ts values. -->
+<!-- Android adaptive icon, foreground layer: the fern only, transparent elsewhere. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-25 -25 150 150"><g fill="none" stroke="#2E4636" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(14 11) scale(3)"><path d="M12 21V5"/><path d="M12 21c0-5 1.8-9 5.5-11.5"/><path d="M12 21c0-5-1.8-9-5.5-11.5"/><path d="M12 21c1.2-3 3.4-4.8 7.2-5.4"/><path d="M12 21c-1.2-3-3.4-4.8-7.2-5.4"/></g></svg>
