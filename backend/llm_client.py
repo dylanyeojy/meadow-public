@@ -1,4 +1,8 @@
-"""Calls the OpenAI chat completions API over HTTP with the user's own key (REQ_F307, REQ_F308).
+"""Calls an LLM's chat completions API over HTTP with the user's own key (REQ_F307, REQ_F308).
+
+Gemini is the default provider, through Google's OpenAI-compatible endpoint, so
+both providers take the same request and return the same reply shape. An OpenAI
+key (it starts with "sk-") still goes to OpenAI (LLM-13).
 
 Sent the system prompt and the user message, which carry the journal text,
 the four ratings and the memory block. No user id or email.
@@ -10,11 +14,32 @@ import os
 
 import httpx
 
-OPENAI_URL = "https://api.openai.com/v1/chat/completions"
+# Where each provider's chat completions endpoint is, and the model used there (LLM-8, LLM-13).
+PROVIDERS = {
+    "gemini": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemini-4-hydrogen",
+    },
+    "openai": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "model": "gpt-4o-mini",
+    },
+}
 TIMEOUT_SECONDS = 30.0
-MODEL = "gpt-4o-mini"
 
 log = logging.getLogger(__name__)
+
+
+def provider_for(api_key: str) -> str:
+    """Which provider a key belongs to (LLM-13): "openai" for an sk- key, otherwise "gemini".
+
+    Gemini keys start with "AIza", but anything that is not an OpenAI key goes to
+    Gemini, the default. A wrong key fails at the provider like any bad key (REQ_F310).
+    """
+    if api_key.startswith("sk-"):
+        return "openai"
+    else:
+        return "gemini"
 
 
 def prompt_logging_on() -> bool:
@@ -44,8 +69,10 @@ def generate(
     Never invents text. The caller shows the path's fallback instead (REQ_F310, REQ_F405).
     `response_format` is only for generate_json; the AI response leaves it out.
     """
+    name = provider_for(api_key)
+    provider = PROVIDERS[name]
     payload = {
-        "model": MODEL,
+        "model": provider["model"],
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_message},
@@ -54,7 +81,7 @@ def generate(
     if response_format is not None:
         payload["response_format"] = response_format
 
-    reply = post_chat(api_key, payload)
+    reply = post_chat(name, api_key, payload)
 
     if prompt_logging_on():
         # The memory update names its schema; the AI response has none.
@@ -64,11 +91,15 @@ def generate(
     return reply
 
 
-def post_chat(api_key: str, payload: dict) -> str | None:
-    """Send one request. The trimmed reply text, or None on any failure."""
+def post_chat(name: str, api_key: str, payload: dict) -> str | None:
+    """Send one request to provider `name`. The trimmed reply text, or None on any failure.
+
+    A failure is logged with its reason only (the status code or the error type),
+    never the key, the prompt or the provider's reply, which can quote the journal.
+    """
     try:
         response = httpx.post(
-            OPENAI_URL,
+            PROVIDERS[name]["url"],
             headers={"Authorization": f"Bearer {api_key}"},
             json=payload,
             timeout=TIMEOUT_SECONDS,
@@ -76,13 +107,21 @@ def post_chat(api_key: str, payload: dict) -> str | None:
         response.raise_for_status()
         reply = response.json()["choices"][0]["message"]["content"]
 
-        if not isinstance(reply, str) or reply.strip() == "":
-            return None
-        else:
-            return reply.strip()
-
-    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+    except httpx.HTTPStatusError as error:
+        log.warning("LLM call to %s failed: HTTP %s", name, error.response.status_code)
         return None
+    except httpx.HTTPError as error:
+        log.warning("LLM call to %s failed: %s", name, type(error).__name__)
+        return None
+    except (ValueError, KeyError, IndexError, TypeError):
+        log.warning("LLM call to %s failed: the reply was not in the expected shape", name)
+        return None
+
+    if not isinstance(reply, str) or reply.strip() == "":
+        log.warning("LLM call to %s failed: the reply was empty", name)
+        return None
+    else:
+        return reply.strip()
 
 
 def generate_json(

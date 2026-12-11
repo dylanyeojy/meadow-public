@@ -82,13 +82,13 @@ function ApiKeyField({
                         onChangeText={onChangeDraft}
                         // Editing a saved key shows the mask until you type; the
                         // stored key itself never comes back to the app (NF002)
-                        placeholder={hasKey ? KEY_MASK : "Paste your OpenAI key"}
+                        placeholder={hasKey ? KEY_MASK : "Paste your Gemini key"}
                         placeholderTextColor={colors.tertiary}
                         secureTextEntry={!visible}
                         autoCapitalize="none"
                         autoCorrect={false}
                         autoFocus={editing}
-                        accessibilityLabel="Your own OpenAI key"
+                        accessibilityLabel="Your own Gemini key"
                     />
                 ) : (
                     <Text
@@ -367,12 +367,11 @@ export default function ProfileScreen() {
 
                     <View style={styles.divider} />
 
-                    {/* The backend calls OpenAI only, so another provider's key would not work */}
-                    <Text style={styles.sectionTitle}>Your own OpenAI key</Text>
+                    {/* Gemini is the default; the backend also takes an OpenAI key (LLM-13) */}
+                    <Text style={styles.sectionTitle}>Your own Gemini key</Text>
                     <Text style={styles.sectionBody}>
-                        Optional. Paste an OpenAI API key to receive written
-                        replies to your check-ins. Keys from other AI providers
-                        won't work.
+                        Optional. Paste a Gemini API key from Google AI Studio
+                        to receive written replies to your check-ins.
                     </Text>
                     <ApiKeyField
                         hasKey={hasKey}

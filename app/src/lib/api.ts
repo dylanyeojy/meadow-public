@@ -110,7 +110,7 @@ export function updateProfile(changes: ProfileUpdate): Promise<Profile> {
     return request<Profile>("PATCH", "/profile", changes);
 }
 
-// PUT /profile/api-key: store the user's own OpenAI key. The backend
+// PUT /profile/api-key: store the user's own Gemini (or OpenAI) key. The backend
 // encrypts it before writing, and never sends it back (NF002).
 export function saveApiKey(apiKey: string): Promise<{ has_api_key: boolean }> {
     return request("PUT", "/profile/api-key", { api_key: apiKey });

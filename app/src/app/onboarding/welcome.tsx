@@ -47,8 +47,10 @@ export default function OnboardingWelcomeScreen() {
                     </Text>
                     <Text style={styles.paragraph}>
                         When you write an entry, your journal text is sent
-                        securely to an external AI provider to generate your
-                        response.
+                        securely to Google Gemini, an external AI provider, to
+                        generate your response. On Gemini's free tier, Google
+                        may use what you send to improve its products, and
+                        people at Google may read it.
                     </Text>
                     <Text style={[styles.paragraph, styles.lastParagraph]}>
                         If you're ever in crisis, we'll always show you 24/7

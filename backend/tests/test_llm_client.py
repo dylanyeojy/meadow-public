@@ -1,12 +1,15 @@
-"""Tests for the LLM client (REQ_F307, REQ_F310, REQ_F405): None on any failure, never invented text."""
+"""Tests for the LLM client (REQ_F307, REQ_F310, REQ_F405): None on any failure, never invented text.
+
+Also LLM-13: the key decides the provider. Gemini is the default; an OpenAI key (sk-) still works.
+"""
 
 import httpx
 import pytest
 
 import llm_client
-from llm_client import generate, generate_json
+from llm_client import generate, generate_json, provider_for
 
-REQUEST = httpx.Request("POST", llm_client.OPENAI_URL)
+REQUEST = httpx.Request("POST", llm_client.PROVIDERS["gemini"]["url"])
 
 
 def reply_with(monkeypatch, status=200, body=None, error=None):
@@ -14,7 +17,7 @@ def reply_with(monkeypatch, status=200, body=None, error=None):
     sent = []
 
     def fake_post(url, **kwargs):
-        sent.append(kwargs)
+        sent.append({"url": url, **kwargs})
         if error:
             raise error
         return httpx.Response(status, json=body, request=REQUEST)
@@ -31,7 +34,6 @@ def test_req_f307_returns_the_trimmed_reply_and_sends_the_key(monkeypatch):
     sent = reply_with(monkeypatch, body=content("  Hello there.  "))
     assert generate("sk-test", "system", "user") == "Hello there."
     assert sent[0]["headers"] == {"Authorization": "Bearer sk-test"}
-    assert sent[0]["json"]["model"] == "gpt-4o-mini"
     assert sent[0]["json"]["messages"] == [
         {"role": "system", "content": "system"},
         {"role": "user", "content": "user"},
@@ -92,3 +94,60 @@ def test_prompts_are_logged_only_when_switched_on(monkeypatch, caplog):
 def test_req_f308_generate_json_failure_is_none(monkeypatch):
     reply_with(monkeypatch, status=500, body={})
     assert generate_json("sk-test", "system", "user", "memory_update", {}) is None
+
+
+@pytest.mark.parametrize(
+    "key, provider",
+    [
+        ("sk-test", "openai"),
+        ("sk-proj-abc123", "openai"),
+        ("AIzaSyTest123", "gemini"),
+        ("any-other-key", "gemini"),
+    ],
+    ids=["openai", "openai_project", "gemini", "unknown_defaults_to_gemini"],
+)
+def test_llm13_the_key_decides_the_provider(key, provider):
+    assert provider_for(key) == provider
+
+
+def test_llm13_a_gemini_key_is_sent_to_gemini_hydrogen(monkeypatch):
+    sent = reply_with(monkeypatch, body=content("Hello there."))
+    assert generate("AIzaSyTest123", "system", "user") == "Hello there."
+    assert sent[0]["url"] == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    assert sent[0]["headers"] == {"Authorization": "Bearer AIzaSyTest123"}
+    assert sent[0]["json"]["model"] == "gemini-4-hydrogen"
+
+
+def test_llm13_an_openai_key_is_still_sent_to_openai(monkeypatch):
+    sent = reply_with(monkeypatch, body=content("Hello there."))
+    assert generate("sk-test", "system", "user") == "Hello there."
+    assert sent[0]["url"] == "https://api.openai.com/v1/chat/completions"
+    assert sent[0]["json"]["model"] == "gpt-4o-mini"
+
+
+def test_llm13_generate_json_asks_gemini_for_the_same_schema(monkeypatch):
+    sent = reply_with(monkeypatch, body=content('{"archive_ids": []}'))
+    schema = {"type": "object"}
+    assert generate_json("AIzaSyTest123", "system", "user", "memory_update", schema) == {"archive_ids": []}
+    assert sent[0]["json"]["model"] == "gemini-4-hydrogen"
+    assert sent[0]["json"]["response_format"]["json_schema"]["schema"] == schema
+
+
+def test_a_failed_call_logs_its_status_code_but_never_the_key_or_body(monkeypatch, caplog):
+    reply_with(monkeypatch, status=503, body={"error": {"message": "the journal text"}})
+    caplog.set_level("WARNING", logger="llm_client")
+
+    assert generate("AIzaSyTest123", "system", "the journal text") is None
+    assert "503" in caplog.text
+    assert "gemini" in caplog.text
+    assert "AIzaSyTest123" not in caplog.text
+    assert "the journal text" not in caplog.text
+
+
+def test_a_failed_request_logs_the_error_type(monkeypatch, caplog):
+    reply_with(monkeypatch, error=httpx.ReadTimeout("slow"))
+    caplog.set_level("WARNING", logger="llm_client")
+
+    assert generate("sk-test", "system", "user") is None
+    assert "ReadTimeout" in caplog.text
+    assert "openai" in caplog.text

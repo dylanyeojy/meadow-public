@@ -4,11 +4,11 @@ Meadow is verified by three automated suites, and by a live demonstration for wh
 
 | Suite | What it covers | Tests |
 | --- | --- | --- |
-| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 312 |
+| `backend/tests/` (pytest) | The routing and safety core, the check-in pipeline, LLM calls, the Memory Engine, every endpoint, the encrypted API key, the response prompts' guardrails, account deletion, DASS-21, quotes | 321 |
 | `classifier/tests/` (pytest) | The classifier service's endpoints, splitting long entries into 128-token chunks and combining their scores | 24 |
-| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 47 |
+| `app/__tests__/` (Jest with React Native Testing Library) | What only the app enforces: the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content, the Memory screen's confirmations, colours from one theme file, one check-in a day on Home, the centre button and the submit | 48 |
 
-All 383 passed on 11 December 2026.
+All 393 passed on 11 December 2026.
 
 ## Running the tests
 
@@ -60,7 +60,7 @@ The requirement ids are those of the Software Requirements Specification. F006 t
 | `REQ_F102` Google sign-in | Not built | Cut to protect the core features; email and password is the only sign-in |
 | `REQ_F103` Sign in a returning user | Test, Demo | `backend/tests/test_check_ins.py`: `test_req_f001_no_token_is_rejected`. Demo: sign in, sign out |
 | `REQ_F104` Reject invalid credentials and say so | Demo | The login screen's field errors |
-| `REQ_F105` Non-diagnostic disclaimer, accepted before going on | Test | `app/__tests__/onboarding-welcome.test.tsx`: all three tests |
+| `REQ_F105` Non-diagnostic disclaimer, accepted before going on, naming Google Gemini and what its free tier may do with entries (PR-12) | Test | `app/__tests__/onboarding-welcome.test.tsx`: all four tests |
 | `REQ_F106` Capture name, university, course and year | Test | `backend/tests/test_profile.py`: `test_req_f106_onboarding_save_creates_the_row_for_this_user`, `test_req_f106_a_first_save_without_a_name_is_422`, `test_req_f106_a_later_edit_updates_only_the_changed_field`, `test_req_f106_no_profile_yet_is_404_so_the_app_opens_onboarding`, `test_req_f106_returns_the_saved_profile` |
 | `REQ_F107` Configure reminder times or skip | Test | `backend/tests/test_profile.py`: `test_req_f107_saves_reminder_settings_without_resending_the_name`, `test_req_f107_skipped_reminders_read_as_off`. The settings are saved; no notification is sent |
 | `REQ_F108` Home after sign-in or onboarding | Demo | |
@@ -145,7 +145,9 @@ These rules come from the design rather than a numbered requirement.
 | Memory never records self-harm or a diagnosis, and the update call never sees the classifier's label | `backend/tests/test_memory_update.py`: `test_cp61_prompt_keeps_self_harm_and_diagnoses_out_of_memory`, `test_cp61_update_call_is_never_sent_the_classifier_label` |
 | Every response prompt keeps the reply on the user's wellbeing, never gives or repeats means of self-harm, and is not overridden by the entry (LLM-14). Whether the model obeys is checked by hand in the demo (LLM-12) | `backend/tests/test_prompts.py`: `test_llm14_every_prompt_carries_the_guardrails` (all seven cases), `test_llm14_crisis_reply_never_names_a_method` |
 | Prompts and journal text are logged only when switched on, for development | `backend/tests/test_llm_client.py`: `test_prompts_are_logged_only_when_switched_on` |
+| A failed LLM call logs its reason (status code or error type), never the key or the reply | `backend/tests/test_llm_client.py`: `test_a_failed_call_logs_its_status_code_but_never_the_key_or_body`, `test_a_failed_request_logs_the_error_type` |
 | Every colour comes from one theme file | `app/__tests__/theme.test.ts` |
 | One logo, the fern in the meadow, on the login tile (decision 48 in 10, CP-77) | `app/__tests__/meadow-logo.test.tsx`: both tests |
 | The launch fade is 250ms in a built app and never set in Expo Go | `app/__tests__/launch-fade.test.ts`: both tests |
 | Autofilled fields keep the design's look, with no yellow tint, in a built app | `app/__tests__/transparent-autofill.test.ts` |
+| The key decides the provider: Gemini by default, an OpenAI key (`sk-`) still goes to OpenAI, and both get the same request (LLM-13) | `backend/tests/test_llm_client.py`: the four `test_llm13_` tests |

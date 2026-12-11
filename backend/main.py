@@ -89,7 +89,7 @@ class ApiKeyStatus(BaseModel):
     has_api_key: bool
 
 
-# Generous for any OpenAI key format, and stops a pasted essay being stored
+# Generous for any Gemini or OpenAI key format, and stops a pasted essay being stored
 MAX_API_KEY_LENGTH = 512
 
 
@@ -352,7 +352,7 @@ def put_api_key(
 
     Checked here rather than by a Pydantic validator, because a validation
     error would echo the submitted key back in its response. The key is not
-    tried against OpenAI: a wrong key shows up as a failed AI response, which
+    tried against the provider: a wrong key shows up as a failed AI response, which
     the check-in already handles (REQ_F310). 404 if there is no profile yet.
     """
     key = body.api_key.strip()

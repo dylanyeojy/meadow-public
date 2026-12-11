@@ -1,5 +1,6 @@
 // REQ_F105: onboarding shows the non-diagnostic disclaimer, including that
-// journal text goes to an external AI provider, and the user cannot go on
+// journal text goes to Google Gemini, an external AI provider, and what its
+// free tier may do with it (PR-12, LLM-13), and the user cannot go on
 // until they accept it.
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { router } from "expo-router";
@@ -18,7 +19,15 @@ test("REQ_F105: the disclaimer covers diagnosis and the AI provider", async () =
 
     expect(screen.getByText("not a diagnostic tool")).toBeOnTheScreen();
     expect(
-        screen.getByText(/journal text is sent securely to an external AI provider/),
+        screen.getByText(/journal text is sent securely to Google Gemini, an external AI provider/),
+    ).toBeOnTheScreen();
+});
+
+test("REQ_F105: the disclaimer says the free tier may be used and read by Google", async () => {
+    await render(<OnboardingWelcomeScreen />);
+
+    expect(
+        screen.getByText(/On Gemini's free tier, Google may use what you send to improve its products, and people at Google may read it/),
     ).toBeOnTheScreen();
 });
 
