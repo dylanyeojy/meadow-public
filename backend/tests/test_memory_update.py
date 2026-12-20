@@ -209,6 +209,9 @@ def test_cp61_update_call_is_never_sent_the_classifier_label():
 def test_cp61_prompt_keeps_self_harm_and_diagnoses_out_of_memory():
     assert "Never record a mental health condition or a diagnosis." in memory_update.SYSTEM_PROMPT
     assert "Never record thoughts of death, self-harm or suicide" in memory_update.SYSTEM_PROMPT
+    # Softer wording was once stored as a fact, so the prompt names it (20 December 2026)
+    assert "my family would manage better if I were not here" in memory_update.SYSTEM_PROMPT
+    assert "leave it out if unsure" in memory_update.SYSTEM_PROMPT
 
 
 def test_update_message_with_no_facts_says_so():
