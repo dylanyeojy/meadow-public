@@ -1,36 +1,29 @@
 # Classifier service
 
-Runs the fine-tuned MentalBERT model, [`ourafla/mental-health-bert-finetuned`](https://huggingface.co/ourafla/mental-health-bert-finetuned), and returns the full probability distribution over its four classes: Normal, Anxiety, Depression, Suicidal. It is a separate program the backend calls over HTTP, never a module the backend imports, so it can move to a hosted platform by changing only its URL (proposal Section 3.3.3).
+Runs MentalHealthBERT, the fine-tuned MentalBERT model [`ourafla/mental-health-bert-finetuned`](https://huggingface.co/ourafla/mental-health-bert-finetuned), and returns the full probability distribution over its four classes: Normal, Anxiety, Depression and Suicidal. It is a separate program the backend calls over HTTP, never a module the backend imports.
 
-This folder also holds the RQ1 evaluation in [evaluation/](evaluation/README.md), which shares the service's code and environment so that the evaluation measures exactly what the app does.
+This folder also holds the RQ1 evaluation in [evaluation/](evaluation/README.md). It uses the same code and environment as the service, so the evaluation measures exactly what the app does.
 
-## The rules it follows
+## What is where
 
-From the proposal, Section 3.3.3 and requirement `REQ_F302`:
+| File | What |
+| --- | --- |
+| `main.py` | The service: `POST /classify` and `GET /health` |
+| `classify.py` | Loading the model, splitting long entries into chunks, and classifying them |
+| `combine.py` | Combining the chunks' probabilities into one result |
+| `tests/` | The pytest suite |
+| `evaluation/` | The RQ1 evaluation |
 
-- `POST /classify` receives the journal text and nothing else: no mood values, no user id.
-- It returns all four probabilities, the top label, and the per-chunk probabilities, never just a label.
-- Entries longer than the model's 128-token window are split into chunks. **P(Suicidal) is the maximum across chunks; the other three are the mean** (`REQ_F302`). The result is not renormalised, since that would scale the Suicidal maximum back down.
-- `GET /health` reports whether the model is loaded.
+## How it classifies an entry
 
-## Setup
-
-Windows, from this folder, with Python 3.13 and an NVIDIA GPU:
-
-```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -c "import torch; print(torch.cuda.is_available())"   # True means the GPU is in use
-```
-
-`requirements.txt` pulls PyTorch's CUDA build from PyTorch's own package index. Without an NVIDIA GPU, delete the `--extra-index-url` line and PyTorch falls back to running on the CPU, which is slower but fine for 100 entries.
-
-The tests, from this folder: `.venv\Scripts\python -m pytest`. They load the real model and take about two minutes; stop the service first if it is using the same GPU. The full map from requirement ids to tests is in [TESTS.md](../TESTS.md).
+- `POST /classify` receives the journal text and nothing else: no ratings and no user id.
+- It returns all four probabilities, the top class and each chunk's probabilities, never only a label.
+- The model reads at most 128 tokens at a time, so a longer entry is split into chunks and each chunk is classified on its own. **The probability of Suicidal is the highest across the chunks; the other three are the mean.** The result is not renormalised, since that would scale the Suicidal maximum back down. One worrying sentence late in a long entry is therefore enough.
+- `GET /health` reports whether the model is loaded, and on which device.
 
 ## Two things the model does not tell you
 
-**Its labels are unnamed.** The model's `config.json` calls the four outputs `LABEL_0` to `LABEL_3`. The mapping appears only in the example code of the [model card](https://huggingface.co/ourafla/mental-health-bert-finetuned), and it is alphabetical, not the order CP1 lists the classes in:
+**Its labels are unnamed.** The model's `config.json` calls the four outputs `LABEL_0` to `LABEL_3`. The mapping appears only in the example code of the model card, and it is alphabetical:
 
 | Output | Class |
 | --- | --- |
@@ -39,30 +32,42 @@ The tests, from this folder: `.venv\Scripts\python -m pytest`. They load the rea
 | 2 | Normal |
 | 3 | Suicidal |
 
-Every probability the router reads depends on it, so it was checked on 20 October 2026 with [evaluation/label_check.py](evaluation/label_check.py): 7 of 8 obvious sentences landed in the slot this table names, with no swap pattern (CL-10).
+Every probability the routing reads depends on this, so it was checked with [evaluation/label_check.py](evaluation/label_check.py): 7 of 8 obvious sentences landed in the class this table names, with no sign of a swap.
 
-**Its tokenizer allows 512 tokens, but the model was fine-tuned at 128.** Nothing stops a longer input, so the 128-token limit and the chunking have to be applied by this service's own code.
+**Its tokenizer allows 512 tokens, but the model was fine-tuned at 128.** Nothing stops a longer input, so the 128-token limit and the chunking are applied by this service's own code.
 
-## The model weights
+## Setup
 
-A local copy lives in `models/`, which is not in git (837MB, since the model ships its weights in two formats). The proposal asks for one (Section 3.8.3), so the project does not depend on the model staying online. To download it again:
+Python 3.13, from this folder. On Windows with an NVIDIA GPU:
 
 ```powershell
-python -c "from huggingface_hub import snapshot_download; snapshot_download('ourafla/mental-health-bert-finetuned', local_dir='models/mental-health-bert-finetuned')"
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-Keep a second copy outside this repo as well, such as in cloud storage.
+`requirements.txt` installs PyTorch's CUDA build. Without an NVIDIA GPU, delete its `--extra-index-url` line and PyTorch runs on the CPU, which is slower but gives the same predictions. The deployed service runs on the server's CPU.
 
-## Running the service
+The service loads the model from a local copy in `models/`, which is not in git (about 837 MB). Download it once:
 
-From this folder, after the setup above:
+```powershell
+.venv\Scripts\python -c "from huggingface_hub import snapshot_download; snapshot_download('ourafla/mental-health-bert-finetuned', local_dir='models/mental-health-bert-finetuned')"
+```
+
+Copy `.env.example` to `.env` only to run the evaluation scripts that call an API or to turn on `LOG_RESULTS`. The service itself needs no secrets.
+
+## Running
 
 ```powershell
 .venv\Scripts\python -m uvicorn main:app --port 8001
 ```
 
-It loads the model before taking requests, then listens on `127.0.0.1:8001`, this machine only: the backend is its only caller (`CLASSIFIER_URL` in `backend/.env`). `GET /health` returns `{"status": "ok", "model_loaded": true, "device": "cuda"}` once ready (`"cpu"` without a GPU). To see what the model returns, set `LOG_RESULTS=true` in `classifier/.env`: each request then prints the top label, the four probabilities and the chunk count, never the journal text. Leave it off when the APK is in use. On the cloud server (CP-76) the service runs on the CPU with PyTorch's CPU build and no `.env`, so it stays off; see [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md). The stand-in at `backend/scripts/fake_classifier.py` answers on the same port for development without the model; run one or the other.
+It loads the model before taking requests, then listens on `127.0.0.1:8001`, this machine only, since the backend is its only caller. `GET /health` returns `{"status": "ok", "model_loaded": true, "device": "cuda"}` once ready (`"cpu"` without a GPU). With `LOG_RESULTS=true`, each request prints the top class, the four probabilities and the number of chunks, never the journal text.
 
-## Secrets
+## Tests
 
-Copy `.env.example` to `.env` and fill it in. `.env` is never committed.
+```powershell
+.venv\Scripts\python -m pytest
+```
+
+24 tests. They load the real model and take about two minutes; stop the service first if it is using the same GPU. Every test names the requirement it covers; the full map is in [TESTS.md](../TESTS.md).

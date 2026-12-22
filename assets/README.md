@@ -1,5 +1,7 @@
 # Assets
 
+The design's original fonts and icons. The app bundles its own copies in `app/assets/`.
+
 Fonts are documented in [fonts/README.md](fonts/README.md).
 
 ## Icons (`icons/`)

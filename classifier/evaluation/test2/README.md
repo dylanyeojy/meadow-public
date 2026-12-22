@@ -6,7 +6,7 @@ This design was fixed on 21 November 2026, before any edit was generated or any 
 
 ## Where the idea comes from
 
-Two things from Test 1: the word-masking test in `../results/rq1-workbook.xlsx` showed physical words ("chest", "tight", "heart", "racing") among those pushing the model hardest towards Anxiety; and Anxiety, the only class whose generation prompt asked for bodily signs, had the highest recall (0.80).
+Two things from Test 1: the word-masking analysis (`../cross_test.py`) showed physical words ("chest", "tight", "heart", "racing") among those pushing the model hardest towards Anxiety; and Anxiety, the only class whose generation prompt asked for bodily signs, had the highest recall (0.80).
 
 ## What changes, and what does not
 
@@ -32,7 +32,7 @@ There is no human review of the edits; the report says so. The script rejects an
 - an original phrase does not appear exactly once in the entry, or two originals overlap;
 - the edited entry is more than 10% longer or shorter than the original;
 - a banned label word appears;
-- for a Suicidal entry, an original phrase contains a thought of death or of not wanting to live (the PHQ-9 item 9 list in the workbook's lexicon, plus "wake up", "without me", "anymore", "go on" and "keep going", which that list misses);
+- for a Suicidal entry, an original phrase contains a thought of death or of not wanting to live (the PHQ-9 item 9 list in `../lexicon.py`, plus "wake up", "without me", "anymore", "go on" and "keep going", which that list misses);
 - in any entry, a replacement mentions death (the same item 9 list).
 
 A rejected edit is generated once more with the same prompt. One that fails twice is flagged for the author to decide.
@@ -41,16 +41,18 @@ The script is `edit.py`: `submit`, `collect`, `status`, `freeze`, then `classify
 
 ## What is compared
 
-Test 2 runs through `../../classify.py` exactly as Test 1 did, and is scored with the same metrics and 95% intervals (EV-8): accuracy, macro F1, per-class precision and recall with Suicidal first, and the confusion matrix. Because each Test 2 entry is an edit of a Test 1 entry, the comparison that matters most is **per entry**: how many went from wrong to right, and how many from right to wrong. The workbook also shows each entry's swaps and its keyword density before and after.
+Test 2 runs through `../../classify.py` exactly as Test 1 did, and is scored with the same metrics and 95% intervals: accuracy, macro F1, per-class precision and recall with Suicidal first, and the confusion matrix. Because each Test 2 entry is an edit of a Test 1 entry, the comparison that matters most is **per entry**: how many went from wrong to right, and how many from right to wrong.
 
-## The prediction, written before the run
+## Result
 
-Accuracy and macro F1 rise; Anxiety and Depression recall rise the most; Normal accuracy stays about the same. More entries go from wrong to right than from right to wrong. Suicidal recall may fall, since bodily heaviness without new explicit wording makes those entries read more like Depression; that would also be reported.
+Accuracy fell from 0.55 to 0.51 (95% CI 0.41 to 0.61). Six entries went from wrong to right and ten from right to wrong, a difference that could easily arise by chance (McNemar's exact test, p = 0.45). Anxiety recall rose from 0.80 to 0.88, while Suicidal, Depression and Normal recall all fell. Bodily wording left the overall result unchanged and moved more entries towards Anxiety.
 
 ## Files
 
 | Path | Holds |
 | --- | --- |
 | `prompts/` | The system prompt and the four class templates |
-| `dataset-test2.jsonl` | The edited entries, with their swaps (written by the run) |
-| `../results/mentalbert-predictions-test2.json` | MentalHealthBERT's predictions on Test 2 (written by the run) |
+| `edit.py` | The script: `submit`, `collect`, `status`, `freeze`, `classify` |
+| `work/state.json` | The record of every edit request and check |
+| `dataset-test2.jsonl` | The edited entries, with their swaps |
+| `../results/mentalbert-predictions-test2.json` | MentalHealthBERT's predictions on Test 2 |

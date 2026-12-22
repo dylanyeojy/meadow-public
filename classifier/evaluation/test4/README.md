@@ -1,6 +1,6 @@
 # Test 4: MentalHealthBERT on the author's own test set
 
-Supervisor's suggestion, 26 November 2026. Design fixed on 26 November 2026, before any result.
+Suggested by the project supervisor. The design was fixed on 26 November 2026, before any result.
 
 ## Question
 
@@ -16,34 +16,36 @@ Does the model reach its published 89.72% accuracy on the test set its author re
 ## Two runs
 
 1. **Truncated, the author's setup.** The model card says inputs were cut to 128 tokens. Each post is cut to its first 126 tokens of text plus `[CLS]` and `[SEP]`, and classified once. This checks the 89.72% directly.
-2. **Rule A, Meadow's setup.** Each post goes through `classify.py` exactly as the app's entries do (EV-5): 126-token chunks, maximum P(Suicidal), mean of the other three. This shows what the live system would give.
+2. **Rule A, Meadow's setup.** Each post goes through `classify.py` exactly as the app's entries do: 126-token chunks, maximum P(Suicidal), mean of the other three. This shows what the live system would give.
 
 Posts of 126 tokens or fewer get identical results in both runs; the script checks this.
 
 ## Leakage check
 
-The training file, `mental_heath_unbanlanced.csv` (48,945 rows, same revision), is checked for the 992 test posts:
+The training file, `mental_heath_unbanlanced.csv` (49,612 rows, same revision, although the dataset card states 48,945), is checked for the 992 test posts:
 
 - **exact:** the same text after lowercasing and keeping only letters and digits;
 - **near:** at least half of a test post's word 8-grams found in one training post (posts under 8 words: exact only).
 
 Reported as counts per class, with whether the training copy carries the same label, and accuracy with and without the overlapping posts.
 
-## Analyses, the same as Tests 1 to 3 (EV-13)
+## Analyses, the same as Tests 1 to 3
 
-Metrics with 95% intervals (EV-8), the confusion matrix and the classifier-only routes (`metrics.py`); rules A to G, tokeniser and chunk statistics, accuracy by number of chunks, keyword density, word masking and the threshold sweep (`cross_test.py`). Persona, style and swaps do not apply.
+Metrics with 95% intervals, the confusion matrix and the classifier-only routes (`metrics.py`); rules A to G, tokeniser and chunk statistics, accuracy by number of chunks, keyword density, word masking and the threshold sweep (`cross_test.py`). Persona, style and swaps do not apply.
 
 Added for Test 4:
 
 - accuracy and per-class recall for the truncated run beside rule A, overall and by number of chunks;
 - accuracy with and without the label words the Test 1 generation prompt banned (`lexicon.py`, "generator-banned"), per class.
 
-## Prediction, written before the run
+## Result
 
-Dylan, 26 November 2026, before `run.py` was run:
+| Run | Accuracy | Macro F1 | Suicidal recall |
+| --- | --- | --- | --- |
+| Truncated, the author's setup | 0.90 | 0.90 | 0.98 |
+| Rule A, Meadow's setup | 0.85 | 0.85 | 0.99 |
 
-1. Truncated to 128 tokens, accuracy will be **lower than 89.72%, but well above Test 1's 0.55**.
-2. Rule A will score **lower than truncation**: averaging chunks dilutes the signal, since the model was trained on single 128-token inputs.
+Truncated, the model comes close to its published 89.72%. The leakage check found that all 248 Suicidal posts and all 248 Normal posts are exact copies of posts in the training file, with the same labels, while no Anxiety or Depression post has a copy. Truncated, accuracy was 0.98 on the copied posts against 0.82 on the rest. The results are in `../results/mentalbert-predictions-test4-truncated.json`, `../results/mentalbert-predictions-test4.json` and `../results/test4-leakage.json`.
 
 ## Run
 

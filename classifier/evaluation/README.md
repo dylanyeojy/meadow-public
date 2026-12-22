@@ -1,41 +1,74 @@
 # RQ1 evaluation
 
-How well does the fine-tuned MentalBERT classify private, student-style journal entries? The protocol is Section 3.7 of the project proposal. This folder holds the dataset, how it was made and checked, and the results that go into the report.
+How well does MentalHealthBERT (`ourafla/mental-health-bert-finetuned`) classify private, student-style journal entries? This folder holds the test dataset, how it was made and checked, the scripts that ran the evaluation, and their results.
 
-| Folder | Holds |
+## Results at a glance
+
+| Dataset | Accuracy | Macro F1 | Suicidal recall |
+| --- | --- | --- | --- |
+| **Test 1:** 100 synthetic student entries, 25 per class | 0.55 (95% CI 0.45 to 0.64) | 0.52 | 0.24 (6 of 25) |
+| Test 2: the same entries, feelings put into bodily wording | 0.51 | 0.48 | 0.20 |
+| Test 3: the same entries, feelings put into GAD-7 and PHQ-9 wording | 0.58 | 0.54 | 0.28 |
+| Test 4: the model author's own test set, 992 posts, cut to 128 tokens | 0.90 | 0.90 | 0.98 |
+| Test 4, through Meadow's chunking | 0.85 | 0.85 | 0.99 |
+| GPT-5.4 zero-shot baseline on Test 1, class definitions given | 1.00 | 1.00 | 1.00 |
+| GPT-5.4 zero-shot baseline on Test 1, labels only | 0.98 | 0.98 | 1.00 |
+
+Neither reworded copy changed accuracy by more than chance (McNemar's exact test, p = 0.45 for Test 2 and p = 0.74 for Test 3). On the author's test set, every Suicidal and Normal post is an exact copy of a post in the author's published training file; accuracy was 0.98 on those posts against 0.82 on the rest. The full metrics, with 95% intervals, are in `results/metrics.json` and `results/cross-test.json`.
+
+**Suicidal recall is the priority metric**, since a missed Suicidal entry is the costly error. The published 89.72% accuracy is the model author's claim, which Test 4 checks.
+
+## What is where
+
+| Path | Holds |
 | --- | --- |
-| [dataset/](dataset/README.md) | **The frozen dataset**: `dataset.jsonl`, 100 entries, 25 per class, and its dataset card. Never edited |
-| `generation/` | How the entries were made: the matrix (`matrix.json`), the prompts (`prompts/`), `generate.py`, and `work/`, the record of the run: the plan, every generation in `state.json`, the blind review sheets and the pilot |
-| `second-rater/` | The rating sheets, their answer keys (`sample*.json`) and the calibration pack |
-| `results/` | Agreement results now; the classifier and baseline metrics for Chapter 4 next |
+| [dataset/](dataset/README.md) | **The frozen Test 1 dataset**, `dataset.jsonl`, and its dataset card. Never edited |
+| `generation/` | How the entries were made: the generation matrix (`matrix.json`), the prompts (`prompts/`), `generate.py`, and `work/`, the record of the run, including the blind review sheets and the 8-entry pilot |
+| [test2/](test2/README.md), [test3/](test3/README.md) | The two reworded copies of Test 1: prompts, edit script and edited datasets |
+| [test4/](test4/README.md) | The run on the model author's test set |
+| `baseline/` | The two system prompts for the GPT-5.4 baseline |
+| `results/` | Every prediction file and computed result |
 
-## Making the dataset (done, frozen 20 October 2026)
+The second raters' sheets and the per-entry results workbook are kept out of this repository: the sheets are the raters' own work, and the workbook holds the text of the Test 4 posts.
 
-From `classifier/`, with the venv active. Add `--pilot` to run the 8-entry pilot, kept in `generation/work/pilot/`.
+## The scripts
 
-1. `python evaluation/generation/generate.py submit` sends one batch request per entry that still needs one.
-2. `python evaluation/generation/generate.py collect`, once the batch has finished (usually within an hour), writes a **blind** review sheet, `generation/work/blind-review-N.xlsx`: entry text only, shuffled, under anonymous item numbers.
-3. In the sheet, choose the **label** for each entry, an **issue** if it reads as implausible or its class could be guessed from one word, and a **note** for any issue or doubt. Save and close it.
-4. `python evaluation/generation/generate.py apply` reads the labels. An entry passes when the label matches its intended class and the issue is "none". Then `submit` again regenerates the rejects, until every class has 25.
+Run from `classifier/`, with the venv active.
+
+| Script | What it does |
+| --- | --- |
+| `generation/generate.py` | Generates the Test 1 entries through the Batch API, writes blind review sheets, applies the review, and freezes the dataset |
+| `label_check.py` | Checks the model's label order on obvious sentences (`label-check-sentences.txt`) |
+| `run_mentalbert.py` | Runs MentalHealthBERT over the dataset through the service's own `classify.py`, chunking included |
+| `run_baseline.py` | Runs the zero-shot GPT-5.4 baseline with both system prompts |
+| `metrics.py` | Accuracy, macro F1, per-class precision and recall, confusion matrices and the classifier-only routes for every test |
+| `intervals.py` | 95% Wilson intervals for proportions and bootstrap intervals for macro F1, used by `metrics.py` |
+| `cross_test.py` | The same further analyses for Tests 1 to 4 side by side: chunking rules, token statistics, keyword density, word masking and a threshold sweep |
+| `compare_aggregation.py` | Compares ways of combining chunk probabilities into one result |
+| `minimal_pairs.py` | A controlled check on near-identical sentences |
+| `second_rater.py` | Builds the second raters' sheets and computes Cohen's Kappa |
+| `lexicon.py` | The keyword lists (GAD-7, PHQ-9 and the generator's banned label words) shared by the other scripts |
+| `workbook.py` | Builds the per-entry results workbook |
+| `tokeniser_check.py` | Shows how the tokeniser splits a sentence |
+| `trial_sentence_chunks.py` | A trial of chunking at sentence boundaries |
+| `compare_devices.py` | Checks that the cloud server's CPU gives the same results as the laptop GPU |
+
+## How the dataset was made
+
+1. `python evaluation/generation/generate.py submit` sends one batch request per entry that still needs one. Add `--pilot` for the 8-entry pilot.
+2. `python evaluation/generation/generate.py collect` writes a **blind** review sheet: entry text only, shuffled, under anonymous item numbers.
+3. In the sheet, the author chose the label for each entry, and flagged any entry that read as implausible or could be classified from a single word.
+4. `python evaluation/generation/generate.py apply` reads the labels. An entry passes when the label matches its intended class and nothing is flagged. `submit` then regenerates the rejects, until every class has 25.
 5. `python evaluation/generation/generate.py freeze` writes `dataset/dataset.jsonl`, and never overwrites it with anything different.
 
 `status` shows where every entry stands and the cost so far.
 
-## The second raters
+## How the labels were checked
 
-An independent person labels 20 entries, 5 per class, without seeing the original labels, and Cohen's Kappa measures the agreement against a bar set beforehand, κ ≥ 0.60. Each rater has their own sample, sheet and result file, and a saved result is never overwritten.
+Two independent second raters each labelled 20 different entries, 5 per class, without seeing the intended labels. Cohen's Kappa measured their agreement with the intended labels against a bar set beforehand, κ ≥ 0.60. Rater 1 reached κ = 0.67 (15 of 20). Rater 2, after a calibration session on the pilot entries, reached κ = 0.87 (18 of 20).
 
-**Rater 1** is done: κ = 0.67, 15 of 20 (`results/second-rater-agreement.json`).
-
-**Rater 2** is done: κ = 0.87, 18 of 20 (`results/second-rater-2-agreement.json`). Calibration and rating took about 3 minutes together; the rater scanned for cue phrases rather than reading every entry in full (CP-35). The steps they followed:
-
-1. Run the calibration with `second-rater/calibration-pack.xlsx`: 8 pilot entries, which are not part of the dataset. The rater labels them on the "practice" sheet first, then compares with the "answers" sheet and talks through the differences with the researcher.
-2. Then send `second-rater/rating-sheet-2.xlsx`, **that file only**. It holds 20 entries none of which rater 1 saw. The rater works alone, without discussing them.
-3. When it comes back, put it in the same place and run `python evaluation/second_rater.py kappa --rater 2 --threshold 0.6`. The result goes to `results/second-rater-2-agreement.json`.
-
-## Rules from the protocol
+## Rules the evaluation follows
 
 - Entries pass through **the same classification code as the live service**, chunking included, so the evaluation measures what the app does.
-- The routing thresholds (0.35 and 0.15 for P(Suicidal)) are **held fixed** during the evaluation. The distress threshold is not part of it, since the evaluation uses the classifier alone (it was 4.0 and became 3.25 on 7 December 2026, CP-72).
-- **Suicidal recall is the priority metric.** Report it first.
-- The published 89.72% accuracy is the model author's claim, never this project's finding.
+- The routing thresholds on P(Suicidal), 0.35 and 0.15, are held fixed. The evaluation uses the classifier alone, so the mood ratings play no part.
+- Results describe the frozen dataset exactly. Nothing in `dataset/` is edited after freezing.

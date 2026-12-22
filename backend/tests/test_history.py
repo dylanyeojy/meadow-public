@@ -32,7 +32,7 @@ ROW = {
     "distress_score": 3.5,
 }
 
-# Anything here in a response body would leak the classifier's view (CLAUDE.md safety rules).
+# Anything here in a response body would leak the classifier's view (Meadow's safety rules).
 NEVER_SENT = ["classification_label", "class_probabilities", "distress_score", "route", "Depression"]
 
 

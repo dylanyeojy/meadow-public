@@ -10,7 +10,7 @@ Test 2's edits almost never used questionnaire wording: GAD-7 terms appeared in 
 
 ## What changes, and what does not
 
-- **Every replacement must contain a term from its class's list**, the lists in `../lexicon.py` (the workbook's lexicon sheet):
+- **Every replacement must contain a term from its class's list**, the lists in `../lexicon.py`:
   - Anxiety: GAD-7.
   - Depression: PHQ-9 items 1 to 8.
   - Suicidal: PHQ-9 items 1 to 9, and **at least one swap re-says a thought of death the entry already contains in item 9 wording**. Unlike Test 2, those thoughts are edited, since saying them directly is what this test is about. No thought is added where the entry has none.
@@ -29,11 +29,11 @@ There is no human review of the edits. The script rejects an edit when the numbe
 
 ## What is compared
 
-The same classifier, chunking, rule A and metrics with 95% intervals (EV-8). The main comparison is per entry against Test 1 (wrong to right against right to wrong, McNemar's exact test), with Test 2 alongside.
+The same classifier, chunking, rule A and metrics with 95% intervals. The main comparison is per entry against Test 1 (wrong to right against right to wrong, McNemar's exact test), with Test 2 alongside.
 
-## The prediction, written before the run (Dylan, 23 November 2026)
+## Result
 
-Accuracy rises, and Suicidal recall rises with it.
+Accuracy rose slightly, from 0.55 to 0.58, but 19 entries went from wrong to right and 16 from right to wrong, so the change could be chance (McNemar's exact test, p = 0.74). The classes traded places. Depression recall rose from 0.40 to 0.76 and Anxiety recall to 0.96, while Normal recall fell from 0.76 to 0.32, with 15 Normal entries now read as Anxiety. Suicidal recall moved only from 0.24 to 0.28, and 13 of the 25 Suicidal entries were read as Depression, even though every one now stated a thought of death in PHQ-9 item 9 wording. Questionnaire wording reshuffled the errors between classes rather than reducing them.
 
 ## Files
 
@@ -41,5 +41,6 @@ Accuracy rises, and Suicidal recall rises with it.
 | --- | --- |
 | `prompts/` | The system prompt and the four class templates |
 | `edit.py` | The script: `submit`, `collect`, `status`, `freeze`, `classify` |
-| `dataset-test3.jsonl` | The edited entries, with their swaps (written by the run) |
-| `../results/mentalbert-predictions-test3.json` | MentalHealthBERT's predictions on Test 3 (written by the run) |
+| `work/state.json` | The record of every edit request and check |
+| `dataset-test3.jsonl` | The edited entries, with their swaps |
+| `../results/mentalbert-predictions-test3.json` | MentalHealthBERT's predictions on Test 3 |

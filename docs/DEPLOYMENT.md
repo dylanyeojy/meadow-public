@@ -1,6 +1,6 @@
 # Deploying Meadow's backend and classifier
 
-How the cloud server was set up on 10 December 2026 (CP-76 in [DECISIONS.md](DECISIONS.md)), what each step does and why, and how to look after it. Written for someone who has never run a server. No secrets are in this file or in the repo: they live only in each machine's `.env`.
+How the cloud server was set up on 10 December 2026, what each step does and why, and how to look after it. Written for someone who has never run a server. No secrets are in this file or in the repo: they live only in each machine's `.env`.
 
 ## The picture
 

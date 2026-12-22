@@ -1,56 +1,62 @@
-# Welcome to your Expo app 👋
+# Meadow app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The Android app: React Native 0.88 with Expo SDK 58, TypeScript and Expo Router. It captures the student's input and draws the responses it receives. It holds no routing, prompt or memory logic, and it reads and writes data only through the backend. The one exception is sign-in, which goes to Supabase Auth directly with supabase-js.
 
-## Get started
+## What is where
 
-1. Install dependencies
+| Path | What |
+| --- | --- |
+| `src/app/` | The screens, one file per route (Expo Router) |
+| `src/app/(tabs)/` | The bottom navigation: Home, Calendar, Stats and More, with the check-in as the centre button |
+| `src/app/check-in/` | The check-in flow: ratings, journal, processing and response |
+| `src/app/onboarding/` | Welcome and disclaimer, profile, reminders |
+| `src/app/dass/` | The DASS-21: introduction, questions and results |
+| `src/components/` | Shared pieces: buttons, the crisis layout, the trend chart, the month grid, the template sheet, the bottom navigation |
+| `src/lib/` | The backend client (`api.ts`), the Supabase client, date helpers and data hooks |
+| `src/contexts/` | The signed-in session, and the check-in in progress |
+| `src/content/hotlines.ts` | The crisis hotlines, as fixed text |
+| `src/theme.ts` | Every colour, font and size. No other file defines a colour, and a test checks this |
+| `__tests__/` | The Jest tests |
+| `assets/` | Fonts, icons and images |
 
-   ```bash
-   npm install
-   ```
+## Setup
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Node.js and npm, from this folder:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Copy `.env.example` to `.env` and fill it in:
 
-### Other setup steps
+| Setting | What |
+| --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` | The Supabase project URL |
+| `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The Supabase publishable key. Never the secret key, since anything starting `EXPO_PUBLIC_` is built into the app |
+| `EXPO_PUBLIC_API_URL` | The backend, as the phone sees it. On a physical phone `localhost` is the phone itself, so use the development machine's LAN IP, such as `http://192.168.1.20:8000`, or the server's `https` address |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Running
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Scan the QR code with Expo Go (SDK 58) on an Android phone on the same network. The backend must be running and reachable at `EXPO_PUBLIC_API_URL`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Tests
 
-## Join the community
+```bash
+npm test
+```
 
-Join our community of developers creating universal apps.
+53 tests with Jest and React Native Testing Library. They cover what only the app enforces, such as the onboarding disclaimer, the 10-word journal minimum, the fixed crisis content and the one-theme-file rule, with the backend replaced by stand-in responses. Every test names the requirement it covers; the full map is in [TESTS.md](../TESTS.md).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Building the APK
+
+The APK is built in the cloud with EAS Build, so no Android SDK is needed on the machine:
+
+```bash
+npx eas build --platform android --profile preview
+```
+
+The `preview` profile in `eas.json` builds an installable APK. Its `EXPO_PUBLIC_` settings come from the EAS project's `preview` environment, not from the local `.env`. The package id is `com.dylanyeo.meadow`.
