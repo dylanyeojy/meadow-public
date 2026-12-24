@@ -24,6 +24,7 @@ Meadow is three programs that talk over HTTP and JSON.
 | [classifier/](classifier/README.md) | The classifier service, running MentalHealthBERT (`ourafla/mental-health-bert-finetuned`), and the RQ1 evaluation of how well it reads journal-style text |
 | [deploy/](deploy/) | The server configuration: Caddy and the two systemd services |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | How the cloud server was set up, and how to update it |
+| [docs/diagrams/](docs/diagrams/README.md) | The architecture, database, use case, activity and state diagrams, with the Visual Paradigm project file |
 | [assets/](assets/README.md) | The design's original fonts and icons |
 | [TESTS.md](TESTS.md) | How to run the tests, and every requirement with the tests or demonstration that check it |
 
